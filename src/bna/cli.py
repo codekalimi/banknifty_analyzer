@@ -1,0 +1,121 @@
+"""Command line: `bna <command>`. Every job in the system is runnable from here."""
+
+from __future__ import annotations
+
+import json
+from typing import Annotated
+
+import typer
+from rich.console import Console
+from rich.table import Table
+
+from bna import __version__
+from bna.config import ConfigError, Settings, load_settings
+from bna.ops.doctor import Context, Status, run_checks
+from bna.ops.logsetup import register_secret, setup_logging
+from bna.secrets import SECRETS, UnknownSecretError, get_store, mask
+
+app = typer.Typer(help="BankNifty analysis agent (analysis only, never places orders).", no_args_is_help=True)
+secrets_app = typer.Typer(help="Manage API keys and tokens (stored in the Keychain or secret files).")
+config_app = typer.Typer(help="Show configuration.")
+app.add_typer(secrets_app, name="secrets")
+app.add_typer(config_app, name="config")
+
+console = Console()
+STYLE = {Status.OK: "green", Status.WARN: "yellow", Status.FAIL: "bold red"}
+
+
+def _settings() -> Settings:
+    try:
+        s = load_settings()
+    except ConfigError as e:
+        console.print(f"[bold red]Config error:[/] {e}")
+        raise typer.Exit(2) from e
+    setup_logging(s.data_dir / "logs")
+    return s
+
+
+def _version(value: bool) -> None:
+    if value:
+        console.print(f"bna {__version__}")
+        raise typer.Exit()
+
+
+@app.callback()
+def main(
+    version: Annotated[bool, typer.Option("--version", callback=_version, is_eager=True)] = False,
+) -> None:
+    """BankNifty analysis agent."""
+
+
+@app.command()
+def doctor() -> None:
+    """Check the whole setup. Exit code 1 if anything is broken."""
+    s = _settings()
+    store = get_store(s)
+    results = run_checks(Context(settings=s, store=store))
+    table = Table(title=f"bna doctor · v{__version__}", show_lines=False)
+    table.add_column("Check")
+    table.add_column("Status")
+    table.add_column("Detail", overflow="fold")
+    for r in results:
+        table.add_row(r.name, f"[{STYLE[r.status]}]{r.status}[/]", r.detail)
+    console.print(table)
+    fails = sum(r.status is Status.FAIL for r in results)
+    warns = sum(r.status is Status.WARN for r in results)
+    console.print(f"{len(results)} checks: {fails} failed, {warns} warnings")
+    if fails:
+        raise typer.Exit(1)
+
+
+@secrets_app.command("list")
+def secrets_list() -> None:
+    """Show which secrets are set (never shows values)."""
+    s = _settings()
+    store = get_store(s)
+    table = Table(title=f"Secrets ({store.backend})")
+    for col in ("Name", "What", "Needed from", "Status"):
+        table.add_column(col)
+    for spec in SECRETS.values():
+        v = store.get(spec.name)
+        table.add_row(
+            spec.name, spec.label, f"phase {spec.needed_from_phase}", mask(v) if v else "[yellow]not set[/]"
+        )
+    console.print(table)
+
+
+@secrets_app.command("set")
+def secrets_set(name: Annotated[str, typer.Argument(help="Secret name, see `bna secrets list`")]) -> None:
+    """Store a secret. You type it in hidden; it is never shown or logged."""
+    s = _settings()
+    if name not in SECRETS:
+        console.print(f"[red]Unknown secret {name!r}.[/] Known: {', '.join(SECRETS)}")
+        raise typer.Exit(2)
+    value: str = typer.prompt(SECRETS[name].label, hide_input=True, confirmation_prompt=True)
+    if not value.strip():
+        console.print("[red]Empty value, nothing saved.[/]")
+        raise typer.Exit(2)
+    register_secret(value)
+    try:
+        get_store(s).set(name, value)
+    except UnknownSecretError as e:
+        raise typer.Exit(2) from e
+    console.print(f"[green]Saved[/] {name} ({get_store(s).backend}).")
+
+
+@secrets_app.command("delete")
+def secrets_delete(name: str) -> None:
+    """Remove a secret."""
+    s = _settings()
+    if name not in SECRETS:
+        console.print(f"[red]Unknown secret {name!r}.[/]")
+        raise typer.Exit(2)
+    get_store(s).delete(name)
+    console.print(f"Deleted {name}.")
+
+
+@config_app.command("show")
+def config_show() -> None:
+    """Print the effective configuration (contains no secrets)."""
+    s = _settings()
+    console.print_json(json.dumps(s.model_dump(mode="json"), indent=2))

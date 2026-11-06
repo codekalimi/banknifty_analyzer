@@ -1,0 +1,20 @@
+# banknifty_analyzer
+
+A BankNifty analysis agent based on the Trader Lakshya lessons. It writes a daily plan, backtests the rules and improves them with your approval.
+**Analysis only: it never places orders.**
+
+Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Day-to-day commands: [docs/RUNBOOK.md](docs/RUNBOOK.md)
+
+## Status
+| Phase | Status |
+|---|---|
+| 0. Foundation | done |
+| 1. Data | next |
+
+## Quick start (Mac, development)
+```bash
+cd ~/Downloads/BankNifty/banknifty_analyzer
+uv sync                 # create .venv with Python 3.12 and all packages
+uv run bna doctor       # check the setup
+uv run pytest           # run tests
+```

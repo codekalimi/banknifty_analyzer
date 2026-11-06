@@ -1,0 +1,9 @@
+.git
+.venv
+data
+secrets
+tests
+docs
+**/__pycache__
+.ruff_cache
+.pytest_cache

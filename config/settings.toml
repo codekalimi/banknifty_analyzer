@@ -1,0 +1,35 @@
+# Non-secret settings. Secrets (API keys, tokens) live in the Keychain (dev)
+# or in root-only files on the server (prod). Never put them here.
+# Any value can be overridden with an env var, e.g. BNA_BUDGET__MONTHLY_USD=80
+
+[app]
+timezone = "Asia/Kolkata"
+
+[market]
+banknifty = "NSE:NIFTY BANK"
+nifty = "NSE:NIFTY 50"
+vix = "NSE:INDIA VIX"
+timeframes = ["5minute", "15minute", "day"]
+
+[schedule]                 # IST, trading days only
+login_reminder = "08:00"
+login_second_reminder = "08:30"
+morning_plan = "08:45"
+opening_update = "09:20"
+evening_review = "16:00"
+weekly_day = "sat"
+weekly_time = "10:00"
+
+[ai]
+model_live = "claude-opus-5-5"
+model_research = "claude-sonnet-5-5"
+
+[budget]                   # US dollars per calendar month
+monthly_usd = 100
+live_reserved_usd = 40
+alert_thresholds = [0.5, 0.8, 1.0]
+
+[kite]
+# Dev uses the local listener. Switch to https://<domain>/kite/callback at go-live
+# (and change it in the Kite developer console too).
+redirect_url = "http://127.0.0.1:8765/kite/callback"
