@@ -18,3 +18,14 @@ def isolated_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setenv("BNA_SECRETS_BACKEND", "file")
     monkeypatch.setenv("BNA_SECRETS_DIR", str(tmp_path / "secrets"))
     return tmp_path
+
+
+@pytest.fixture
+def with_kite_keys(isolated_env: Path) -> Path:
+    """isolated_env plus fake Kite API key/secret (required from phase 1)."""
+    from bna.secrets import FileStore
+
+    store = FileStore(isolated_env / "secrets")
+    store.set("kite_api_key", "testkey12345")
+    store.set("kite_api_secret", "testsecret12345")
+    return isolated_env

@@ -13,18 +13,24 @@ from bna.secrets import get_store
 runner = CliRunner()
 
 
-def test_doctor_passes_with_missing_later_phase_secrets(isolated_env: Path) -> None:
+def test_doctor_passes_with_missing_later_phase_secrets(with_kite_keys: Path) -> None:
     s = load_settings()
     results = run_checks(Context(settings=s, store=get_store(s)))
     assert not [r for r in results if r.status is Status.FAIL]
-    assert any(r.name == "secret kite_api_key" and r.status is Status.WARN for r in results)
-    assert (isolated_env / "data" / "logs").is_dir()
+    assert any(r.name == "secret anthropic_api_key" and r.status is Status.WARN for r in results)
+    assert any(r.name == "kite login" and r.status is Status.WARN for r in results)
+    assert (with_kite_keys / "data" / "logs").is_dir()
 
 
-def test_doctor_cli_exit_code(isolated_env: Path) -> None:
+def test_doctor_cli_exit_code(with_kite_keys: Path) -> None:
     r = runner.invoke(app, ["doctor"])
     assert r.exit_code == 0, r.output
     assert "failed" in r.output
+
+
+def test_doctor_fails_without_kite_keys(isolated_env: Path) -> None:
+    r = runner.invoke(app, ["doctor"])
+    assert r.exit_code == 1
 
 
 def test_doctor_fails_on_bad_config(isolated_env: Path, monkeypatch: pytest.MonkeyPatch) -> None:

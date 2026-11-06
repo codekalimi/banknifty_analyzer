@@ -21,6 +21,14 @@ config_app = typer.Typer(help="Show configuration.")
 app.add_typer(secrets_app, name="secrets")
 app.add_typer(config_app, name="config")
 
+
+def _register_subcommands() -> None:
+    from bna.cli_data import auth_app, data_app
+
+    app.add_typer(auth_app, name="auth")
+    app.add_typer(data_app, name="data")
+
+
 console = Console()
 STYLE = {Status.OK: "green", Status.WARN: "yellow", Status.FAIL: "bold red"}
 
@@ -119,3 +127,6 @@ def config_show() -> None:
     """Print the effective configuration (contains no secrets)."""
     s = _settings()
     console.print_json(json.dumps(s.model_dump(mode="json"), indent=2))
+
+
+_register_subcommands()

@@ -11,6 +11,10 @@ dependencies = [
     "rich>=13.7",
     "keyring>=25.0",
     "tzdata>=2024.1",
+    "kiteconnect>=5.2.2",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "duckdb>=2.0.0",
 ]
 
 [project.scripts]
@@ -23,6 +27,7 @@ dev = [
     "ruff>=0.8",
     "pyright>=1.1.390",
     "pre-commit>=4.0",
+    "pandas-stubs>=3.1.0.261029",
 ]
 
 [build-system]

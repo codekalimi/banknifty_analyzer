@@ -10,6 +10,7 @@ banknifty = "NSE:NIFTY BANK"
 nifty = "NSE:NIFTY 50"
 vix = "NSE:INDIA VIX"
 timeframes = ["5minute", "15minute", "day"]
+backfill_start = 2015-01-01   # earliest date to download (Kite returns nothing before its history starts)
 
 [schedule]                 # IST, trading days only
 login_reminder = "08:00"
@@ -33,3 +34,5 @@ alert_thresholds = [0.5, 0.8, 1.0]
 # Dev uses the local listener. Switch to https://<domain>/kite/callback at go-live
 # (and change it in the Kite developer console too).
 redirect_url = "http://127.0.0.1:8765/kite/callback"
+request_interval_s = 0.35   # stay under Kite's ~3 historical requests per second
+max_retries = 5

@@ -27,6 +27,7 @@ class SecretSpec:
     name: str
     label: str
     needed_from_phase: int
+    managed: bool = False  # written by the app itself (e.g. the daily Kite token), not typed by the user
 
 
 SECRETS: dict[str, SecretSpec] = {
@@ -34,6 +35,7 @@ SECRETS: dict[str, SecretSpec] = {
     for s in (
         SecretSpec("kite_api_key", "Zerodha Kite Connect API key", 1),
         SecretSpec("kite_api_secret", "Zerodha Kite Connect API secret", 1),
+        SecretSpec("kite_access_token", "Today's Kite login (set by `bna auth login`)", 1, managed=True),
         SecretSpec("anthropic_api_key", "Anthropic (Claude) API key", 4),
         SecretSpec("telegram_bot_token", "Telegram bot token", 5),
         SecretSpec("telegram_chat_id", "Your Telegram chat id", 5),

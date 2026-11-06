@@ -36,3 +36,24 @@ uv run pre-commit install     # once: run the checks before every commit
 
 ## Logs
 `data/logs/bna.jsonl`: one JSON record per line, rotated at 10 MB. Secret values are replaced with `***`.
+
+## Daily Kite login and data
+```bash
+uv run bna auth login        # opens the Kite login page; valid until 06:00 IST next morning
+uv run bna auth status
+uv run bna data update       # downloads anything new (first run: full history from 2015)
+uv run bna data quality      # exit code 1 if errors/warnings in the last 30 days
+uv run bna data status       # rows and date range per series
+uv run bna data show BANKNIFTY 5minute --last 12
+```
+- **Logging in before 06:00 is pointless:** that login expires at 06:00, and on 7 Nov 2026 Kite also reset it at about 05:06. Log in after 06:00.
+- If Kite refuses every call, the downloader stops, keeps what it already has, and tells you to log in again. Re-running continues where it stopped.
+
+## Known data issues (Kite's own data, kept as downloaded)
+| Series | Days | What | Impact |
+|---|---|---|---|
+| All, intraday | 24 Feb 2021 | NSE trading outage; trading resumed 15:45–17:00 | short day, extra bars after 15:30 |
+| All, intraday | 2 Mar 2024, 18 May 2024 | NSE special Saturday (DR test) sessions | short weekend days |
+| All, intraday | Diwali Muhurat days (e.g. 11 Nov 2015, 30 Oct 2016, 21 Oct 2025) | one-hour special session | treated as special, not missing |
+| All, intraday | 16 Jan 2015, plus a few days with 1–9 missing bars | gaps in Kite's history | flagged as warnings; analysis should skip incomplete days |
+| VIX 5/15-minute | Dec 2018 – 2019 (≈255 / 56 candles) | high/low inconsistent with open/close by 0.01–0.05 | VIX intraday is context only; use daily VIX |

@@ -18,7 +18,7 @@ from enum import StrEnum
 from bna.config import PROJECT_ROOT, Settings
 from bna.secrets import SECRETS, FileStore, SecretStore, mask
 
-CURRENT_PHASE = 0
+CURRENT_PHASE = 1
 DATA_SUBDIRS = ("parquet", "reports", "logs")
 
 
@@ -113,6 +113,8 @@ def secrets(ctx: Context) -> list[CheckResult]:
             CheckResult("secret files", Status.FAIL, "too open (need 600/700): " + ", ".join(map(str, bad)))
         )
     for spec in SECRETS.values():
+        if spec.managed:
+            continue
         try:
             value = store.get(spec.name)
         except Exception as e:  # keychain locked / unavailable
@@ -129,6 +131,37 @@ def secrets(ctx: Context) -> list[CheckResult]:
                     f"not set; needed from phase {spec.needed_from_phase} (bna secrets set {spec.name})",
                 )
             )
+    return out
+
+
+@check
+def kite_login(ctx: Context) -> list[CheckResult]:
+    from bna.data.auth import describe, load_token
+
+    rec = load_token(ctx.store)
+    info = describe(rec)
+    if info["status"] == "valid":
+        return [CheckResult("kite login", Status.OK, f"{info['user']}, valid until {info['expires']}")]
+    # Not a failure: the login is a daily step, and many jobs (backtests) don't need it.
+    return [CheckResult("kite login", Status.WARN, f"{info['status']}; run: bna auth login")]
+
+
+@check
+def market_data(ctx: Context) -> list[CheckResult]:
+    from bna.data.store import CandleStore
+
+    store = CandleStore(ctx.settings.data_dir)
+    out: list[CheckResult] = []
+    for sym in ctx.settings.market.instruments():
+        for tf in ctx.settings.market.timeframes:
+            i = store.info(sym, tf)
+            name = f"data {sym} {tf}"
+            if not i.rows or i.first is None or i.last is None:
+                out.append(CheckResult(name, Status.WARN, "no data yet (bna data update)"))
+            else:
+                out.append(
+                    CheckResult(name, Status.OK, f"{i.rows:,} rows, {i.first:%Y-%m-%d} .. {i.last:%Y-%m-%d}")
+                )
     return out
 
 

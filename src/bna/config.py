@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import os
 from contextvars import ContextVar
-from datetime import time
+from datetime import date, time
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -62,6 +63,11 @@ class MarketSection(_Section):
         "15minute",
         "day",
     ]
+    backfill_start: date = date(2015, 1, 1)
+
+    def instruments(self) -> dict[str, str]:
+        """Our short symbol name -> Kite "EXCHANGE:TRADINGSYMBOL"."""
+        return {"BANKNIFTY": self.banknifty, "NIFTY": self.nifty, "VIX": self.vix}
 
 
 class ScheduleSection(_Section):
@@ -107,6 +113,16 @@ class BudgetSection(_Section):
 
 class KiteSection(_Section):
     redirect_url: str = "http://127.0.0.1:8765/kite/callback"
+    request_interval_s: float = Field(default=0.35, ge=0.0)  # Kite historical API allows ~3 requests/second
+    max_retries: int = Field(default=5, ge=0)
+
+    @field_validator("redirect_url")
+    @classmethod
+    def _valid_url(cls, v: str) -> str:
+        u = urlparse(v)
+        if u.scheme not in ("http", "https") or not u.hostname:
+            raise ValueError(f"redirect_url must be an http(s) URL, got {v!r}")
+        return v
 
 
 class Settings(BaseSettings):

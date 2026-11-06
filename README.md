@@ -9,7 +9,7 @@ Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Day-to-day commands: [do
 | Phase | Status |
 |---|---|
 | 0. Foundation | done |
-| 1. Data | next |
+| 1. Data | Kite login, download, store and quality checks done (expiry / holiday calendar next) |
 
 ## Quick start (Mac, development)
 ```bash
