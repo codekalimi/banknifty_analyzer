@@ -81,3 +81,12 @@ uv run bna facts scan --from 2015-02-01  # how often each rule fires (all 11 yea
 ```
 - Rule definitions: `docs/RULES.md`. Parameters: `rules/rules_v001.yaml`.
 - Golden tests (`tests/golden/`) pin the engine to the hand-analysed days of 29 Oct – 6 Nov 2026.
+
+## Backtests
+```bash
+uv run bna backtest rules                # each rule vs next day, in-sample (<2023) and out-of-sample (2023+)
+uv run bna backtest rules --rebuild      # rebuild the signal table (after changing rules or detectors)
+uv run bna backtest rules --split 2024-01-01
+```
+- The signal table is cached in `data/research/` per rules version and last data day. JSON reports go to `data/reports/backtest/`.
+- Dated summaries of important runs: `docs/results/`.
