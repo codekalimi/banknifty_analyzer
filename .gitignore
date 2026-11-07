@@ -11,8 +11,8 @@ build/
 *.egg-info/
 
 # App data and secrets (never commit)
-data/
-secrets/
+/data/
+/secrets/
 .env
 .env.*
 
