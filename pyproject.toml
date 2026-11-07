@@ -19,6 +19,8 @@ dependencies = [
     "scipy>=1.18.1",
     "anthropic>=2.6.0",
     "pypdf>=7.0.0",
+    "streamlit>=1.40",
+    "plotly>=5.24",
 ]
 
 [project.scripts]
@@ -57,6 +59,7 @@ ignore = ["S101"]  # assert is fine in tests
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S105", "S106"]  # fake secrets in tests
+"src/bna/ui/**" = ["E501", "RUF001", "S603", "S112"]  # UI prose text; subprocess runs fixed bna commands only
 "research/**" = ["E501", "N802", "N803", "N806", "E741", "SIM102", "RUF001"]  # research scripts: book prose, math names, × sign
 
 [tool.pyright]

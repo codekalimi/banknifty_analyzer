@@ -65,6 +65,45 @@ def main(
 
 
 @app.command()
+def ui(
+    port: Annotated[int, typer.Option(help="Port on this Mac")] = 8501,
+    no_browser: Annotated[bool, typer.Option(help="Don't open the browser")] = False,
+) -> None:
+    """Open the web UI in your browser (local only, nobody else can reach it)."""
+    import subprocess
+    import sys
+    import threading
+    import webbrowser
+    from pathlib import Path
+
+    page = Path(__file__).parent / "ui" / "app.py"
+    cmd = [
+        sys.executable,
+        "-m",
+        "streamlit",
+        "run",
+        str(page),
+        "--server.address",
+        "127.0.0.1",
+        "--server.port",
+        str(port),
+        "--server.headless",  # no first-run e-mail question; we open the browser ourselves
+        "true",
+        "--client.toolbarMode",
+        "minimal",
+        "--browser.gatherUsageStats",
+        "false",
+        "--theme.base",
+        "light",
+    ]
+    url = f"http://127.0.0.1:{port}"
+    console.print(f"Opening {url}  (keep this window open; press Ctrl+C here to stop)")
+    if not no_browser:
+        threading.Timer(2.5, webbrowser.open, [url]).start()
+    raise typer.Exit(subprocess.call(cmd))  # noqa: S603 (fixed command)
+
+
+@app.command()
 def doctor() -> None:
     """Check the whole setup. Exit code 1 if anything is broken."""
     s = _settings()

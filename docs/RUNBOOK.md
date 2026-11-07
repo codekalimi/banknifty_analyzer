@@ -2,6 +2,15 @@
 
 All commands are run from the project folder: `cd ~/Downloads/BankNifty/banknifty_analyzer`
 
+## Web UI (easiest way)
+```bash
+uv run bna ui            # opens http://127.0.0.1:8501 in your browser; keep the terminal open
+```
+- Sidebar: Kite login status, data date, AI spend, and the daily buttons (1 Log in to Kite, 2 Update data).
+- Tabs: Claude plan (with the data-study notes and the paid "Make the Claude plan" button), Chart (last 3 sessions with the plan's levels), Rules plan (free), Saved plans, Book & help.
+- It runs only on this Mac (127.0.0.1); nobody else can open it. Stop it with Ctrl+C in the terminal.
+- The buttons run the same `bna` commands as the terminal, so both always agree.
+
 ## Health check
 ```bash
 uv run bna doctor        # OK / WARN / FAIL for every part; exit code 1 if anything failed
