@@ -18,7 +18,7 @@ from enum import StrEnum
 from bna.config import PROJECT_ROOT, Settings
 from bna.secrets import SECRETS, FileStore, SecretStore, mask
 
-CURRENT_PHASE = 1
+CURRENT_PHASE = 4
 DATA_SUBDIRS = ("parquet", "reports", "logs")
 
 

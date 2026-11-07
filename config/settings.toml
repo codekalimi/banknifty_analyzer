@@ -22,8 +22,26 @@ weekly_day = "sat"
 weekly_time = "10:00"
 
 [ai]
-model_live = "claude-opus-5-5"
-model_research = "claude-sonnet-5-5"
+model_live = "claude-opus-5-5"        # daily plans
+model_research = "claude-sonnet-5-5"  # AI backtests
+effort_live = "high"
+effort_research = "medium"
+max_tokens = 16000
+use_fallbacks = true                  # server-side fallback if the model declines a request
+expected_output_tokens = 6000         # used for the pre-call budget estimate
+
+# USD per million tokens (cache_write = 5-minute TTL). Check https://claude.com/pricing when models change.
+[ai.prices."claude-opus-5-5"]
+input = 4.0
+output = 20.0
+cache_read = 0.20
+cache_write = 5.0
+
+[ai.prices."claude-sonnet-5-5"]
+input = 2.0
+output = 10.0
+cache_read = 0.20
+cache_write = 2.5
 
 [budget]                   # US dollars per calendar month
 monthly_usd = 100

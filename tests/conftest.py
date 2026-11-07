@@ -33,4 +33,5 @@ def with_kite_keys(isolated_env: Path) -> Path:
     store = FileStore(isolated_env / "secrets")
     store.set("kite_api_key", "testkey12345")
     store.set("kite_api_secret", "testsecret12345")
+    store.set("anthropic_api_key", "sk-ant-test-12345")
     return isolated_env

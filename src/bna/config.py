@@ -88,9 +88,36 @@ class ScheduleSection(_Section):
         return self
 
 
+class ModelPrice(_Section):
+    """US dollars per million tokens. cache_write is the 5-minute TTL price (1.25x input)."""
+
+    input: float = Field(gt=0)
+    output: float = Field(gt=0)
+    cache_read: float = Field(gt=0)
+    cache_write: float = Field(gt=0)
+
+
+Effort = Literal["low", "medium", "high", "xhigh", "max"]
+
+
 class AISection(_Section):
     model_live: str = "claude-opus-5-5"
     model_research: str = "claude-sonnet-5-5"
+    effort_live: Effort = "high"
+    effort_research: Effort = "medium"
+    max_tokens: int = Field(default=16000, ge=1024)
+    use_fallbacks: bool = True  # server-side fallback model if the main model declines
+    expected_output_tokens: int = Field(default=6000, ge=0)  # for pre-call budget estimates
+    prices: dict[str, ModelPrice] = {
+        "claude-opus-5-5": ModelPrice(input=4.0, output=20.0, cache_read=0.20, cache_write=5.0),
+        "claude-sonnet-5-5": ModelPrice(input=2.0, output=10.0, cache_read=0.20, cache_write=2.5),
+    }
+
+    def price(self, model: str) -> ModelPrice:
+        """Price for a model. Unknown models (e.g. a fallback) cost the most expensive known rate."""
+        if model in self.prices:
+            return self.prices[model]
+        return max(self.prices.values(), key=lambda x: x.output)
 
 
 class BudgetSection(_Section):

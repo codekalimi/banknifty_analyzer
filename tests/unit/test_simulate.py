@@ -57,6 +57,17 @@ def test_entry_bar_can_stop_but_not_target() -> None:
     assert simulate(plan(BUY), b2, slippage=0).outcome == "target"  # target reached only on the next bar
 
 
+def test_open_beyond_stop_is_no_trade() -> None:
+    b = bars([(1000, 1001, 990, 995), (945, 950, 930, 940)])  # opens below the 950 stop
+    assert simulate(plan(BUY), b, slippage=0).outcome == "no_trade"
+
+
+def test_r_uses_planned_risk() -> None:
+    b = bars([(1000, 1001, 990, 995), (970, 975, 960, 972), (972, 1045, 970, 1040)])
+    r = simulate(plan(BUY), b, slippage=0)
+    assert r.entry == 970 and r.r == pytest.approx((1040 - 970) / 30, abs=0.001)  # planned risk 980 - 950
+
+
 def test_gap_through_fills_at_open() -> None:
     b = bars([(1000, 1001, 990, 995), (970, 975, 960, 972), (972, 1045, 970, 1040)])
     r = simulate(plan(BUY), b, slippage=0)

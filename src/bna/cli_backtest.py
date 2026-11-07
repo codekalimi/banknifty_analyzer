@@ -208,3 +208,133 @@ def plans(
             )
             console.print(f"rules_v1 {r.period} by open: {parts}; outcomes {r.outcomes}")
     console.print(f"Report: {path}")
+
+
+@backtest_app.command("ai")
+def ai_backtest(
+    start: Annotated[
+        str, typer.Option("--from", help="First plan day (after the model's training cutoff)")
+    ] = "2026-07-01",
+    end: Annotated[
+        str, typer.Option("--to", help="Last plan day (before the worked examples, 28 Oct 2026)")
+    ] = "2026-10-22",
+    model: Annotated[str, typer.Option(help="live (the daily model) or research (cheaper)")] = "live",
+    max_usd: Annotated[float, typer.Option(help="Stop when this run has spent this much")] = 12.0,
+    factor: Annotated[float, typer.Option(help="Price scaling to hide real levels (1 = off)")] = 1.0,
+) -> None:
+    """AI plans vs rules-only plans on the same days, both played on next-day 5-minute bars.
+
+    Uses the backtest knowledge pack (no worked examples or evidence, which contain later data).
+    Results are saved per day and the run resumes where it stopped.
+    """
+    import pandas as pd
+
+    from bna.agent.analyst import analyze, make_client
+    from bna.agent.knowledge import build_pack
+    from bna.agent.rules_only import make_plan
+    from bna.backtest.simulate import simulate
+    from bna.data.marketview import CandleCache, MarketView
+    from bna.engine.facts import build_facts
+    from bna.ops.budget import ledger_for
+
+    s = _settings()
+    if model == "live":  # run the daily model, but charge the research pool
+        s = s.model_copy(
+            update={
+                "ai": s.ai.model_copy(
+                    update={"model_research": s.ai.model_live, "effort_research": s.ai.effort_live}
+                )
+            }
+        )
+    p = load_params()
+    cal = TradingCalendar.load(s.data_dir)
+    store = CandleStore(s.data_dir)
+    cache = CandleCache(store)
+    five = cache.frame("BANKNIFTY", "5minute")
+    by_day = {d: g.reset_index(drop=True) for d, g in five.groupby(five["ts"].dt.date)}
+    d0, d1 = date.fromisoformat(start), date.fromisoformat(end)
+    days = [d for d in cal.days if d0 <= d <= d1 and cal.next_trading_day(d) in by_day]
+    out_path = (
+        s.data_dir / "reports" / "backtest" / f"ai_{s.ai.model_research}_{start}_{end}_f{factor:g}.parquet"
+    )
+    done = pd.read_parquet(out_path) if out_path.exists() else pd.DataFrame()
+    done_days = set(pd.to_datetime(done["made_on"]).dt.date) if not done.empty else set()
+    client, ledger, kp = make_client(s), ledger_for(s), build_pack("backtest")
+    spent, rows = 0.0, done.to_dict("records") if not done.empty else []
+    console.print(
+        f"{len(days)} days, {len(done_days)} already done. Model {s.ai.model_research}, "
+        f"pack {kp.short}, cap ${max_usd:.2f}"
+    )
+    for d in days:
+        if d in done_days:
+            continue
+        if spent >= max_usd:
+            console.print(f"[yellow]Stopped at the ${max_usd:.2f} cap.[/]")
+            break
+        f = build_facts(MarketView(cache, d), cal, p)
+        bars = by_day[cal.next_trading_day(d)]  # type: ignore[index]
+        r = analyze(f, p, cal, s, client, ledger, purpose="research", pack=kp, factor=factor, cache=True)
+        spent += r.cost_usd
+        slip = p.plan.slippage_pts * f.scale
+        for pol, plan_ in (("ai", r.plan if r.used_ai else None), ("rules_v1", make_plan(f, p))):
+            if plan_ is None:
+                continue
+            t = simulate(plan_, bars, slip)
+            rows.append(
+                {
+                    "made_on": d,
+                    "policy": pol,
+                    "bias": plan_.bias,
+                    "confidence": plan_.confidence,
+                    "open_type": t.open_type,
+                    "action": t.action,
+                    "outcome": t.outcome,
+                    "points": t.points,
+                    "r": t.r,
+                    "ai_cost": r.cost_usd if pol == "ai" else 0.0,
+                    "ai_note": r.note if pol == "ai" else "",
+                    "attempts": r.attempts if pol == "ai" else 0,
+                    "plan_json": plan_.model_dump_json(),
+                }
+            )
+        mark = "AI" if r.used_ai else f"[yellow]rules ({r.note[:40]})[/]"
+        last = [x for x in rows if x["made_on"] == d]
+        console.print(
+            f"{d} {mark}: "
+            + "  ".join(
+                f"{x['policy']} {x['bias'][:4]} {x['open_type']} {x['outcome']} {x['points']:+.0f}"
+                for x in last
+            )
+            + f"  ${r.cost_usd:.3f}"
+        )
+        pd.DataFrame(rows).to_parquet(out_path, index=False)
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return
+    t = Table(title=f"AI vs rules-only, {df['made_on'].nunique()} days ({start}..{end})")
+    for col in ("Policy", "Plans", "Trades", "Win", "Avg R", "Total pts", "PF", "AI cost"):
+        t.add_column(col)
+    for pol, g in df.groupby("policy"):
+        tr = g[g["outcome"].isin(["target", "stop", "time"])]
+        wins, losses = tr[tr["points"] > 0]["points"].sum(), -tr[tr["points"] < 0]["points"].sum()
+        t.add_row(
+            str(pol),
+            str(len(g)),
+            str(len(tr)),
+            _pct(float((tr["points"] > 0).mean()) if len(tr) else float("nan")),
+            f"{tr['r'].mean():+.3f}" if len(tr) else "-",
+            f"{tr['points'].sum():+,.0f}",
+            f"{wins / losses:.2f}" if losses else "-",
+            f"${g['ai_cost'].sum():.2f}",
+        )
+    console.print(t)
+    paired = df.pivot_table(index="made_on", columns="policy", values="r", aggfunc="sum").dropna()
+    if {"ai", "rules_v1"} <= set(paired.columns) and len(paired) > 5:
+        from scipy.stats import ttest_rel
+
+        diff = paired["ai"] - paired["rules_v1"]
+        pv = float(getattr(ttest_rel(paired["ai"], paired["rules_v1"]), "pvalue"))  # noqa: B009
+        console.print(
+            f"Same days ({len(paired)}): AI minus rules = {diff.mean():+.3f} R per day (paired p = {pv:.3f})"
+        )
+    console.print(f"Saved: {out_path}")

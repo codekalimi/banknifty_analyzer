@@ -1,0 +1,373 @@
+Support and Resistance - transcript of the teacher's audio (speech recognition, translated to English; may contain small errors)
+
+[00:00] Hello everyone, how are you all? Today we are going to talk about support resistance.
+[00:05] How can we mark support resistance on a technical basis for intraday trading?
+[00:11] Today's work will be 95% technical, 5% other points will be.
+[00:16] We have kept technical so that a new trader can also understand how to apply support resistance.
+[00:22] Support resistance can be done well from other points, but it is a little difficult to understand them.
+[00:29] especially for new traders
+[00:31] so I want that whoever is watching this session
+[00:33] they can easily identify their support resistance in intraday trade
+[00:37] you have to keep one thing in mind
+[00:39] this method will work more when there is good momentum in the market
+[00:43] or when you are seeing any trend
+[00:45] when the market works in a range
+[00:47] like if we consider bank nifty
+[00:49] it is moving in the middle of 100 to 150 points
+[00:51] so there you can't use this method to apply support resistance
+[00:55] similarly when the market is volatile
+[00:57] sometimes gap open and then down, sometimes gap open and then up
+[01:01] so when such situation is there in market or suddenly in market it is going up and then down
+[01:07] in such moment you can't use support resistance
+[01:11] you can use it when there is good momentum like in bank nifty there is 400-500 point momentum
+[01:16] or like there is good trend in market, in this kind of method you can mark support resistance
+[01:22] because here also trader has big problem that how we can make trade here
+[01:26] If we make a trade, then there is a risk of retracement, if not, then the momentum will be lost.
+[01:32] So in such a market, how far will the market go up, from where will the retracement take, from where will the support take, from where will the resistance take, we are going to learn that today.
+[01:40] For this, I am going to use a tool called Fibonacci Retracement.
+[01:44] You must have heard, if you haven't heard, then you will see how it will look.
+[01:48] In this, we are going to use only one number, which number is my favorite, 0.61%.
+[01:54] we are not going to use the other numbers
+[01:57] we have to follow only one number
+[02:00] which is 0.6%
+[02:02] we will use this to identify support and resistance
+[02:06] when we have to identify support
+[02:09] we will attach fibonacci from the lower side of the chart to the upper side
+[02:13] and if we have to find resistance
+[02:16] we will attach fibonacci from the upper side to the lower side
+[02:19] you understood
+[02:20] if you didn't understand then no problem
+[02:21] when we attach it you will understand
+[02:23] this is the technical work that you have to do in Fibonacci
+[02:27] in the 5% that was left for you, you have to see the point from where you have to put it
+[02:37] for this I will tell you one more thing that we will put it in bank nifty, nifty, and sensex
+[02:44] and we will also do some backtest, if there is any mistake then we will rectify it
+[02:49] first we will start with bank nifty
+[02:51] as we can see that the market is going up
+[02:54] so we have to see from where we can put support in the market
+[02:57] from where it will retrace or not
+[02:59] so for this we have to take fibonacci tool
+[03:04] after that we have to see the point where most people have started buying
+[03:11] let's remove it
+[03:13] so if we see the chart then tell you what will be the point where you will see that most of the people have started buying
+[03:21] according to me I can tell you that as soon as the high will cross in the market
+[03:25] it is not that you don't know
+[03:28] if the high will cross then most of the traders have started buying because the market has given a breakout
+[03:33] hold then it is going up
+[03:35] so I think when the market will break out then definitely the buyer will start buying
+[03:44] now we can't do anything about the sellers but the buyers will definitely work after the break out
+[03:51] this is not so difficult that if we consider another point like the market break out of round number
+[03:58] or the market break out of closing price
+[04:01] you can consider any such situation
+[04:04] that point where majorly other people will start buying
+[04:07] so here you can see a higher point in the market
+[04:09] so here I think as it will be cross
+[04:11] this is the point where we can keep
+[04:13] but if you try to analyze this chart a little more
+[04:17] if you want to do a little better in the market
+[04:18] then you will also see that what the market has done
+[04:20] here is the level of 50,000
+[04:22] and exactly from that level it has taken support
+[04:25] so when we look at this chart carefully
+[04:27] then you will understand
+[04:28] that where most people started buying in the market
+[04:32] if someone wants to buy
+[04:34] as soon as it is seen in the market
+[04:36] that exactly 50,000 has taken support
+[04:38] after that when a big green candle is made
+[04:40] then from somewhere other people have started entering
+[04:43] so for me two points are being made here
+[04:45] either I can consider this point
+[04:47] or I can consider the breakout point
+[04:50] if I consider the breakout point
+[04:52] then I think
+[04:54] 0.2% error will be there
+[04:56] according to retracement check
+[04:58] as you can see
+[05:00] I will put Fibonacci
+[05:02] here you will put Fibonacci
+[05:04] if you take the breakout point
+[05:06] as you can see the buyer has started to come
+[05:08] you will continue to extend
+[05:10] till the time the market is going up
+[05:12] you will not do anything
+[05:14] you see what retracement is happening
+[05:16] when chart is made
+[05:18] you don't know what is going to happen
+[05:20] but when you are in the live market
+[05:22] you have to continue to extend it
+[05:24] you can see that the market has stopped from here
+[05:28] and gave a rejection, so you have to see how much is the rejection coming
+[05:32] the rejection was small, from 0.23 or 0.38
+[05:36] the market started to go up again, this momentum is not of our use
+[05:40] no support can be made here, extend more in the market
+[05:44] as the market is going up, the market again made a high here
+[05:48] you have to stop here, after stopping, you have to see how much is the selling in the market
+[05:52] selling is happening, small big selling happened, from 0.328 the market started to rise again,
+[05:58] this point is of no use to us, we don't have to use it here, then we have to see that the market
+[06:02] or the higher point is breaking out, if it breaks out, then we will extend further, if it does not break out,
+[06:08] then we will extend it to the right side, so we will see that the market has not yet frozen the high,
+[06:13] and then what the market did, gave a rejection again, from somewhere here, you will see rejection,
+[06:20] then when the market will reach exactly 0.61%
+[06:25] then we can mark our support
+[06:28] this is your support mark
+[06:30] and here we can expect an upside momentum in the market
+[06:36] because the market gave a continuous momentum
+[06:38] the buyer started sitting here
+[06:41] then we ignored the small retracement
+[06:44] exactly when the retracement of 0.61% happened
+[06:47] we have to consider that market can go up after retracement
+[06:52] and market did the same thing
+[06:54] it took support and then went up
+[06:56] so this is a support for us
+[06:58] we didn't consider any support in middle
+[07:01] but as soon as it took support, it gave a good momentum to the market
+[07:04] so we have to identify support to trade intraday in this market
+[07:09] if you want to identify resistance
+[07:10] then when a chart of selling is made
+[07:12] then you have to take it from higher to lower point
+[07:16] and if selling starts to come in the market
+[07:19] and if it gives 0.61% retracement
+[07:22] then you can expect rejection again
+[07:25] until the retracement is not done, you will not work there directly
+[07:29] you can use it in another way
+[07:31] suppose you took a selling trade here
+[07:34] market was going up
+[07:36] and you made a mind and took a selling trade here
+[07:39] you did the selling trade but now you have to see where to book
+[07:43] where will your target be booked
+[07:44] so you can book your target around 0.61%
+[07:48] so you can use it like this also
+[07:50] if you have made any trade
+[07:51] or you think that you have made a selling trade
+[07:55] so if the market goes down then how much will it go
+[07:57] so you can take this in your favor
+[07:59] so in the same way we will see in the other index also
+[08:02] in this what I was telling you the point
+[08:04] you can take that point near the higher point when the breakout happened
+[08:07] when the continuum momentum happened
+[08:08] you can take that point there also
+[08:09] or if you want to do something good
+[08:11] that we can identify something exactly
+[08:13] so you can see that as soon as market will make this candle with 50k support
+[08:17] then buyer will come here
+[08:19] so you can consider this point also in market
+[08:22] so you will get exactly number
+[08:24] so you can see that exactly market will take support from here
+[08:28] so as soon as green candle will be made then market will do upside movement again
+[08:32] here retracement will be done, no more retracement will be done
+[08:35] if it will go up, if it will not go then it will fall
+[08:38] in that you have to give SL or in market you will get trade
+[08:42] so this is not always work
+[08:44] in most of the situation market works in this way
+[08:48] now see what we do
+[08:50] we have seen bank nifty
+[08:52] we see nifty
+[08:54] we have a continuous momentum in nifty
+[08:56] so here we found a point where most of the people have started buying
+[08:58] so in this way we can see any point
+[09:02] any support here
+[09:04] like any price support
+[09:06] there is no such support
+[09:08] so what we will see
+[09:10] definitely buyers will come here and this will be our point from where we have to start fibonacci
+[09:15] ok so what we do in this is we put our tool again from here we will start almost
+[09:19] near the breakout continue we will extend upwards see if there is any rejection in the market
+[09:24] then how much is coming there is no major rejection we will take it up the market continues to move upwards
+[09:31] from here we started getting selling but not much happened again the market turned so we will not do anything
+[09:36] market will run then market will go up and take it to the higher point
+[09:42] then again market started selling but this time market gave exactly 0.61% retracement
+[09:48] so this is a good point for us
+[09:52] here we can see that market is going to rotate
+[09:55] you can do two things here if you have made a selling trade
+[09:58] you can make a plan to do target booking or you can make a buying plan in the market
+[10:03] So this is how you will get a setup and a way to work
+[10:07] You will get to know that the market is doing so much momentum
+[10:09] So if the retracement is going to give, then how much can it give
+[10:12] In the same way, we can also backtest them
+[10:15] If you want to backtest, as you can see here that the market has done a lot of momentum
+[10:20] Now there is no retracement here, so we can't do anything in it
+[10:23] If there is retracement, then we can find out how much it will be
+[10:27] But if it is not happening, then it is okay, the name of the car is running
+[10:30] if it is going up then no problem the market will continue to go
+[10:33] so you have to see this way
+[10:35] if there is retracement then we will know how much to happen
+[10:37] how will we know?
+[10:38] like we take this chart
+[10:40] so what will happen in the market?
+[10:41] here we will see that where the market has made a breakout
+[10:43] almost the market has started to come out from here
+[10:45] and see what happens in such a market
+[10:47] that there is a big momentum in the market
+[10:49] so you can consider a retracement from here
+[10:51] but still it will go up and down a little
+[10:53] ok
+[10:54] there will be no problem in that
+[10:56] so what you have to do is if you have to check retracement here
+[10:59] then take the breakout point from here and continue to put in the market
+[11:03] if you see any retracement then you will see that where is 0.67%
+[11:08] from here you have to consider the retracement
+[11:10] if it will do then it will do this much, if it will not do then let it go, there is no problem, let it go
+[11:14] it is not necessary to fall but if retracement will happen and if it will follow the continue trend
+[11:19] then how much retracement will go in the same trend, you can guess that
+[11:23] as you can see here that market was going up continuously then it went up and then market gave retracement
+[11:29] now we have to check retracement so how will you check?
+[11:31] so see in market it is going up but here also the market is giving retracement
+[11:36] so we don't have to take these points, if you check these points also then you will know how much retracement is happening
+[11:41] if you will put this and check retracement then you can see here also
+[11:45] you can see it, I don't know
+[11:48] see here also see the momentum of market upside when retracement was done then how much it did 0.61%
+[11:56] but we don't mark on such a small level, if you want to use it then you can do it, but if you look at the chart carefully, then the market was almost retracement here
+[12:06] when market will be closed, many people will buy here
+[12:11] market was going up, so buyers will be sitting here
+[12:15] so if someone bought here, how much retracement will the market do for him?
+[12:19] to understand that we can use the fibonacci tool
+[12:23] like we put here, took it up, where is the market going up?
+[12:27] let it go as far as it is going, you don't have to stop
+[12:30] but when selling comes, then you know how much retracement it will do
+[12:34] you will see 0.61%
+[12:37] ok you can see
+[12:40] we are not looking at one chart we are trying to follow the same thing
+[12:43] but the point you have to keep in mind
+[12:46] that where the buyer is activated
+[12:49] ok the more you go up this point
+[12:52] the more your technical will be strong
+[12:55] you don't have to do anything later
+[12:58] the 5% you have to do is that you have to find the buyer's point
+[13:01] and it is not so difficult to find the buyer's point
+[13:04] we have to see the breakout
+[13:07] we have to see the breakout only
+[13:10] on that basis we have found the retracement
+[13:13] here as the breakout happened we have measured this point
+[13:16] this is the point which you don't know
+[13:19] you know that if the higher point of any chart is breakout
+[13:22] or if there is breakdown of any major level support
+[13:25] then there are sellers there
+[13:28] we have to take that point for ourselves
+[13:31] So this is the point of retracement for us, we checked the retracement, we went back and saw that if you see this chart in the market, then the market was already doing retracement, we also checked this retracement, you can do it again, there are small small retracement, you will also get it somewhere around 0.61%, if the market wants to continue the trend, if you don't want to, then it will rotate totally, it is a different matter, but if you have to go in that trend, you know where to take support, then it takes you normally around 0.61%.
+[13:59] If we see the chart in the market, then if we see the retracement of the closing price, then we consider this point and as soon as we consider this point, we get exactly the point where the market retracement.
+[14:14] The buyer must have come here, the market gave a gap up the next day, until it went up, let it go, as soon as the retracement happened, we got exactly our point.
+[14:23] so this is our technical work
+[14:25] we can go further
+[14:27] we keep looking at the chart
+[14:29] in the market
+[14:31] we can see a major retracement
+[14:33] we can see this retracement
+[14:35] we check this
+[14:37] because there was a continual momentum in the market
+[14:39] so let's see how much retracement it does
+[14:41] so which point will you take
+[14:43] you tell me from your side
+[14:45] I have already found
+[14:47] you tell me which point you are going to take
+[14:49] you should know the chart while looking
+[14:51] you have to find the same way, tell me which point you have to take, from where most of the buyers will come, so according to me you must have understood
+[14:58] which point we have to take, this point will be ours, the market has started to go up after breaking somewhere here, so what we will do is
+[15:05] check the retracement, we will take the same point and continue upside and find out, then what you will see in the market
+[15:12] then you will see that the retracement is happening around 0.61% and you have to mark this point
+[15:17] you can see some error, you can see some points above and below, but you will have to pay attention that the market has made a big upside candle
+[15:24] the market has given gaps and so on, so sometimes what happens is that buyers start coming a little earlier
+[15:28] so what you can do is that you can consider this support, what will happen with that, your point will come exactly
+[15:33] that the market went up, retracement went up, it started going up, so somewhere around 0.61% you will see support
+[15:41] so there will be some error but I am telling you again that the more accuracy you have to find out exactly where the buyer is sitting, the more you will be able to identify 0.61% in the market
+[15:56] and you will get it normally if you work exactly in the market
+[15:59] we have not seen only one chart but we have seen many charts but for this condition only there should be good momentum in the market
+[16:06] if the market is moving at one place then how will you identify there
+[16:10] when the momentum is good then you will know the retracement
+[16:14] and it is not difficult, we just have to see the breakout
+[16:17] we have to see the momentum directly
+[16:19] where there is a breakout, we get it normally
+[16:22] so let's see the census
+[16:24] so here we have to follow the same process
+[16:27] you will use the same tool, you are going to use the Fibonacci tool
+[16:31] from where to use, I have found it, you identify it first
+[16:35] I will give you some time, try to find here, where to put, from here, from here, where will be our first point from where we have to check the retracement
+[16:45] I think you must have identified it, so I will make it a little easy for you, so from where the breakout must have happened in the market,
+[16:53] so we can see the breakout here, let's take a little chart like this, the breakout market must have done from here,
+[16:59] this is the point from where we have to use
+[17:02] if you see carefully
+[17:05] see what happened in the market
+[17:06] there was an upside momentum
+[17:08] there was a retracement
+[17:10] even from here the breakout market has given
+[17:13] see the momentum is already going on
+[17:15] as soon as the market started to rise
+[17:18] the buyers must have come here
+[17:19] there is a small point difference here
+[17:22] you can take breakout or this
+[17:24] so we put our fibonacci in the market
+[17:26] we will start from here almost and will go up till there
+[17:31] till the time there is no retracement we will continue to extend
+[17:34] we will continue to take and we will stop at the exact point where the selling will start
+[17:40] till the time there is small selling, let's assume that the market was going up
+[17:43] we are talking about live market
+[17:45] let's assume that we have considered our point from here
+[17:48] started moving up from here and from here
+[17:51] here some rejection started coming in the market
+[17:53] so we will stop here, if it keeps going down then we will see retracement of 0.61%
+[18:00] and from there again there should be momentum of upside according to us
+[18:03] but if there is a small selling then nothing happened then we will keep the market forward
+[18:07] we will extend and then we will see that the market has started falling down by making a high here
+[18:12] so we will stop here and then we will see that the market has gone up again by retracement of exactly 0.61%
+[18:20] if you want to continue the trend then you will go up with this support, if not then it will fall here
+[18:25] so it will not fall, it will fall at some point but if you want to continue the trend then it will not fall
+[18:30] it will go up again with the same support, so this is the point for us
+[18:34] now let's talk about this point, so here you have two points
+[18:38] so you can take the breakout here as soon as there is a good momentum in the market
+[18:42] or you can see the breakout directly so that you are not worried
+[18:45] you can take it directly here, so you will see a small rejection
+[18:48] but as soon as the green candle is made, you will understand that my point is being made here, the market is going to go up here, so there is no problem, you have to practice a little bit, you will find out easily that where the buyer and seller are sitting in the market, just we have to see that the market has made a good candle of breakout here, so somewhere the buyer has started to add here because the market was giving continuous momentum, so if you mark the point from here, then you will get good momentum to see and then you will be able to easily identify the market, how much the retracement is going to be, let's do a little backtest and see, as we saw,
+[19:18] here no retracement happened in continue momentum
+[19:21] some backtrash will have to go here
+[19:24] so see this chart
+[19:27] here already retracement has been given
+[19:30] so we will leave this
+[19:32] so what we saw here
+[19:33] somewhere here the buyer is sitting in the market
+[19:35] and directly the market gave a gap up
+[19:37] so how much will be the retracement
+[19:39] let's check
+[19:40] which point to take
+[19:41] why we didn't take any point behind
+[19:43] because the market has already given them retracement
+[19:46] This is a very small momentum, so we don't have to check such a momentum.
+[19:51] When the good momentum is running, suddenly the gap opens, we will check there.
+[19:55] See what the market did, how good momentum it was doing.
+[19:58] In this, we definitely checked the retracement.
+[20:01] But when it is moving at a very small point, you can put it, you can't put it.
+[20:06] But it is a little difficult to check the retracement in it because the market keeps moving in a range.
+[20:11] but here you can do that when market closes and give a devup the next day
+[20:15] then you will get a point that the buyer traded here last time
+[20:19] and if he traded here then how much retracement can the market give to him
+[20:23] exactly you have to take this point, take it up, how far it opened
+[20:27] take it till here, then the market went up
+[20:31] take it till here, here it came, the market started selling
+[20:35] extend it for left side, then you will see that exactly
+[20:39] market took support again from 0.61% and went up.
+[20:43] If you have a small or big SL, you will know what the market is going to do.
+[20:49] Or if you are selling, you will be able to book your target at the right place.
+[20:53] This is a very easy method that you can use.
+[20:56] You have to keep in mind that the number you have to use is only 0.61%.
+[21:02] There will be good momentum or when there is a good trend, you can use this method.
+[21:08] otherwise when the market is in a range or the market gap opens and falls down and goes up
+[21:14] this method cannot be used in such a market
+[21:16] only for a new trader and a professional trader
+[21:20] they can easily find out in the market how to apply support resistance
+[21:25] for them I have decided this method with you
+[21:28] so I did a backtest somewhere, you should also do it
+[21:30] I saw that we also did a backtest in the sensex
+[21:33] till the momentum was there, you can go back
+[21:35] you can check any retracement
+[21:37] we have done this or not, let's see again, in which point you have to take, as soon as the market
+[21:42] breaks out, you will come out here, you have to take this point, the market has to consider the point from here,
+[21:47] you have to take it to the higher point, then you will see that the market is going up again with support of exactly 0.6%
+[21:54] , so here as much as you do good, as I have not applied here properly, then as much as you will apply, as you will
+[22:00] do it properly in the market, then you will be able to do that much in the market, exactly high, exactly
+[22:04] from where you will get stuck that you will start sitting outside
+[22:08] because the candle is made well, then you will start taking coal from here and there, then you will have to
+[22:12] continue to stand in the market by considering the same point, the more you practice,
+[22:16] the better you will be able to do it, it works well in the trending market
+[22:20] when the market is sideways, when it is volatile
+[22:24] you do not have to use this method, this work is 95%
+[22:28] about somewhere technical, so I think you will be able to understand
+[22:32] you can ask me if you have any questions

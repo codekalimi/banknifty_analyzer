@@ -9,6 +9,8 @@ Conservative fills:
   of prices inside a bar is unknown
 - no entry after entry_until; open trades close at exit_at (time exit)
 - slippage is charged on entry and exit
+- if the bar opens beyond the stop, there is no trade (the idea is already wrong)
+- R = points / planned risk (|entry - stop| as written in the plan)
 """
 
 from __future__ import annotations
@@ -93,9 +95,14 @@ def simulate(plan: Plan, bars: pd.DataFrame, slippage: float) -> TradeResult:
     if fill_i is None:
         res.outcome = "no_fill"
         return res
+    if (up and fill <= stop) or (not up and fill >= stop):
+        # The market opened beyond the stop: the plan's idea is already wrong, so no trade.
+        res.outcome = "no_trade"
+        return res
     fill = fill + slippage if up else fill - slippage
     res.entry, res.entry_time = round(fill, 2), ts[fill_i]
-    risk = abs(fill - stop) or 1.0
+    # R is measured on the PLANNED risk (entry to stop), so a better or worse fill doesn't distort it
+    risk = abs(entry - stop) or 1.0
     exit_px: float | None = None
     for i in range(fill_i, len(bars)):
         hit_stop = lo[i] <= stop if up else h[i] >= stop

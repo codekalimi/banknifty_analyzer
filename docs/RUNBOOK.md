@@ -93,3 +93,30 @@ uv run bna facts plan 2026-10-29         # the plan made at any past close
 ```
 - The signal table is cached in `data/research/` per rules version and last data day. JSON reports go to `data/reports/backtest/`.
 - Dated summaries of important runs: `docs/results/`.
+
+## AI analyst (Claude)
+```bash
+uv run bna ai plan                 # tomorrow's AI plan from the latest close (~$0.45 on Opus 5.5)
+uv run bna ai plan 2026-11-06      # the plan the AI would have made at a past close
+uv run bna ai payload 2026-11-06   # exactly what the AI receives (no API call)
+uv run bna ai pack                 # size of the knowledge packs in tokens (free)
+uv run bna ai spend                # this month's AI spend vs the $100 budget
+uv run bna backtest ai             # AI vs rules-only plans, Jul-Oct 2026 (~$9 on Opus, capped)
+```
+- **Knowledge pack (`knowledge/`):** the analyst instructions, Core Rules, Operator Checklist, worked examples, backtest evidence and the 13 lesson transcripts.
+  - The **backtest** pack leaves out the worked examples and the evidence, because they contain late-2026 prices and results.
+  - Edit `knowledge/analyst_prompt.md` to change how the analyst thinks. The pack hash changes, and every saved plan records which pack made it.
+- **Code checks on every AI plan:**
+  - entries and targets must sit at real candidate levels;
+  - a stop must be on the correct side, with risk inside the limits;
+  - a target must give at least 0.8× the risk;
+  - entry times must respect the cut-off.
+
+  A failed plan is sent back once for a fix. After that, the rules-only plan is used and the output says so.
+- **Budget:** every call is costed and recorded in `data/journal.sqlite`.
+  - Research calls (backtests) stop at $60 a month, so they can never use the live reserve. All calls stop at $100.
+  - Prices are in `config/settings.toml`.
+- **Safety fallback:** if the model declines a request, the server retries it on a fallback model (`fallbacks: "default"`). Turn it off with `use_fallbacks = false`.
+- **Dates and backtest honesty:**
+  - The AI sees relative days (D0, D-1…), never calendar dates.
+  - For backtests on days before the model's training cutoff (mid-2026), use `--factor 0.9` (or similar) to shift all prices so remembered levels don't help.
