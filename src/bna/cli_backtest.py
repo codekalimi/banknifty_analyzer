@@ -257,9 +257,13 @@ def ai_backtest(
     by_day = {d: g.reset_index(drop=True) for d, g in five.groupby(five["ts"].dt.date)}
     d0, d1 = date.fromisoformat(start), date.fromisoformat(end)
     days = [d for d in cal.days if d0 <= d <= d1 and cal.next_trading_day(d) in by_day]
-    out_path = (
-        s.data_dir / "reports" / "backtest" / f"ai_{s.ai.model_research}_{start}_{end}_f{factor:g}.parquet"
-    )
+    if pack not in ("backtest", "backtest_book"):
+        raise typer.BadParameter(
+            "use a backtest pack (no worked examples/evidence): backtest or backtest_book"
+        )
+    suffix = "" if pack == "backtest" else f"_{pack}"  # each pack has its own results file
+    name = f"ai_{s.ai.model_research}_{start}_{end}_f{factor:g}{suffix}.parquet"
+    out_path = s.data_dir / "reports" / "backtest" / name
     done = pd.read_parquet(out_path) if out_path.exists() else pd.DataFrame()
     done_days = set(pd.to_datetime(done["made_on"]).dt.date) if not done.empty else set()
     client, ledger, kp = make_client(s), ledger_for(s), build_pack(pack)  # type: ignore[arg-type]
