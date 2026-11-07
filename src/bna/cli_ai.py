@@ -41,7 +41,9 @@ def pack() -> None:
     t = Table(title="Knowledge packs")
     for col in ("Pack", "SHA", "Characters", "Tokens", "Uncached input cost", "Cached read cost"):
         t.add_column(col)
-    for name in ("live", "backtest"):
+    from bna.agent.knowledge import PACKS
+
+    for name in PACKS:
         kp = build_pack(name)  # type: ignore[arg-type]
         n = client.messages.count_tokens(
             model=s.ai.model_live, system=kp.text, messages=[{"role": "user", "content": "x"}]
@@ -56,6 +58,15 @@ def pack() -> None:
             f"${n * pr.cache_read / 1e6:.4f}",
         )
     console.print(t)
+
+
+@ai_app.command("book-extract")
+def book_extract() -> None:
+    """Extract the study book PDF into knowledge/study_book.txt (for the *_book packs)."""
+    from bna.agent.knowledge import extract_book
+
+    out = extract_book()
+    console.print(f"Wrote {out} ({len(out.read_text(encoding='utf-8')):,} characters)")
 
 
 @ai_app.command("payload")

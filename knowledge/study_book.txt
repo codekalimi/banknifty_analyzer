@@ -1,0 +1,3196 @@
+[page 1]
+BankNifty Trading
+ Complete Study Book
+ Detailed notes from 13 video lessons by Trader Lakshya
+ Made from the teacher's audio and the chart screens, checked lesson by lesson
+
+[page 2]
+Contents
+Part 1 – Mindset and psychology
+   Chapter 1. Profitable Mindset
+3
+   Chapter 2. Market Psychology
+10
+   Chapter 3. Retailer Psychology
+18
+Part 2 – Building your method
+   Chapter 4. Trading Setup
+25
+   Chapter 5. Support and Resistance
+33
+   Chapter 6. Indicators and Volume Profile
+40
+Part 3 – Stop losses and traps
+   Chapter 7. SL Hunting
+47
+   Chapter 8. How to Find SL and Target
+55
+   Chapter 9. Traps in the Market
+62
+Part 4 – The operator
+   Chapter 10. The Operator
+69
+   Chapter 11. Operator Entry and Exit
+77
+   Chapter 12. How Operators Make Entry and Exit
+84
+Part 5 – Putting it together
+   Chapter 13. How to Analyse BankNifty
+92
+How to use this book
+Read the parts in order. Part 1 is about your own mind, which the teacher says must come before
+any setup.
+Each chapter ends with practice exercises and a timestamp guide for re-watching that video.
+The chapters repeat a few core ideas on purpose: who is trapped, whose stop loss is where, and
+which side the operator is on.
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+
+[page 3]
+Chapter 1
+ Profitable Mindset
+ Emotional strength, money management and how to learn candlesticks from turning
+ points
+ Detailed study notes from the video lesson “profitable mindset.mp4” (Trader
+ Lakshya, about 13 minutes)
+ 04:15 – The teacher's board: trading success needs emotional strength, money seen as a number (P/L), and money
+ management (10K / 1L / 1Cr).
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 4]
+1. The lesson in one page
+To succeed in any field, you must shape yourself to that field. A trader has to become emotionally
+strong, just like a surgeon. The way to get there is money management. Only after that does
+learning candlesticks and setups pay off.
+Step
+What the teacher says
+Plain meaning
+1. See money as a
+number
+“When you are trading, you have to see
+profit and loss as a number.”
+During market hours, P&L is just a score.
+Feel it only after the market closes.
+2. Manage money
+“To be emotionally strong, you have to do
+money management.”
+Trade an amount that doesn't scare you.
+The right amount is different for every
+person.
+3. Learn the chart
+“Go where the market has taken a turning
+point.”
+Study candles at turning points on 3 to
+5-minute charts, across many charts, for
+months.
+4. Have a roadmap
+“Time will have to be given to the
+market.”
+Expect it to take 2–4 months or more.
+Shortcuts don't exist.
+The core rule of the lesson
+“Before you learn candlesticks, first you have to become emotionally strong.”
+A surgeon with a knife can't operate if he panics. A trader with many setups can't use them if he is
+attached to money.
+2. The doctor example: two mindsets (00:00 – 02:20)
+  A doctor must be emotionally strong. If a patient's family starts crying and the doctor cries too, who
+will do the operation?
+ A doctor has two mindsets: one during the operation, another with his family.
+ A profitable trader is the same. While trading, he sees money only as a number: “some profit,
+some loss, my number is going on”.
+ When trading is closed, he checks whether the day was a loss or a profit. It's not that he has no
+emotions. He just keeps them outside trading hours.
+ “If there is such a feeling even once (during trading), he will not be able to work in the market.”
+People think entry, exit, bigger targets and direction are what matter most. They matter, but only after
+you remove the attachment to money.
+Not the same as “don't care about money” (02:05)
+“It is important to love money.” If you don't want money, you won't push yourself to learn how to
+earn it. The point is to love money outside the trade, and treat it as a number inside the trade.
+
+[page 5]
+3. You must practise this (02:27 – 02:50)
+“You will feel: sir told me today, no problem, tomorrow I will implement it. This will not happen.” If it
+were that easy, everyone would be a trader. Seeing money as a number is a skill you build with
+practice.
+4. Money management: how much should you trade?
+(02:55 – 04:15)
+ 1. Invest in a way that feels balanced: not too much and not too little. You shouldn't feel “I haven't
+put in anything”, nor “I've put in way too much”.
+2. “If I tell you to invest Rs 1 lakh, that would be wrong.” The right amount depends on the person.
+3. For some, Rs 1 lakh is nothing. For others, Rs 10,000 is very important.
+4. If you can't emotionally handle Rs 10,000, trade with Rs 1,000. If Rs 1 crore scares you, trade
+with Rs 1 lakh.
+5. A doctor starts with small operations and does bigger ones as he gains experience, and mistakes
+still happen. Trading grows the same way.
+ 03:30 – “For some, ten thousand will be very important.” The right size is the one that keeps you emotionally calm.
+Example from the teacher (09:15)
+“Whatever money you have: if you like 10 lakh, invest 10 lakh; if you like 1 lakh, invest 1 lakh; if you
+like 10 thousand, invest 10 thousand. But invest the amount with which you can work in the market in
+a stable way.” The point is not a fixed number. It is an amount you can stay calm with.
+A simple test
+If a full stop loss on your trade would make your heart race, make you angry, or make you want to
+“win it back”, your size is too big. Cut it until a loss feels boring.
+
+[page 6]
+5. How to learn candlesticks (04:20 – 08:15)
+People say: “Nobody teaches this” or “I don't know how the chart works.” The teacher says you will
+know if you look at the chart the right way.
+Where to look: turning points
+ 1. Don't just stare at the whole chart. Go to where the market took a turning point: it was falling
+and then went up (or the reverse).
+2. Look closely there: how did the market make the candle? Did it gap up or gap down? How did it
+close? How did it look on the daily, 15-minute and 5-minute charts?
+3. “The structure the market makes, it makes around the turning point.” In the middle of a move,
+“nothing is happening”, and you won't learn anything there.
+Which timeframe
+  Trade on whatever candle you like: 1-minute, 3-minute or 5-minute.
+ But to practise reading candles, use a longer timeframe (3, 5 or 10 minutes).
+ A 1-minute candle's shape doesn't carry much value, and there are too many of them to
+remember. On 3 or 5 minutes (or even 10, 15, 30) you see the structure of the candles and
+remember what kind of candle comes after what kind.
+ 05:30 – “Candle: 1m, (3m, 5m)”. Practise on 3 to 5-minute candles at the turning point (arrow at bottom left).
+How long it takes
+  One chart won't teach you. “You have to see 10 charts, 20 charts regularly.”
+ It may take 2 months, 3 months or 4 months. “It depends on how much you are interested in
+learning.”
+ If you don't practise, you forget, and later you won't remember that you were already taught this.
+
+[page 7]
+6. Emotions first, then setups (08:17 – 09:25)
+  “If you are attached to money, then where will the candle work? You messed up there first.”
+ A doctor can have a knife, but he can't use it until he is emotionally strong.
+ In the same way, you may have many setups and know many candlestick patterns. If you are not
+emotionally strong, you won't be able to use them.
+7. Reading direction: a full chart example (09:27 – 11:25)
+To learn how direction works, look at where the market came from:
+ 1. The market was falling for 2–3 days. What did it do next? It broke out.
+2. After the breakout, how did it come from so low and suddenly go up?
+3. Ask: what did the operator do? He built a good selling position on the other side of the crowd
+and kept adding quantity up to a point.
+4. Then the traders sitting there all had their SL hit. The operator got his result.
+5. But it isn't only selling, or the market wouldn't have been allowed to go up. After those SLs were
+hit, the market went up, so a strong buyer must have been sitting there.
+Connects to other lessons
+This is the same “who is trapped, whose SL gets hit” reading from the “analysis banknifty” and “SL
+hunting” lessons. At every turning point, ask where the buyers and sellers are sitting.
+What to practise (11:25)
+  Look at SL hunting: find where buyers and sellers are sitting.
+ Find where the market is moving from, then look at the candlestick there.
+ Find the direction. Watch the momentum again and again: going up, going down, the momentum
+in the middle, one day's momentum.
+ “Everything will happen slowly.” If it were quick, everyone would already have made easy money
+from the market.
+8. Have a roadmap (12:15 – 12:42)
+“Time will have to be given to the market, but you will definitely get it, in this direction. You should
+have a roadmap.”
+  You have to make money in the market, “but not like: I will invest money and it will be made.”
+ Instead: “I have to do something in the market, then money will be made.” Learning and practice
+come first.
+ “If you put this mindset in place, then only your setup will work.”
+
+[page 8]
+9. Your 3-month learning roadmap
+This plan is my summary of the video's advice, laid out as weekly steps.
+Weeks
+Focus
+Daily task
+1–2
+Money management
+Pick a size where a full SL feels boring. Write it down. Paper-trade or use
+the smallest size.
+1–4
+Money as a number
+During market hours, don't look at P&L in rupees. Check it only after close
+and log it.
+3–8
+Turning points
+Each day, find 2–3 turning points on BankNifty (5-min). Screenshot the
+candles there: gap? close? wick?
+5–10
+Who got trapped
+At each turning point, write where buyers and sellers were sitting and
+whose SL got hit.
+9–12
+Direction
+Before the market opens, write your expected direction from the last 2–3
+days. Check it in the evening.
+Practice exercises
+ 1. Collect 20 turning-point screenshots (5-min BankNifty). Under each, write what the last three
+candles before the turn looked like.
+2. Compare the same turning point on 1-min, 5-min and 15-min charts. Which one shows the
+structure most clearly?
+3. Write your “emotional size”: the biggest loss you can take calmly. Never let one trade's SL be
+bigger than this.
+4. For one week, hide the rupee P&L column in your broker app during market hours (or cover it).
+Notice how your decisions change.
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+
+[page 9]
+10. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 01:30
+Align yourself to the field; the doctor example; see P&L as a number
+01:30 – 02:20
+Remove attachment to money, but still love money
+02:27 – 02:50
+This needs practice, not just listening
+02:55 – 04:15
+Money management: the right size is personal (1K / 10K / 1L / 1Cr)
+04:20 – 05:15
+How to learn the chart: go to turning points
+05:15 – 06:20
+Timeframes: practise candles on 3 to 5-minute charts
+06:20 – 08:15
+Look at 10–20 charts regularly; it can take 3 months
+08:17 – 09:25
+Emotions before setups; how much to invest
+09:27 – 11:25
+Direction example: 2–3 day fall, breakout, operator selling, SL hits, buyer sitting
+11:25 – 12:42
+Practise SL hunting and direction; give it time; have a roadmap
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 10]
+Chapter 2
+ Market Psychology
+ The 5 rules behind a price-action setup: discipline, psychology, position size,
+ risk-reward and stop loss
+ Detailed study notes from the video lesson “market psychology.mp4” (Trader
+ Lakshya, about 11 minutes)
+03:15 – The teacher's list on the BankNifty chart: (1) DIS = discipline, (2) PSY = psychology, (3) PO = position size, (4)
+ RISK = risk-reward. Number 5, SL, comes next.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 11]
+1. The lesson in one page
+Before showing his setup, the teacher explains that a setup alone will not make you profitable.
+You need five things in place first. The fifth one, finding the stop loss, is the “root value” of his whole
+price-action setup.
+#
+Rule
+Teacher's point in one line
+1
+Discipline
+Decide in advance how many trades you will take. Take as few as possible.
+2
+Psychology
+Don't change your position because a friend or a Telegram channel says so.
+3
+Position size
+Trade a size where a loss doesn't hurt you. While learning, ignore profit and loss.
+4
+Risk-reward
+Your losses must be smaller than your profits, so you can survive in the market for
+a long time.
+5
+Stop loss (SL)
+You can't become profitable with any setup until you can identify where stop losses
+are in the market.
+The core rule of the lesson
+“Price action will be learned only when you know where the stop losses will be found.”
+Candlestick patterns are easy to learn by eye. Real price action means seeing whose stop loss sits
+where and trading toward it.
+2. Rule 1: discipline (00:20 – 01:30)
+  In price-action trading you will see many opportunities, but you don't have to grab all of them.
+“You only have to take a few trades.”
+ If you trade again and again, no setup or teaching will make you profitable.
+ “I would like you to be disciplined first. Decide already how many trades you will take in the
+market.”
+ He doesn't fix a number. If your setup gives four good trades in a day, four is fine. But reduce the
+number of trades as much as possible, and you will see the benefit.
+ 01:15 – Rule (1) DIS: discipline. Fix your maximum number of trades before the market opens.
+
+[page 12]
+Practice tip
+Write your daily trade limit (for example 2) on a sticky note next to your screen. When you hit it,
+close the trading app for the day, whatever the result.
+3. Rule 2: psychology (01:30 – 02:10)
+“At the level, I want psychology.” The teacher gives an example:
+ 1. You have taken a trade. A friend says, “I've done the opposite trade, you do it too”, and you
+change your position.
+2. Or a Telegram channel (even his own) says “I am selling”, and you switch your trade to match.
+3. Maybe you even make a profit that day. But if you keep changing positions because of others,
+your psychological level is still low.
+4. “It will have to increase and upgrade. Only then will my setup work.”
+Remember
+A setup only works if you follow it. Copying tips or changing your mind halfway through a trade
+breaks the setup, even when it happens to make money once.
+4. Rule 3: position size (02:10 – 03:05)
+  Trade only the position size at which your psychology and discipline stay in control.
+ While you are learning, don't pay attention to profit, or even to loss. Focus only on learning
+how to read the market.
+ That is only possible if your size is so small that a win or a loss makes no real difference to you.
+ “If you are taking a loss that hits your psychology, you have taken the wrong position size.”
+ Don't increase your size to chase profit. Size your positions for learning.
+ 02:15 – Rule (3) PO: position size, linked back to (1) discipline and (2) psychology. All three affect each other.
+
+[page 13]
+5. Rule 4: risk-reward (03:07 – 03:50)
+  Your risk-reward should let you work in the market for a long time.
+ Bad example: you take a Rs 10,000 loss, and when you earn, the profit is only Rs 1,000. “If you do
+this, you will not be profitable in the market.”
+ He won't tell you to use 1:1 or 1:2. “Use whatever you want, but make it as good as possible.”
+ If you keep taking losses and booking only small profits, you must fix your risk-reward first.
+Why the math matters
+If every loss equals every win, a 50% hit rate leaves you at zero, and brokerage and taxes make it
+negative. With a risk-reward of 1:2 (risk Rs 1 to make Rs 2), you can be wrong more than half the
+time and still grow your account.
+6. Rule 5: the stop loss is the root of the setup (03:50 –
+04:45)
+“I consider the stop loss to be the whole of my setup. You won't become profitable with my setup until
+you can identify the stop loss in the market.”
+How his setup works
+ 1. Price moves up to a level, and he has to decide whether to take a trade there.
+2. He looks for the point where he can find the sellers' stop loss. If the sellers' SLs are above, he
+buys and aims at them.
+3. Where he can find the buyers' stop loss (below), he sells and aims at them.
+4. “Whatever the situation in the market, I work on these two.”
+04:45 – The board: price rises into a level. The sellers' SLs sit above it, and the buyers' (B) SLs sit below it. He trades
+ toward whichever SL he can find.
+
+[page 14]
+7. The three types of stop loss (04:45 – 06:15)
+Type
+What it means
+Example
+1. Intraday SL
+Stop losses of traders who open and
+close on the same day
+SLs just above or below today's highs and
+lows
+2. Positional SL
+Stop losses of traders holding for days or
+weeks
+SLs beyond multi-day swing highs and lows
+3. Sentiment SL
+Stop losses created by an event or news,
+not only by chart levels
+An RBI policy, budget or big global news
+makes the market run fast. Traders on the
+wrong side get stopped out
+ 05:30 – The board: SL types (1) IN = intraday, (2) P = positional, (3) sentiment.
+You also need to understand where stop losses sit when:
+  a support breaks, and where they sit when a resistance breaks;
+ the market is falling continuously and you can't see any stop loss. That only means the SLs are
+being built up for later.
+“I keep explaining these slowly, in the live market too. You will learn them slowly.”
+8. Example: the two-day fall and two-day gap up (06:15 –
+06:52)
+  Recently, the market fell for two days.
+ Then it gapped up for two days and recovered sharply.
+ Why? That move up was made only to take out stop losses. Traders who sold again and again
+during the fall were hunted, and the market made money from them.
+ “When the market rises, we try to sell, and the market slowly keeps up its momentum.” The crowd
+keeps selling into the rise and keeps getting stopped out.
+
+[page 15]
+9. Live example: the budget-day trade (06:55 – 08:30)
+The teacher shows a BankNifty 5-minute chart from a trade he took on budget day:
+ 1. Global market sentiment was completely negative, and the market opened with a gap down.
+2. On the chart, traders who sold higher up were already in profit. Traders who bought near the
+top were trapped.
+3. “For intraday people this was an easy chart to trade.” Ask: to hit the sellers' stop loss up there,
+how much effort would the market need? Too much, so the market couldn't go there.
+4. So he sold on the first green candle after the gap down. “When I made the trade, you may feel
+it was wrong, but I was very confident.”
+5. His rule: if that first candle had turned red, he would have had to think a lot. Because it was a
+green candle (a bounce into resistance), he sold immediately, without waiting. It went a little
+higher, then reversed.
+6. Why? “How will the market go upside? It will not, because there is no stop loss up there.” The
+sellers above were in profit, so there was nothing for the market to hunt by going up.
+7. “How much money will the market have to spend to take out the stop losses here?” Asking this
+tells you how the market works.
+07:15 – Budget day: the rally into the top, then the gap down. Sellers from above are in profit, and buyers near the top
+ are trapped.
+ 08:00 – The first candle after the gap down was green. He sold it with confidence, because the market had no stop
+ loss above to go up and hunt.
+
+[page 16]
+Link to the SL hunting lesson
+This is the same idea as in “SL hunting”: when one side is already in good profit, there is no stop
+loss to hunt in that direction, so the market tends to move the other way.
+10. Be independent; price action, not indicators (08:35 –
+10:50)
+  “You won't get these things from a course where you just pay money. You will be more successful
+when you practise by yourself.”
+ Don't stay dependent on the teacher. He can be wrong, and anything can happen.
+ He shares his setup and even his losses (he lost on budget day too) and explains them.
+ “I hunt the root value of my setup, the stop loss, and wherever I find it, I execute the trade.” Use
+your own risk-reward and your own trading style.
+ Proper price action is nothing more than this. If someone tells you to “put this on the chart and look
+at the candle”, that is an indicator setup, not price action.
+ You can learn candlestick patterns by eye. “But you will not learn price action until you know where
+the stop losses are.”
+ He closes: the day you learn where the stop losses are, “you will enjoy the Indian market, the
+global market, wherever you trade, and you will make your life.”
+11. Your personal trading rules sheet
+Fill this in yourself. It turns the 5 rules into a plan you can follow. This sheet is my addition, built from
+the video's points.
+Rule
+My rule (write it down)
+Example
+1. Discipline
+Max trades per day: ____
+2 trades, then stop
+2. Psychology
+I will not change a trade because of: ____
+Friends, Telegram, YouTube, news
+headlines
+3. Position size
+Max loss per trade I am calm about: ____
+1% of capital, or 1 lot while learning
+4. Risk-reward
+Minimum target vs SL: ____
+Target at least 2x the SL distance
+5. Stop loss
+Before entering I write: whose SL am I
+aiming at, and where is it?
+“Sellers' SL above yesterday's high,
+48,900”
+Practice exercises
+ 1. For one week, write down every trade idea you see but only take the best one or two. At the
+end of the week, compare the ones you skipped with the ones you took.
+2. On each chart you study, mark three kinds of SL zones: intraday (today's high and low), positional
+(last week's swing high and low) and sentiment (big news days).
+3. Find three gap-down days. Did the first candle close green or red? What happened next? Were
+the sellers already in profit?
+
+[page 17]
+4. Write your answer to “Whose stop loss am I trading toward?” before every trade. If you can't
+answer, don't take the trade.
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+12. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 00:20
+Intro: price action, the setup and the reason behind it
+00:20 – 01:30
+Rule 1: discipline and fewer trades
+01:30 – 02:10
+Rule 2: psychology; don't switch trades because of friends or Telegram
+02:10 – 03:05
+Rule 3: position size for learning; ignore profit and loss
+03:07 – 03:50
+Rule 4: risk-reward that lets you survive long term
+03:50 – 04:45
+Rule 5: the stop loss is the root of the setup
+04:45 – 06:15
+Three SL types: intraday, positional, sentiment; support and resistance breaks
+06:15 – 06:52
+Two-day fall, then a two-day gap up made only to take out SLs
+06:55 – 08:30
+Budget-day trade: gap down, sold the first green candle, no SL above
+08:35 – 09:40
+Be independent, use your own risk-reward and style
+09:40 – 10:50
+Price action vs indicators; candlesticks vs finding stop losses
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 18]
+Chapter 3
+ Retailer Psychology
+ The psychology of loss: why retail traders lose even when they read the market
+ correctly
+ Detailed study notes from the video lesson “retailer psychology.mp4” (Trader
+ Lakshya, about 14 minutes)
+ 02:15 – “Loss of PSY”: the teacher links fast trade execution to low capital. Too much capital slows you down.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 19]
+1. The lesson in one page
+Many traders think they lose because they don't know where the market will go. The teacher says
+that's often not true. We often know the momentum is coming, but we still can't act on it, and
+then we take wrong trades. The video lists the habits that cause this.
+#
+Psychology point
+One-line rule
+1
+Trade execution
+Act the moment your setup appears. Keep capital low so you can act without
+fear.
+2
+Loss is part of trading
+Don't hunt for a no-loss setup. Keep losses small and profits bigger.
+3
+Accept the loss day
+After 2–3 profit days a loss will come. Don't fight it or try to win it back.
+4
+Fix your timeframe
+Don't switch timeframes after a loss. The chart picture must stay “printed” in
+your mind.
+5
+Protect your profits
+Don't jump your size after a big win. Keep the profit aside as a backup.
+6
+Think both sides
+At every level, plan how a buy and how a sell would happen. Then pick the
+higher probability.
+7
+Check yourself
+Ask honestly: am I working as hard as I should, with full capacity?
+The core rule of the lesson
+Loss doesn't come mainly from not knowing the market. It comes from slow execution, too much
+capital, fighting losses, switching timeframes, over-sizing after profits and one-sided
+thinking. Fix these habits and the same analysis starts paying.
+2. Point 1: trade execution (00:00 – 02:45)
+“Many times we know the market is going to give momentum, an uptrend, a breakout, or a fall from
+here. We know this, but we still can't work there. Our execution is not possible.” So we miss the good
+trade, and then we start taking wrong ones.
+Why execution fails
+ 1. We try to put all our capital into the trade, trying to make as much money as possible right at the
+beginning.
+2. With too much money at stake, we hesitate, and the opportunity passes.
+3. Then, having missed the move, we enter late in the wrong place, and the loss comes.
+The fix
+  Keep your capital low in the beginning. The less capital, the easier it is to act. “If you want to
+make a lot of money, you have to learn to trade first.”
+ In intraday, execution must be fast: “As soon as you feel there is a breakout and you should buy,
+there shouldn't be even a two-second delay.”
+ The teacher says he trades with much less capital than he could, but his execution is very fast,
+and that's why he catches good moves.
+
+[page 20]
+ “Keep such capital that as soon as you see the opportunity, you can work in the market.”
+ 01:30 – The board: a breakout point (circled) where you should buy immediately. Big capital slows execution, and a
+ slow trade becomes a loss.
+3. Point 2: loss is part of trading (02:47 – 04:32)
+  Many traders keep searching for a setup with no loss. That doesn't exist. “Loss is a part of
+trading.”
+ “The more important the profit is, the more important it is to have a loss.” Non-stop profits spoil
+your psychology too: you start putting in capital you never wanted to risk, or you start believing
+something false.
+ So losses should come along with profits, but losses small, profits a bit bigger. That keeps your
+risk-reward correct.
+The option-writing trap (03:37)
+ 1. Some traders try to avoid losses by selling (writing) far out-of-the-money options, like an
+option at Rs 2.
+2. At first it works. The Rs 2 option goes to zero again and again, and they collect money many
+times.
+3. But one day that Rs 2 option becomes Rs 200. You're sitting in it that day, and you give back
+double or triple everything you made.
+4. Rule: if you earn about Rs 2 a day, the day you lose, the loss should not be more than Rs 4–5 (at
+most about Rs 10, with a fixed limit). If you sit there until Rs 200, the loss is huge.
+ 02:45 – The board: (1) loss. Losses will come, so keep them small and controlled.
+
+[page 21]
+Remember
+A strategy that wins small almost every day but can lose huge on one day is not “no-loss”. It just
+hides the loss until later. Always define your maximum loss.
+4. Point 3: accept the loss day (04:35 – 06:42)
+  No profit streak continues forever. “If you made a profit for 3 or 4 days, the next day a loss is
+possible.”
+ Common mistake: “My profit was going so well, and today I have a loss. Let me try to cover it.”
+Then we take a very big loss that day and give back all the profit.
+ Even when you know “sir said after 2–3 profits there will be a loss”, your mind says on the next
+loss: “No, this wasn't supposed to happen.” Then you make mistakes the next day too.
+ The fix: one loss came according to the rule, so keep doing the same work and move forward
+slowly. The loss will turn into profit over time.
+ The teacher feels this too: profit, profit, profit, then a loss, and the mind says the loss was wrong.
+“Never do this.”
+A simple rule
+After a losing day, the next day trade the same plan, same size. No revenge trades, no doubling
+up, no new strategy.
+5. Point 4: fix your timeframe (06:45 – 08:00)
+  After a loss, you feel like changing the timeframe: “3 minutes has a problem”, “5 minutes has a
+problem”.
+ Whatever timeframe you watch, 1, 3 or 15 minutes, its picture gets printed in your mind.
+ Then your mind works automatically: you see a candle and immediately know what kind of trade to
+take, without thinking.
+ If you change the timeframe, what's printed in your mind changes, and your mind can't tell you
+what to do anymore.
+ “The whole game depends on the mind.” Let your mind get printed on one timeframe. If you keep
+switching, it never learns.
+
+[page 22]
+6. Point 5: protect your profits (08:02 – 09:32)
+ 1. When you make profit once, twice, three times, hold it aside.
+2. Don't think: “Today I made 3x profit, so tomorrow I'll trade with Rs 3 lakh.” Quantity is never
+increased like this.
+3. Example: you made Rs 3 lakh from Rs 1 lakh. Keep trading with Rs 1 lakh. Starting with 3–4 lakh
+is wrong. Save the profit.
+4. Why? Some day you'll take a loss, maybe a big one by mistake, especially in intraday. The saved
+profit lets you absorb it.
+5. If you put all the profit back in, one bad day takes your capital and your backup.
+Practical idea (my suggestion, not from the video)
+Each week, move the profits above your starting capital to a separate account. Trade only with the
+fixed starting amount.
+7. Point 6: keep both sides in mind (09:35 – 12:17)
+“Somewhere in our mind there should be flexibility.”
+ 1. If you decide “here I have to sell” and focus totally on selling, you stop seeing the other possibility.
+2. Whenever you're looking at a candle and planning a sell, also keep in mind: could a buy trade
+happen here?
+3. Think: “If such a pattern forms here, we sell. If such a pattern forms here, we can buy.” Any trade
+can happen anywhere.
+4. Then compare: which one has the higher probability?
+5. If you only think “I must sell after the breakdown”, your chances of losing go up, because you read
+the market from one side only.
+6. At every level, support or resistance, ask: if there's buying here, how will it happen? If there's
+selling, how will it happen? You'll get better results.
+7. “There is no system where you can't buy or can't sell.” Always look for the best opportunity
+between the two.
+At this level…
+Bull plan
+Bear plan
+Support
+Buy if it holds and gives a strong green
+candle
+Sell if it breaks and retests from below
+Resistance
+Buy if it breaks and holds above
+Sell if it rejects with a strong red candle
+Breakdown
+Buy if it's a fake breakdown and price snaps
+back
+Sell if it follows through
+The table is an example of the “both sides” plan. The teacher describes the idea, and the specific
+conditions are illustrations.
+
+[page 23]
+8. Point 7: check yourself (12:20 – 13:42)
+  Ask yourself honestly: am I working as hard as I should to learn the market, or only to make profit
+or big capital?
+ Make your own questions: Is this important for me? Did I do this in trading? Did I follow this rule?
+ This way you check and correct yourself.
+ Just like the market needs a retracement before it can continue an uptrend, you also need
+setbacks to move ahead.
+ If you work with full capacity on what you should do, “you will definitely come out of losses in the
+market”.
+9. Your daily self-check (after market close)
+Based on the video's 7 points. Answer yes/no every evening.
+#
+Question
+Yes / No
+1
+Did I enter my setups on time, without hesitating?
+2
+Was my capital small enough that I could act without fear?
+3
+Was every loss small, and smaller than my average win?
+4
+After a loss, did I avoid revenge trading or “winning it back”?
+5
+Did I stay on my one chosen timeframe all day?
+6
+Did I keep the same size as before, even after recent profits?
+7
+Before each trade, did I think through both the buy and the sell case?
+8
+Did I spend time learning today, not only trading?
+Practice exercises
+ 1. Pick one timeframe (for example 5-minute BankNifty) and use only that for one month.
+2. Write your fixed trading capital and maximum loss per trade at the top of your journal. Don't
+change them after profits.
+3. Before the market opens, write for each key level: “Buy if ___, sell if ___.”
+4. Look back at your last 10 losing trades. Mark which of the 7 mistakes caused each one.
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+
+[page 24]
+10. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 00:42
+We often know the momentum but can't execute
+00:42 – 02:45
+Point 1: trade execution; keep capital low; no 2-second delay
+02:47 – 03:35
+Point 2: loss is part of trading; small losses, bigger profits
+03:37 – 04:32
+The option-writing trap: Rs 2 option becomes Rs 200
+04:35 – 06:42
+Point 3: after profits a loss comes; don't fight it
+06:45 – 08:00
+Point 4: don't switch timeframes; the chart gets printed in your mind
+08:02 – 09:32
+Point 5: protect profits; don't jump from 1 lakh to 3 lakh
+09:35 – 12:17
+Point 6: flexibility; plan both buy and sell; pick higher probability
+12:20 – 13:42
+Point 7: self-check; retracement; work with full capacity
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 25]
+Chapter 4
+ Trading Setup
+ Pick a tool, have faith in it, build a theme (buyer vs seller) and avoid over-trading
+ Detailed study notes from the video lesson “trading setup.mp4” (Trader Lakshya,
+ about 18 minutes)
+ 09:30 – BankNifty 1-minute chart (9 December). The teacher's repeated selling plans (S) under resistance while
+ buyers (B) kept gathering below.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 26]
+1. The lesson in one page
+The biggest problem traders face today is learning the market. Everyone tells you something
+different: candlesticks, indicators, FII/DII data, option chain, price action. The teacher's answer has
+four parts:
+#
+Idea
+Plain meaning
+1
+Every tool can make money
+Option chain, indicators, candlesticks, price action: all work, but only
+where they fit. Use the right tool for the job.
+2
+Have faith in your tool
+When the first loss comes, don't drop the method. Work out why it lost
+and improve.
+3
+Skill grows; a fixed setup
+doesn't
+A mechanical rule (15-min + 5-min same colour) can work with
+discipline, but a skill (support and resistance, reading candles)
+improves every year.
+4
+One theme: buyer vs seller
+“There are two people in the market.” Know where the buyer and the
+seller are sitting, and you'll make money.
+The biggest disease in trading
+Over-trading and increasing quantity to recover losses. “There is no limit to the loss” when you
+keep sitting in the market again and again.
+The day you don't understand what the market is doing, just close the trade.
+2. Every tool works, if it fits the job (00:00 – 01:55)
+  Some people say learn candlesticks. Some say add an indicator. Some say only FII/DII data
+matters. Some say option chain, others price action.
+ “Whatever you learn, money is made from everyone.” Option chain makes money. Indicators
+make money too.
+ But you have to see what you're doing and where you use it. “You don't run with a sword to kill a
+rat.” You set a trap or keep a cat.
+Example: indicators work better for option selling (00:55)
+  Used for option buying, an indicator may not be very useful.
+ Used for option selling, it can help a lot, because you mostly just need a direction.
+ If there's a momentum fall or an upside move, the indicator gives you a signal.
+ In option selling, small momentum against you doesn't cause much loss, so the indicator benefits
+selling more than buying.
+The point
+If someone tells you “you'll make money from the indicator” without saying where to use it, you
+probably won't. Match the tool to your trading style.
+
+[page 27]
+3. Have faith in the method (01:55 – 03:00)
+ 1. He told you he trades from support and resistance. You start doing it, and at first profit may
+come.
+2. Then a loss comes, as it must: “it cannot happen that there will be no loss”.
+3. If you don't have faith in the method, you'll leave it immediately.
+4. If you do have faith that the market works from support and resistance, you'll work on it: Why did I
+lose? How can I place better levels? What else should I look at? Then you improve at it.
+5. Without faith, the pattern repeats: something goes wrong, you leave and start searching for
+something new, again and again.
+4. A mechanical setup vs a skill (03:00 – 05:00)
+Mechanical setup example (the teacher's)
+15-minute candle
+5-minute candle
+Action
+Red
+Red
+Sell
+Green
+Green
+Buy
+Different colours
+Different colours
+No trade
+ “This is also a setup. Maybe this will make money. If you work with discipline, your money will be
+made.”
+ But if you start small and want your capital to grow over time, such a setup won't grow with you.
+Whether you use it today or in a year, it stays the same.
+A skill grows
+  Skills: placing support and resistance, reading candlestick patterns, the option chain, price action,
+analysing FII/DII data.
+ “If you look at candlesticks today and keep looking for a year, you'll see them differently next year.”
+You start seeing what the next move will be and whether a support will break.
+ Your skill improves gradually, and your profit grows with it.
+
+[page 28]
+5. The real problem: wanting a loss-covering setup (05:00
+– 05:35)
+Every trader says the same thing: “Sir, tell me a setup that covers my loss, in a day or two.” If you
+want your loss covered in a day or two, or even a month, “it's not possible”. Before learning, you must
+believe the method works.
+6. The one theme: buyer vs seller (05:35 – 07:35)
+  “I have only one theme about the market. There are two people in the market: the buyer and the
+seller.”
+ If he knows where the buyer is sitting and where the seller is sitting, he will definitely make money.
+ If the market is falling, he looks at where the real buyers got hit and how psychology formed there.
+Same when it rises.
+ Looking back at a BankNifty chart, it's easy to see why it fell so much and then rose so much. In
+the live market it's very hard: nobody knows how far it will go.
+ So remember: some momentum you won't be able to understand directly. Stop for a while and
+watch what the market is doing.
+7. Case study: the 9 December plans (07:35 – 12:30)
+09:15 – BankNifty 1-minute, a few days around 9 December. A long sideways zone under resistance, then a sharp fall
+ and recovery.
+1. During the analysis, around 9 December, they made a buying plan, then a selling plan, another
+selling plan, and a selling plan in the gap down.
+2. Why keep selling? After 3–4 days of upward momentum, the market closed up and went up.
+Buyers were sitting there.
+3. Selling definitely came in. But buyers in an uptrend hold their position even when price comes a
+little close to their stop.
+4. There wasn't much momentum, so a lot of buyers gathered. “That's why we were making a plan
+to target these buyers.”
+5. Then a gap down came, and whoever was sitting there started targeting everyone. You see the
+downfall.
+6. People who bought in the uptrend had profits. But those who took calls late didn't exit in that
+momentum. They waited, and then everyone started cutting their trades. That's the downfall.
+
+[page 29]
+10:30 – The teacher's drawing: buyers (B) gathered along the flat support line under resistance. The gap down then
+ took them all out.
+Why sellers run but buyers stay
+In an uptrend, buyers don't cut their position, but sellers run away with a little momentum,
+thinking “the market will leave now”. That's why buyers pile up, and why selling plans that target them
+pay off when the break comes.
+The plans weren't always right
+  There was a lot of rejection. In the gap down they planned: if the gap opened (up), they'd make a
+buying plan.
+ “It's not that we are always right. Sometimes we are wrong.” They had to take a loss on one trade,
+because they'd already sold and saw a little rejection.
+ On another, the market didn't give them a loss. They held the position and got a benefit.
+ 11:45 – “Here we had to take a loss and go to the market.” Even good plans lose sometimes.
+
+[page 30]
+8. The late-entry lesson (12:30 – 14:15)
+ 1. He didn't trade at the start. One momentum move had already happened, and then he took a put
+(a bearish trade). He was a little late on purpose: entering late can make it easier to work, though
+the first part of the move was missed.
+2. He thought: if we come a little late, we can work easily. Then the desire to trade kicks in.
+3. Why did he expect momentum? There had been a very good downfall. If others think “the market
+will recover from here”, it won't, because the upper sellers are still sitting in good profit.
+4. The market can keep falling slowly, like before. Here it did almost the same: fell as much as it fell,
+and went up as fast as it fell.
+5. Reason: the uptrend. Whoever was sitting after buying stayed in, so the uptrend could continue
+well, and that gave them the benefit.
+9. The psychological game of selling into strength (14:15
+– 15:15)
+  When the market fell, no one traded. When the retracement came, people came in to sell.
+ “It seems it will fall from here.” The market goes up more. They sell again: “now it should fall”.
+They sell more.
+ The market gives more momentum. “This time we'll make it.” The market hits them again and goes
+up.
+ “The market is doing it in front of us, but we feel it can't do this.” After so much momentum we think
+it can't go higher. We sell, and the market slowly hits us and goes up.
+Rule
+“The day I don't understand anything in the market, I don't have to do anything. I just close the
+trade.”
+10. The two biggest mistakes (15:15 – 16:30)
+Mistake
+How it happens
+Result
+1. Over-trading
+Not understanding the market but trading anyway, again
+and again
+“There is no limit to the
+loss”
+2. Increasing
+quantity
+“This trade will save my loss.” Market rises more. “This is
+my last trade”, more quantity. Again. “Just a little left, let's
+put it in.”
+The market takes it all
+away
+“We fear more in profit than in loss.” Even when profits start (second trade, third trade), fear kicks in:
+“now I won't be able to work, it will be wrong”. We feel something is wrong with us and try to “do the
+right thing”, and we lose our trading capital. “This is the biggest disease in trading.”
+
+[page 31]
+11. Make a theme, then a plan, then match the chart (16:30
+– 18:10)
+ 1. First make a theme (like buyer vs seller). Then you'll be able to build a setup.
+2. Choose setups and skills that grow with time, and build your setup around them.
+3. You have to guess the market's reaction. Example: after an upside move, more buyers will come,
+so the market may open gap down and recover again, or not give them a chance. You work that
+out in analysis and make a plan.
+4. When to execute the plan? When the new chart is formed, work according to it.
+5. Sometimes you work as per the analysis. Sometimes you follow the chart: what has the market
+made today, what pattern is forming?
+6. “It's not like once you make a plan you execute it directly.” See what the next chart makes. If both
+match, you'll definitely benefit.
+The plan-chart match
+Analysis (last night) + live chart (today) agree → trade. If they disagree, wait. Don't force the
+plan.
+12. Practice
+ 1. Choose one tool (for example support and resistance) and use it for 3 months. After every loss,
+write: why did it fail, and what would have made the level better?
+2. Each evening, write where the buyers and sellers are sitting on BankNifty, and who is in profit.
+3. Write a plan for tomorrow (buy if ___, sell if ___). Only trade when the morning chart agrees with
+it.
+4. Set a rule: no quantity increase after a loss, and a maximum number of trades per day.
+5. Test the 15-min + 5-min colour rule on past charts for fun. Then compare: does it grow with you,
+or stay the same?
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+
+[page 32]
+13. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 00:55
+Problem: too many things to learn; every tool can make money
+00:55 – 01:55
+Indicators: more useful for option selling than buying
+01:55 – 03:00
+Have faith in your method; learn from losses
+03:00 – 05:00
+15-min + 5-min colour setup vs skills that grow
+05:00 – 05:35
+Wanting a setup that covers losses in a day or two
+05:35 – 07:35
+One theme: buyer vs seller; hard to read in the live market
+07:35 – 12:30
+9 December case: selling plans to target gathered buyers; gap down
+12:30 – 14:15
+Late entry; sellers in profit above; the uptrend continues
+14:15 – 15:15
+The psychological game of selling into strength
+15:15 – 16:30
+Biggest mistakes: over-trading and increasing quantity
+16:30 – 18:10
+Make a theme, a plan, and match it with the new chart
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 33]
+Chapter 5
+ Support and Resistance
+Marking intraday support and resistance with one Fibonacci level (0.618), drawn from
+ where the buyers started
+ Detailed study notes from the video lesson “Support and Resistance.mp4” (Trader
+ Lakshya, about 23 minutes)
+ 05:45 – BankNifty 1-minute chart with the Fibonacci retracement tool drawn from the breakout point (where buyers
+ became active) up to the high.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 34]
+1. The lesson in one page
+This is a 95% technical method, built so a new trader can mark intraday support and resistance
+easily. It uses one tool and one number:
+Item
+What the teacher uses
+Tool
+Fibonacci retracement (on TradingView or any chart)
+Level
+Only one level: the one he calls “0.61%”. It's the standard 0.618 (61.8%) Fibonacci level
+Support
+Draw from the low point to the high (bottom to top)
+Resistance
+Draw from the high point to the low (top to bottom)
+Start point
+Where the buyers became active (usually the breakout point), or where sellers became
+active for resistance
+When to use
+Only when there's good momentum or a clear trend
+When NOT to use
+Range-bound markets (e.g. BankNifty moving only 100–150 points) and volatile markets
+The core rule of the lesson
+“5% of your work is to find the buyer's point.” The more exactly you find where the buyers got
+activated, the more accurate the 0.618 level becomes. The rest is mechanical: draw, wait for the
+retracement, and act at 0.618.
+About the number “0.61%”
+The teacher says “0.61%”, and sometimes “0.67%” or “0.69%”. These are not percentages of price.
+They mean the 0.618 Fibonacci retracement level (61.8% of the move), with small errors around
+it. In the same way, “0.2% / 0.28% error” means the level is slightly off depending on which start
+point you choose.
+2. When the method works (00:00 – 01:30)
+  Work is 95% technical and 5% other points. Support and resistance can be improved with other
+factors, but those are hard for a new trader.
+ The method only works when there's good momentum (for example a 400–500 point move on
+BankNifty) or a clear trend.
+ If the market is in a range (like BankNifty moving in 100–150 points), you can't apply this method.
+ If the market is volatile, you can't apply it either.
+Before you draw anything
+Ask: is there a clear trend or strong momentum today? If BankNifty is stuck in a small range or
+whipping up and down, skip this method.
+
+[page 35]
+3. How to draw it (01:30 – 02:30)
+To find…
+Draw Fibonacci from…
+Then expect…
+Support (in an uptrend)
+The lower point (where buyers started) →
+the high
+Price to pull back to 0.618 and go up
+again
+Resistance (in a
+downtrend)
+The higher point (where sellers started)
+→ the low
+Price to bounce to 0.618 and get
+rejected again
+“You have to identify the point from where you have to apply Fibonacci.” That's the only judgment
+call.
+4. Finding the start point: where buyers became active
+(02:30 – 06:30)
+BankNifty example:
+ 1. Looking at the chart, most traders started buying because the market gave a breakout.
+2. “We can't do anything about the sellers”, but most traders started buying after the breakout.
+3. Other points confirm it: the breakout was on a closing price and near a round number. The
+market also took support from the 50,000 level.
+4. So there are two possible start points: the low where it took support, or the breakout point.
+5. Using the breakout point gives about a “0.2% error”; the other point about “0.28%”. Both are
+close. Pick the one where most buyers really came in.
+6. If the market hasn't broken out further yet, extend the Fibonacci to the right. If it breaks out,
+extend it up to the new high.
+ 03:45 – The teacher marks the breakout line where most traders started buying. This is the start point for the
+ Fibonacci.
+
+[page 36]
+05:30 – Fibonacci drawn from the breakout point to the high. The coloured bands are the levels; he uses only 0.618.
+5. Using the 0.618 level (06:30 – 08:30)
+ 1. While the market keeps rising, keep extending the tool to each new high. Small pullbacks that
+stop at 0.236 or 0.382 are ignored: “this momentum is not of our use”.
+2. When the 0.618 retracement happened, they assumed the market could go up with support. It
+did exactly that: took support and started going up.
+3. “We did not consider the support in the middle.” As soon as it took support at 0.618, the market
+gave good momentum.
+4. For resistance: go from the higher point to the lower point. When selling starts and gives a 0.618
+retracement, expect rejection again.
+5. Until it retraces to 0.618, don't act directly.
+Two more uses
+  Target booking: you took a selling trade while the market was going up. Where to book? Around
+the 0.618 level.
+ Other indices: use the same thing on Nifty or Sensex. You can take the point near the higher
+point too.
+“It's not that it will always work. In most situations, the market works like this.” If price doesn't go up
+from the level, it will go down, and you need your SL.
+
+[page 37]
+6. Nifty example: when the trend continues (08:30 – 12:00)
+ 1. Nifty had continuous momentum. Find the point where most people would start buying: “as soon
+as the market crosses the high, buyers come in”. That's the start.
+2. Draw Fibonacci. Is there any rejection? If not, the market goes up. It continued up; some selling
+came but not much, and it went around. “We don't do anything. We let the market go.”
+3. Then extend to the next higher point. Selling came again, and this time the market gave exactly a
+0.618 retracement. That's a good point.
+4. If you've sold, you can plan your target booking there, or plan a buy.
+5. “It's a running vehicle. If it's going up, let it go.” When it retraces, you'll know how much.
+ 08:30 – Nifty in strong momentum. Extend the Fibonacci with each new high and wait for a pullback to 0.618.
+7. Rules from the examples (12:00 – 18:30)
+  You know a breakout means buyers are there (and a breakdown means sellers).
+ “We don't mark at such a low level.” Don't draw from tiny moves.
+ When the market closes, many people might have bought there. Use Fibonacci to see how much
+retracement it will give them.
+ On a big upside candle, sometimes buyers come a little early. There will be small errors; you can
+treat a nearby level as support.
+ “The more accurately you find where the buyer is, the more exactly you'll find the 0.618 level.”
+ If there's no continuous momentum and no retracement, leave the chart and backtest more.
+ If the market gapped up and retracement was already given, don't take points from before. That
+was a very small move.
+ In a range-bound day, use the previous close as a clue: the buyer must have traded there.
+Extend left from where it opened; it took support near 0.618 again.
+ With a small SL you'll know what the market will do. If you're selling, you can book your target
+there.
+Situation
+Use the method?
+Strong trend with clear breakouts
+Yes. Draw from the breakout point
+Market crosses a high and keeps running
+Yes. Extend with each new high, wait for
+0.618
+
+[page 38]
+Situation
+Use the method?
+Gap up after the retracement already happened
+Don't use earlier points
+Tiny moves / no momentum
+No. “We don't mark at such a low level”
+Range-bound day
+Only from the previous close/open area,
+carefully
+Market opened and fell, then came back up (volatile)
+No
+8. Backtest it yourself (18:30 – 22:30)
+  “I did a backtest. You should also do it.” He also backtested on Sensex.
+ Go back on the chart. Take the point where the market broke out, take it to the higher point, and
+you'll often see support exactly near 0.618.
+ “As much as you do it right, you'll do well in the market.” When a good candle forms near the lower
+point, you start taking calls from there.
+ It works well in a trending market. When it's volatile, don't use it.
+9. Step-by-step recipe
+My summary of the video's method, as steps you can follow on TradingView.
+ 1. Check the day: is there a clear trend? If it's a range or choppy, stop here.
+2. Find where buyers became active: the breakout candle (often a close above a level or round
+number).
+3. Select the Fibonacci retracement tool. Click the start point (breakout/low), then the latest high.
+4. Hide all levels except 0.618 (in the tool's settings) to keep the chart clean.
+5. While price keeps making new highs, extend the tool to each new high. Do nothing.
+6. When selling comes, watch the 0.618 level. If price holds there and makes a good green candle,
+that's your buy (or your target if you were short).
+7. Put your SL just beyond the level. If it breaks, the idea is wrong.
+8. For downtrends, do the mirror: draw from the high where sellers started down to the low, and
+watch 0.618 for rejection.
+Practice exercises
+ 1. Backtest 20 trend days on BankNifty 1-min or 5-min. Draw from the breakout point. Count how
+often price reacted within a few points of 0.618.
+2. Compare the two start-point choices (the low vs the breakout). Which gives the more accurate
+level more often?
+3. Repeat on Nifty and Sensex.
+4. Mark range days separately and confirm the method gives poor results there.
+
+[page 39]
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+10. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 00:50
+95% technical method for new traders
+00:50 – 01:30
+Works only with momentum or trend; not in ranges or volatility
+01:30 – 02:30
+Fibonacci, only 0.618; bottom-to-top for support, top-to-bottom for resistance
+02:30 – 06:30
+BankNifty: finding where buyers started (breakout, 50,000 support)
+06:30 – 08:30
+Using 0.618 for support, resistance and target booking
+08:30 – 12:00
+Nifty: extend with each high, wait for 0.618
+12:00 – 15:00
+Errors, early buyers, finding the buyer's point accurately
+15:00 – 18:30
+When not to use it: small moves, gaps, ranges; previous close
+18:30 – 22:30
+Backtesting on Sensex; practise; trending markets only
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 40]
+Chapter 6
+ Indicators and Volume Profile
+ When indicators help, when they don't, and how the teacher uses volume profile for
+ support and resistance
+ Detailed study notes from the video lesson “indicator.mp4” (Trader Lakshya, about
+ 13 minutes)
+ 02:15 – BankNifty 1-minute chart with the volume profile on the left. The red line marks the price where the most
+ volume traded, which becomes a key level.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 41]
+1. The lesson in one page
+Does the teacher use indicators? “It depends on the situation.” He doesn't check them on a regular
+basis. He uses one only when it adds information he can't get from the chart.
+Market type
+Do indicators help?
+What the teacher does
+One-sided trend (strong
+momentum up or down)
+Yes. Even a simple indicator setup
+can work
+Can use any indicator to ride the move
+Sideways / range (upper and
+lower range)
+No. “Money cannot be made using
+indicators”
+Reads price action and levels
+Volatile (up and down, gaps)
+Normal indicators: not much
+Uses volume profile to find support
+and resistance
+The core rule of the lesson
+Indicators are tools, not a system. “Never refuse anything. Try it. If you like it, use it. If it doesn't
+work, leave it.”
+Whatever you use, the real work is the same: plan the trade, decide the target and the loss, follow
+your rules, and never be greedy.
+2. Indicators depend on the market type (00:00 – 01:40)
+  Right now the market is extremely volatile. You can apply any indicator, but it won't work well.
+ Still, there are some good one-sided momentum moves. In those, even a simple indicator setup
+makes your trading effective.
+ When the market is very sideways, or goes up and then down, money mostly can't be made with
+indicators.
+ Example: a range with an upper and lower boundary. While price is inside the zone, it's sideways
+or volatile, not trending, so indicators aren't helpful.
+ If the market opens with a gap (up or down), it could be a trending day. Even then, a small or big
+indicator (like pivot points) may not stay helpful.
+ 01:15 – The teacher draws the sideways chop: inside a range like this, indicators mostly give wrong signals.
+
+[page 42]
+3. His favourite: volume profile (01:40 – 03:05)
+“If I want to find out what's going to happen inside the market, most of the time my favourite is the
+volume profile.”
+ 1. Volume profile shows how much volume has traded at each price, drawn as horizontal bars on
+the side of the chart.
+2. From it he learns about a particular price. In the example, the red line marks a price where a lot
+of volume came in.
+3. There, a lot of selling happened. Above this price, buying comes in.
+4. Around that price (about ..890 in the example), he checks the candlesticks to see where support
+or resistance forms.
+5. A resistance formed there, so he marks it: around 44,930 in the example. Because there was
+high volume, if the market makes resistance there again, it's very significant.
+6. If price goes above this level, “the market will be bullish somewhere”. If it stays below, the market
+is either volatile or you see selling.
+ 02:30 – The volume profile (blue and yellow bars) with the high-volume price marked in red. The chart alone doesn't
+ show where volume collected.
+Why this matters
+“If I only keep looking at the chart, I won't even realise where and how much volume came.” Volume
+profile shows where many traders hold positions, and those prices act as strong support or
+resistance.
+
+[page 43]
+4. Don't refuse indicators, test them (03:05 – 05:25)
+  You don't have to completely move away from indicators or refuse them. You can take anyone's
+help.
+ If it seems not to work, leave it. Try it; if it's useful for you, good. If not, forget it.
+ Example: on a fresh chart after a very big gap down, the volume profile was already too high and
+couldn't help. The fresh chart had no history.
+ Then he takes help from something else: a small or big EMA, pivot point support/resistance, your
+own personal levels, or round levels (“like the 500 level”).
+ “It's not necessary that you find support and resistance only in the chart.” Sometimes other tools
+give it more easily.
+ “I don't need an indicator on a regular basis. I keep working, but wherever I feel help can be taken,
+I take it.”
+Situation
+Tool he reaches for
+Normal day with trading history at these prices
+Volume profile (high-volume prices)
+Fresh chart (big gap to new prices, no history)
+EMA, pivot points, personal levels, round numbers (e.g.
+..500, ..000)
+Strong one-sided trend
+Any simple trend indicator, if you like it
+Sideways range
+Price action only; indicators off
+5. Live trade 1: selling into a green-candle market (05:32 –
+07:12)
+ 1. The market opened and he had to sell, but couldn't see anywhere to sell. The market was running
+up like a green candle.
+2. He could see momentum selling in the market. “No indicator will tell you this. You have to think
+about it.”
+3. When the market is running, your mind gets very disturbed. Don't hesitate. If the setup comes,
+take it.
+4. His plan: first think how far the market can come up. Take the trade at such a place. If the market
+goes up there, the target will be hit.
+5. You have to assume it will take support at the closing price. Whether it actually does doesn't
+matter. The question is: will your target be hit before it gets there? If not, don't assume the closing
+price will break down.
+6. “Don't impose your decision that the market should act like this.”
+7. He waited for price to go up a little, then added quantity. He saw a loss at first, and then a net
+profit.
+8. If the momentum doesn't come, the entry gets missed, and sometimes the target isn't hit before
+the market falls. These problems happen.
+
+[page 44]
+6. Never be greedy (07:15 – 08:30)
+  As soon as he reached his target, he exited.
+ People say: “Sir, if you had stayed, a huge target would have been hit.”
+ Big targets come occasionally, but market reversals are very common.
+ Previous trade example: he bought; the next day opened gap down. It was expiry and volatile,
+with a very big candle. Sometimes up, sometimes down.
+ If he hadn't cut his position there, he'd have been hit by the reversal. “You forget that we got saved
+from the reversal, and you remember that we could have increased the target.”
+ “You should never be greedy in the market.” Follow your rules. Sometimes wait if you know
+momentum is there. Sometimes pause.
+Remember
+When a trade hits target, the job is done. Missing the rest of a big move is normal. A greedy hold
+that turns into a loss is the real damage.
+7. Live trade 2: expiry day and flat openings (08:40 –
+10:45)
+ 1. After a gap down, the market gave upside momentum. He traded only because it was volatile
+and an expiry day, where new losses and profits are very noticeable.
+2. In that trade he saw a loss twice (loss, then profit, then loss again). “If we keep sitting after seeing
+loss twice, one more loss becomes a problem.” Also, when double tops form, he gets cautious:
+“when everyone can see it from the front, the market doesn't work like this”. He exited where he
+felt he should.
+3. Another day, he decided to sell and got good net momentum. If he had stayed calm, a very big
+target would have been hit. But “when the target is achieved, nothing else is needed”.
+4. With a flat opening, the market mostly goes sideways.
+5. Once he thought the market made a strong candle near its closing price and tried to sell. He saw
+some profit, but the market kept going up, so he booked a small loss and ran.
+6. “You might feel bad, but good and bad always keep happening.”
+Market truth (10:50)
+“You can never capture the complete momentum in the market. No one can.”
+If you catch it fully one day, the market troubles you more on the next two days. Big moments are
+rare; sideways and volatile markets are present most of the time.
+
+[page 45]
+8. His full process (11:10 – 13:15)
+ 1. If he feels momentum might come, he uses an indicator. Any indicator works there.
+2. If it looks volatile and he needs support/resistance, he uses the volume profile. Only it tells him
+how much volume already traded at which price. Example: the market opened with a gap down
+below a volume level, so he needed to buy.
+3. Then he decides the target and how much loss he'll take (sometimes a little extra).
+4. He works to a weekly plan. Targets go up or down depending on the premium and how much
+comfort it gives him.
+5. He decides based on how candles are forming.
+6. “It doesn't happen that you draw a line and it works.” Lines move; the market's path is uneven.
+Watch who is working on what, and how.
+7. If you feel like not trading, stay away. If you try a tool once and it works for you, use it.
+9. Practice: learning volume profile
+These steps are my suggestion for practising what the video shows. On TradingView, the volume
+profile tools are under Indicators (e.g. “Visible Range Volume Profile” or “Session Volume Profile”).
+ 1. Add a visible-range volume profile to the BankNifty 5-minute chart. Find the price with the longest
+bar (the point of control). Mark it with a line.
+2. Watch the next 3 times price comes back to that line. Did it act as support or resistance? Write it
+down.
+3. On a big gap-up or gap-down day to new prices, note that the profile has no history there. Use
+pivot points or round numbers instead, and compare.
+4. Label each day: trend, sideways or volatile. On trend days, test one simple indicator (e.g. a
+moving average). On sideways days, note how often it gave false signals.
+5. Before each trade, write target and max loss. After the target hits, exit. Track how often the
+“bigger move” reversed afterwards.
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+
+[page 46]
+10. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 00:35
+Does he use indicators? It depends
+00:35 – 01:20
+Volatile, sideways and trending markets; range example
+01:20 – 01:40
+Gap days and pivot points
+01:40 – 03:05
+Volume profile: high-volume price (red line) as resistance
+03:05 – 03:40
+Try indicators; leave them if they don't work
+03:45 – 05:25
+Fresh chart after a big gap: use pivots, personal or round levels
+05:32 – 07:12
+Live trade: selling a green-candle market at resistance
+07:15 – 08:30
+Exit at target; never be greedy; reversals
+08:40 – 10:45
+Expiry-day trade; double tops; flat opening means sideways
+10:47 – 11:10
+You can never capture the complete momentum
+11:10 – 13:15
+His process: indicator vs volume profile, target, loss, weekly plan
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 47]
+Chapter 7
+ SL Hunting
+ When stop-loss hunting works (70%) and when it fails (30%)
+Detailed study notes from the video lesson “SL hunting.mp4” (Trader Lakshya, about
+ 9 minutes)
+ 03:45 – BankNifty 1-minute chart: a put trader is already sitting in a big profit after a fast fall. Hunting his SL won't
+ work.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 48]
+1. The lesson in one page
+Money in the market only moves from one trader to another. One trader makes money only when
+another trader's stop loss gets hit. So every strong move (momentum) is, at its root, SL hunting.
+Idea
+What the teacher says
+Plain meaning
+The SL hunting
+technique
+“If buyers are sitting here, we make a
+selling trade to target them.”
+Find where the crowd has entered. Trade
+against them, aiming for their stop loss.
+It works about 70% of
+the time
+“This SL hunting is best and works
+around 70%.”
+Most of the time, the chart picture (rejection,
+breakout, base) tells you where the trapped
+traders are.
+It fails about 30% of
+the time
+“The 30% does not work according to
+what you see in the chart.”
+In these cases the market moves on
+psychology, or the traders you are hunting
+are already in profit.
+The core rule of the lesson
+Before you hunt someone's stop loss, check two things:
+1. Is that trader already in a big profit? If yes, he will exit with profit, his SL will never be hit, and
+there is nothing to hunt.
+2. Has the retail trader actually made that position? If retail is too scared to enter, there is no SL to
+hunt either.
+2. Why all momentum is SL hunting (00:00 – 01:30)
+  If two traders are in the market and neither hits the other's stop loss, nobody makes money.
+ When one trader's SL gets hit, the other trader makes money.
+ “Someone sold here and hit the buyer's SL. Someone bought here and hit the seller's SL. Only
+then can money be made in the market.”
+ So the teacher reads every momentum move as SL hunting.
+ 00:30 – “SL hunting”: each swing on the chart is one group of traders getting their stop losses hit by another group.
+Example: the 48,800 breakout
+Suppose 48,800 is an important level and BankNifty starts moving up through it:
+ 1. After the breakout, you understand that buyers will come in here.
+
+[page 49]
+2. So the market comes down and hits the buyers' SL. That is the normal SL hunt.
+3. But sometimes the market breaks out, you think “everyone has bought, let me sell”, and the
+market keeps going up. That is the 30% case.
+ 01:15 – Buyers (B) enter on the breakout, sellers (S) try to hunt them. Sometimes the market keeps going up instead
+ (arrow at the top right).
+The rest of the video explains when SL hunting works and when it doesn't.
+3. The SL hunting technique: the 70% case (01:35 – 02:10)
+What you see on the chart
+Who is sitting there
+Your trade
+Upside momentum, buyers gathering
+Buyers, with SLs below
+Sell to target their stop losses
+Sellers gathering after a fall or
+rejection
+Sellers, with SLs above
+Buy to target their stop losses
+“We try to work according to what we see in the chart.” This works around 70% of the time.
+4. The 30% case: when the chart picture lies (02:15 –
+03:15)
+The teacher shows a Sensex 1-minute chart. After a rejection, the chart says sellers are sitting at the
+top, so the technique says buy to hunt their SL. But the market keeps falling, and if you buy, your
+own SL gets hit.
+ 03:15 – Sensex chart: “30%” of cases are driven by psychology (PSY) and retail behaviour, not by the chart picture.
+
+[page 50]
+Why? “SL hunting also happens according to psychology.” In some downside moves, retail traders
+have not made their position yet. The market's job is to hit retail's SL. “We never run after the
+operator.”
+There are two conditions to check. They are explained next.
+5. Condition 1: the trader is already in profit (03:20 –
+04:12)
+ 1. On BankNifty there was a rejection at the top, so many traders bought a put.
+2. Then a good gap down opened, and these put traders came into a very good profit.
+3. Looking at the chart, you think: “sellers are sitting here, so I should buy and hunt their SL”. This is
+wrong.
+4. Say the put trader is already showing a Rs 2 lakh profit. If the market goes up, he will simply cut
+his trade at around Rs 1 lakh profit and leave.
+5. His SL never gets hit, so there is no benefit for anyone in targeting him.
+ 04:00 – The seller (S) bought a PUT after the rejection. After the gap down he is in “2L” profit and will exit at about
+ “1L”. There is no SL to hunt.
+Remember
+When a trader is in profit, don't focus on his SL on the chart. A trader in profit exits with profit
+and is not trapped.
+
+[page 51]
+6. Condition 2: where is the retail trader? (04:15 – 05:50)
+The second thing to check is whether the retailer has really taken a trade.
+ 1. After a very big gap down with continuous selling, retail traders usually can't make their
+trade. They think “if I sell here…” and get scared.
+2. At the same time, BankNifty had already shown a good recovery. Seeing that, retail doesn't
+want to buy BankNifty, because the move already happened and “its premium has already
+increased”.
+3. So retail looks at Sensex, which was still lower, and thinks: “If I buy Sensex here, I will easily
+catch the upside momentum.”
+4. Retail buys Sensex, and the market falls and hits their SL. Meanwhile the operator keeps
+BankNifty holding in a range, going up and down.
+5. The SL you see on the chart may still be there, but no retail position is sitting there. That is
+why the market keeps its momentum and never goes back to hit it.
+05:00 – Sensex: retail expects an easy upside move (arrow) because BankNifty already recovered. Instead the market
+ falls through their buys.
+The game is psychology (05:35)
+“If you want to do SL hunting, you have to understand psychology.” Ask:
+• What does the average trader feel like doing right now?
+• Which index or option looks “cheap” or “late” to them?
+• Where would they have actually entered, and where is their SL?
+
+[page 52]
+7. How to understand psychology (06:00 – 06:40)
+Psychology can't be learned in one day. “If you keep learning, and try again and again to see how the
+market really works, slowly you will start understanding psychology.”
+Start with your own behaviour, because most traders do the same thing:
+  When the market falls like this, what do you normally do? You avoid selling.
+ As soon as you see a base, you try to buy there.
+ Normally, everyone else does the same. Then the market makes something like a double top,
+and those buyers get trapped.
+Practice tip
+Before every trade, write down: “What would a normal retail trader do here?” If your trade matches
+the crowd exactly, be careful: you might be the one whose SL gets hunted.
+8. Summary: the two reasons SL hunting fails
+Reason
+What it looks like
+What to do
+1. The market moves on
+psychology
+Chart shows trapped traders, but the
+crowd behaves differently (e.g. buys
+Sensex instead of BankNifty)
+Think about where retail actually
+entered, not just where the chart says
+2. The trader is already in
+good profit
+Big gap or fast move in their favour; e.g.
+a put buyer up Rs 2 lakh
+Don't target him. He exits with profit,
+and his SL never gets hit
+Example (06:52): the market made momentum, then suddenly a bit more momentum. If seller SLs
+were above, the buyers below were already in good profit. “We don't have to target the already very
+big profit.”
+9. Discipline when you are in the 30% (07:15 – 08:05)
+  “I can't say everything in the market happens the same way every time. But try to make your profit
+in the 70%.”
+ When you are wrong (the 30%): don't over-trade.
+ Stay in discipline and maintain your risk-reward.
+ SL hunting doesn't mean all your trades will work. “Sometimes it may be wrong. My trade is also
+wrong. Loss happens, but you don't have to take a big loss.”
+ On a losing day, don't take a big loss. If you work by the chart, overall you will be in profit.
+
+[page 53]
+08:00 – “70%” of the time SL hunting works by the chart. Keep losses small on the other days.
+Why the math works
+If you win about 70% of trades and keep every loss small and controlled, a few bad days don't wipe
+out the good ones. The danger is over-trading or taking one big loss on a 30% day.
+10. Event-driven markets (08:05 – 08:50)
+  Example: continuous selling and a negative trend in BankNifty, driven by a big event.
+ You think: “selling is going on, so sellers must be trapped. I'll keep buying to hunt their SL.” That is
+also wrong.
+ This is an event-driven market, and it moves on psychology and on what's happening in the
+world, not on chart levels.
+ When such a month comes, slow down and focus more on psychology than on charts.
+ Also check who is sitting in how much profit.
+ “The more you understand psychology, the better you will do in the market.”
+11. Checklist before an SL-hunting trade
+#
+Question
+If the answer is NO…
+1
+Can I see on the chart where the crowd entered (breakout,
+rejection, base)?
+No setup. Wait.
+2
+Is that crowd trapped (near break-even or in loss), not sitting in
+big profit?
+Don't target them. They'll exit in profit.
+3
+Would retail really have entered here, or were they too scared /
+looking at another index?
+There may be no SL to hunt.
+4
+Is this a normal day, not an event-driven market?
+Trade smaller or stay out. Psychology
+beats charts.
+5
+Is my SL defined and my risk-reward fair?
+Fix the trade plan first.
+6
+Have I already lost today on a 30% case?
+Stop. Don't over-trade.
+
+[page 54]
+Practice exercises
+ 1. Find 10 breakouts on BankNifty (1-min or 5-min). Mark each one: did the market come back to hit
+the buyers' SL (the 70% case) or keep running (the 30% case)?
+2. For every 30% case, write the reason: (a) traders already in profit, (b) retail never entered, or (c)
+an event day.
+3. On a big gap-down day, compare BankNifty, Nifty and Sensex. Which index looked “late” and
+which looked “cheap” to retail? Where did the trap form?
+4. Keep a journal of your own impulses (“I felt like buying at this base”). Over time, this is how you
+learn crowd psychology.
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+12. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 00:40
+Money moves only when one trader's SL gets hit; all momentum is SL hunting
+00:45 – 01:30
+48,800 breakout example; when SL hunting works and when it doesn't
+01:35 – 02:10
+The technique: sell against buyers, buy against sellers; works about 70%
+02:15 – 03:15
+The 30%: Sensex rejection where the market keeps falling; psychology and retail
+03:20 – 04:12
+Condition 1: the put trader already in Rs 2 lakh profit; don't target him
+04:15 – 05:50
+Condition 2: where retail is; buying Sensex because BankNifty already moved
+06:00 – 06:40
+How to learn psychology: watch your own behaviour (buy at a base, double top)
+06:40 – 07:10
+Recap of the two reasons SL hunting fails
+07:15 – 08:05
+Discipline: don't over-trade, keep risk-reward, keep losses small
+08:05 – 08:50
+Event-driven markets: focus on psychology over charts
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 55]
+Chapter 8
+ How to Find SL and Target
+How many points the market must move to hit stop losses, and how to set your target
+ from that
+ Detailed study notes from the video lesson “how to find SL and Target.mp4” (Trader
+ Lakshya, about 17 minutes)
+ 03:15 – The board: price movement in intraday is about 300 points to hit SLs, then about 500 with retracement, and
+ about 1,000 on news or expiry. Cheap Rs 2–5 calls (CE) get written in size.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 56]
+1. The lesson in one page
+The question: how much does the market have to move to hit stop losses? Knowing this tells you
+two things:
+ 1. If you trade by SL hunting, you know where to keep your target: up to where the other side's
+SLs get hit.
+2. If you know the SLs on one side have already been hit (they've exited), you can enter on the
+opposite side.
+Move size (BankNifty)
+When it happens
+What it does
+~300 points
+Normal intraday
+Hits most intraday traders' SLs directly
+~500 points
+Bigger intraday (300 move, ~200
+retracement)
+Takes out more SLs on both sides
+~1,000 points or a big
+gap
+News, expiry, or a big operator
+Traps option writers; a Rs 2 option can
+become Rs 100
+~100 points
+When SLs sit just beyond a round
+number
+Enough to hit SLs placed right below or
+above the level
+The core rule of the lesson
+Don't guess a target from hope. Ask: where are the other side's SLs, and how many points
+does the market need to reach them? Usually that's around 300 points intraday. Book your profit
+before the full SL level, because it often isn't reached exactly.
+2. The normal intraday SL move: about 300 points (00:00 –
+01:30)
+  If there's a momentum move of about 300 points (for example from around 800 to around 500 on
+BankNifty), the SLs of whoever traded intraday will normally be hit.
+ After that, if it does more momentum, about 500 points, it has to retrace: one move of about 300
+hits SLs for many people, then about 200 more takes out others.
+ So the market easily takes out about 500 points to hit SLs.
+ Sometimes it moves 1,000 points. That happens because of news, or sometimes expiry.
+ 03:30 – “300”: a typical intraday swing (drawn as an arc) that hits the SLs of traders on one side.
+
+[page 57]
+3. Why expiry and options create bigger moves (01:30 –
+05:15)
+ 1. Options are listed from far below to far above the price. Someone sells at Rs 10, someone at Rs
+20.
+2. Many traders write (sell) calls or puts at Rs 2, 5 or 10 in very big amounts, trying to make a
+small amount steadily. “It's a good style”, but the market can trap them.
+3. On expiry day, where options are expiring, the market targets these writers. Otherwise, normally
+you'd see a 300-point move intraday.
+4. Many people with big capital write such premiums, put in big money and make their money little
+by little. It must be done the right way, or a big momentum day gives you a big loss.
+5. A bigger operator targets them based on these premiums (Rs 2, 5, 10).
+ 04:15 – Rs 2 / 5 / 10 calls (CE) written in size. A 1,000-point expiry move (E) traps them.
+Chart example: the trapped call writers (05:00)
+  Continuous selling; resistance at the ..200 level, then 52,000, then ..800. Sellers were sitting there
+and kept trying to push it down.
+ They never cut their trade. When the market started its momentum up, they all got trapped.
+ It could happen because it was expiry and a call writer was sitting there. The market trapped
+them. A Rs 2 call first went to Rs 20, then Rs 100: a very big loss for the writers.
+ You'd have seen this on two expiries; another one will come. That's why many people try to make
+money this way.
+ 05:30 – Sellers (S) at each resistance kept holding. On expiry the market ran straight up through them.
+
+[page 58]
+Option writers: remember
+A Rs 2–5 option you write for steady income can explode on a news or expiry day. Always define
+the loss you'll take, and don't hold until it's Rs 100.
+4. Big gaps when someone is in profit (06:00 – 07:00)
+  Again: normally 300 points, then 500, 1,000, and sometimes a direct gap up or gap down.
+ Suppose someone is buying and a big operator wants to sit there. If the market goes down, this
+buyer will never give his SL. He's seeing good profit, so he'll just leave.
+ If the market wants to target him anyway, it gives a gap down, maybe 1,000 or 600 points. That's
+how the market can trap even a buyer who's in profit.
+ Otherwise, in intraday, think 300 points.
+Link
+Same idea as the “SL hunting” lesson: a trader in profit isn't trapped by a normal move. Only a gap
+can catch him.
+5. Round numbers: sometimes only 100 points (07:00 –
+09:00)
+ 1. Sometimes the market gives only about 100 points of momentum. Where do other people keep
+their SLs?
+2. Say I bought and kept my SL below 51,500. How far must the operator move? Maybe only 100
+points.
+3. It's not necessary that the market goes 300 points before SLs are hit, when a round number is
+nearby.
+4. Most buyers keep their SL below the round number (below ..500). Sellers on the put side keep
+their SL above 52,000.
+5. So above, if most sellers keep their SL above 52,000 and the high is near there, 300 points is
+easily enough. Below, most buyers keep SL below ..500.
+Trader
+Where SLs usually sit
+Move needed
+Buyer near 51,600
+Just below 51,500 (round number)
+Often ~100 points
+Seller / put buyer near 51,800
+Just above 52,000 (round number)
+~200–300 points
+Normal intraday trader
+Beyond the recent swing
+~300 points
+The prices above follow the video's example (51,500 and 52,000). The point is the pattern: SLs
+cluster just beyond round numbers.
+
+[page 59]
+6. Reading who's in profit and who's holding (09:00 –
+11:45)
+ 1. On this chart there wasn't much seller SL. There was retracement and the market closed. Maybe
+some people bought.
+2. On the last chart: someone sold here and hasn't seen any profit, or only a little. He hasn't come
+out; he's holding.
+3. Retracement happened but didn't cross his level. Someone who bought a put: in one day the
+market could only move so much, so he hasn't seen much profit either.
+4. Buying can't be identified on this chart, but put trades can. Those traders haven't come out.
+5. So if a gap opens, focus on the seller sitting there. Work out his SL.
+6. If a gap opens, the market has done about 100 points of momentum.
+7. When he took a call, he was waiting for about 160 points. Whoever took a put there has an SL not
+much above 52,000, “just more than 100”.
+Book before the full SL
+“We don't have to go to the complete SL. Before that, we have to book the target.” You'll see the
+put-side SL, but often not more than that. When a gap opens, you'll think it opened a lot, but
+understand that about 100 points is theirs. The seller gives you about 100 more points as a chance
+to hit your target.
+Rule of thumb
+Target = the move needed to reach the other side's SL cluster, minus a little. Book there. Don't
+wait for the exact SL level.
+7. Being right or wrong: the call trade (11:45 – 15:30)
+ 1. Someone took a put trade, profit didn't come much, the market didn't move much. It came down,
+didn't take good support, did a small breakout, then fell. Someone's put is still on hold.
+2. “So you have to identify how much we're doing right or wrong. Sometimes wrong.”
+3. The market made upside momentum. The buyers below couldn't be targeted: they were in
+good profit, and until 52,000 broke they had no danger. So after a small dip he took a call. The
+market moved up and took support at 52,000, but he still had to exit with a small loss.
+4. Would the support break or not? Earlier they thought the buyers were doing well, so the market
+could go around.
+5. “First we have to follow the trend. If the trend didn't follow, then next day we have to make (a new
+plan).”
+6. Next day they planned selling. They planned buying only in a gap up; in flat or gap down, selling.
+Why? The market tried to change trend and go down, so they had to change style.
+7. Did they get a chance to sell? Then their support level came, the risk of retracement was higher.
+When it took resistance at the closing price, he took a call.
+
+[page 60]
+8. Summary (15:30 – 17:00)
+  Normally the market moves 300 points, sometimes 1,000. Normally it retraces.
+ Sometimes it does 300 points, then some resistance, and you get another 200 points.
+ If someone does a small move (someone bought here, the market oscillates; someone sold here),
+it only needs a small breakout, not a big one, to take the market.
+ “See according to the situation, but normally according to points.”
+9. Worksheet: find your SL and target
+Use this for every trade. It's my summary of the video's method.
+#
+Question
+Your answer
+1
+Which side am I trading toward (whose SL am I targeting)?
+2
+Where are their SLs? (round number nearby? recent swing?)
+3
+How many points to reach them? (~100 near a round number / ~300 normal /
+~500 big day)
+4
+Is it expiry or a news day? (could be 1,000 or a gap)
+5
+Are those traders in profit? (then only a gap can catch them)
+6
+My target = SL cluster minus a buffer:
+7
+My SL = beyond the level where my idea is wrong:
+Practice exercises
+ 1. For 20 BankNifty days, measure the first big intraday swing in points. How often is it about 300?
+About 500? About 1,000? Which ones were expiry or news days?
+2. Mark round numbers (every 500) on the chart. When price breaks one by about 100 points and
+comes back, note it: likely an SL hunt.
+3. Look at 3 expiry days. Find a Rs 2–10 option that jumped many times in value. What did the index
+do?
+4. On your next 10 trades, set the target before entry using the worksheet. Track how often price hit
+target vs went all the way to the SL cluster.
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+
+[page 61]
+10. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 00:50
+The question: how much momentum hits SLs; why it matters
+00:50 – 01:30
+300 points intraday; 500 with retracement; 1,000 on news/expiry
+01:30 – 03:30
+Option writers at Rs 2/5/10; expiry traps
+03:30 – 05:00
+300-point move; big capital writes cheap premiums
+05:00 – 06:00
+Chart: sellers at 52,000 resistance trapped on expiry
+06:00 – 07:00
+Gaps of 600–1,000 to trap traders in profit
+07:00 – 09:00
+Round numbers: SL below 51,500, above 52,000; 100-point moves
+09:00 – 11:45
+Who's holding; book target before the full SL
+11:45 – 15:30
+Right or wrong: the call trade, following the trend, changing plan
+15:30 – 17:00
+Summary: 300 / 1,000 points; small breakouts for small moves
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 62]
+Chapter 9
+ Traps in the Market
+ Chart traps (sideways, fast momentum, breakout/breakdown) and psychology traps
+ (fear, outside news)
+ Detailed study notes from the video lesson “trap in market.mp4” (Trader Lakshya,
+ about 20 minutes)
+03:45 – The teacher's map of traps: PSY (1 fear, 2 outside news) and Chart (1 sideways movement, 2 fast movement,
+ 3 breakdown/breakout). About 70–80% can be read from the chart.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 63]
+1. The lesson in one page
+A trap is when you buy or sell and the market suddenly goes the opposite way. There are two
+families of traps:
+Family
+Trap
+How it gets you
+Chart traps
+1. Sideways trap
+No momentum. Breakout buyers and breakdown sellers
+both get stopped out
+2. Fast-momentum trap
+300–400 point swings both ways. The market cuts your
+trade before it moves
+3. Breakout / breakdown trap
+A level breaks, you enter, nothing follows, and it reverses
+Psychology
+traps
+1. Fear
+Three big green candles: “I'm afraid to buy, so I'll sell.”
+Small red candles trap you
+2. Outside (news, results)
+“Positive result coming” or “negative result coming”. Fast
+moves create fear or greed
+The core rule of the lesson
+“If you focus on the chart, 70–80% of the work will be done.” The other 20% (news, internal
+positions, strike prices) you sometimes won't understand, and there you have to take a loss.
+Most traps come from one-sided thinking and big quantity. Trade small, wait for confirmation,
+and keep the operator's position in mind.
+2. Chart trap 1: the sideways trap (04:15 – 07:15)
+ 1. Sideways momentum: the market is neither going up nor going down. It just stays there.
+2. Why does it form? At this price level, both buyers and sellers are sitting. They don't want small
+profits; they want a big profit.
+3. Sometimes buyers are more and sellers fewer. Whoever is more, the market trades against them,
+and the other side makes money.
+4. Everyone is thinking: “if there's a breakout, I'll buy; if there's a breakdown, I'll sell.” But the market
+doesn't do the momentum. “I'm not going anywhere, you keep investing.”
+5. Traders sit with focus, thinking a big trade is coming. The market gives them a big loss without
+doing momentum. It just stops.
+
+[page 64]
+04:30 – Sideways trap (S. TRAP): a long flat range. Buyers and sellers (B, S) both keep entering on small breaks and
+ both lose.
+How to avoid it
+  Trade after the breakout, and even then, in small quantity.
+ It will be trial and error: try, error, try again. Keep each loss small. In about 10–15% of cases the
+market never gives momentum at all; otherwise it gives you a little, and you work with that.
+ When it works, you'll get a good trade.
+ If you want a big trade: start small on a good breakout, then gradually add quantity as it works.
+ “If you go all-in right here, the market won't let you.” That's the rule of the market.
+Remember
+In a range, “there is no need to go there”. Buying every small breakout inside a sideways zone is
+how most of the losses come.
+3. Chart trap 2: the fast-momentum trap (07:15 – 10:30)
+ 1. The market goes up, suddenly down, suddenly up. It's fast momentum (300–400 points), but not
+one-directional.
+2. Problem: you bought after a breakout. The market goes down so much that, if you don't cut, you
+don't know how much loss it will give.
+3. Why does it happen? Traders on one side say “I won't cut my position”. The market knows they
+bought after the breakout.
+4. So the market makes a plan to cut them. They want a big profit; a small profit won't satisfy them.
+They sit.
+5. When that psychology appears at any level, you'll normally see a fast, opposite fall.
+A no-seller breakout (09:00)
+  The market broke out and tries to go up. There's no seller there, yet it's going up.
+ If you bought and sit thinking “I must book a big target, I'm not leaving”, the market will destroy
+your psychology. It falls so fast you have no option but to cut and go.
+ The mistake: “we bought, saw good profit, didn't book it, then cut at a loss”. Then we sell, and the
+market goes up.
+
+[page 65]
+ It retraced only to remove those who were buying, to change their psychology once. “Understand
+this story of the market.”
+ 08:00 – Fast momentum: sharp moves up and down. Traders holding for a big target get cut out by the swing.
+The simple fix: 53,500 example (10:30)
+  BankNifty broke out at 53,500. You bought after the breakout and activated your plan.
+ If your premium is good, book. Don't wait more. The market won't take long; selling will come.
+ “Whenever the market is moving in the same direction, we do profit booking and exit.”
+The teacher's own habit (11:00)
+He made a selling trade, and the market did momentum. Profit looked good, “but I never got
+greedy”.
+“One or two times the market will give you continuous profit, but apart from that it will rotate and
+won't let you make a big profit. I've seen this many times.”
+In option buying, you must work and exit according to time. Get a good profit and exit. If you get a
+chance to over-achieve, take it, but don't wait for it.
+4. Chart trap 3: breakout and breakdown (12:15 – 17:00)
+ 1. “The biggest problem: sometimes breakouts work, sometimes breakdowns work.”
+2. This game has gone on for many years. One day it works; then 5–10 days later the same thing
+repeats.
+3. The key: find the operator's position (the one who can give the market direction). That was
+covered in the previous “Sunday session” (see the “Operator entry exit” notes).
+4. If the market moves up from below with 300–500 points of momentum, assume an operator may
+be there.
+5. If the operator is likely a seller, your next trades should mostly be sells. Then any support you
+see is likely wrong, and breakdowns will work more than breakouts.
+6. “If we can identify the operator's position, we can identify where the market is making a trap.”
+The 30 September example
+ 1. On 30 September, BankNifty closed below the ..200 level, then closed below 53,000.
+2. They were making only selling plans, not buying plans.
+
+[page 66]
+3. Next day: a gap down, then it went up to 53,000, and even broke out, but it didn't sustain. The
+operator was in a selling position, so any breakout was a trap.
+4. “If the operator is selling and hasn't booked profit, breakouts get converted to failure.”
+5. Even with gaps up or down: the closing was below 53,000, the operator hadn't booked profit, so
+the market could go down. Selling plan.
+6. Later the ..500 breakout also failed, and the market closed below 52,000. Again a selling plan for
+gap up or gap down.
+7. But then he had to buy: after a small gap down, the market started holding the closing price, so
+it was clear it couldn't fall. Instead it broke out (52,200) and troubled the sellers once more.
+“Whatever breakout he makes is a trap” for sellers too when the closing price holds.
+ 14:30 – BankNifty around 30 September: closes below 53,000, then breakouts that fail because the operator is still
+ selling.
+The trap in one line
+When the operator is selling, he'll push a breakout to pull buyers in (“disturb the market”), then drop
+it. When he's buying, he'll do the same with breakdowns.
+What next? A warning about the next breakdown (18:30)
+  After 4–5 days of very fast selling, the market closed with a breakdown.
+ “What game can the operator play with you? He will trap you in selling. He will make you go to sell,
+and he will turn the market.”
+ So after a long fast fall plus a breakdown close, any new breakdown can be a trap. There is a
+very high probability of a trap forming there.
+
+[page 67]
+5. Psychology traps (01:30 – 04:15)
+Fear
+  The market starts going up: second candle green, third candle green, big candles.
+ We think: there will be some retracement. “I'm afraid of buying, so it's better to sell.”
+ The market makes small red candles, and you're trapped, psychologically and in your mindset. It
+gives a lot of loss.
+Outside traps: news and results
+  “This positive result is coming”, “this negative result is coming”. Lots of traps are made around
+these.
+ To create fear, the market suddenly does fast momentum; it went up suddenly.
+ To create greed, there's suddenly a breakout, and you see everyone getting involved.
+ Here you sometimes won't understand: news, the internal market situation, what positions exist,
+strike prices, call rates. “There we have to take a loss.”
+6. Trap checklist before you enter
+Built from the video's three chart traps and two psychology traps.
+#
+Question
+If yes…
+1
+Is price inside a sideways range with no momentum?
+Wait for a clear breakout. Then start
+small
+2
+Is it swinging 300–400 points both ways?
+Book profits quickly. Don't hold for a
+big target
+3
+Is this breakout against the operator's side (e.g. a buy while he's
+selling)?
+Treat it as a likely trap
+4
+Am I entering because I'm afraid to take the obvious side?
+Stop. That's the fear trap
+5
+Is a big news event or result due?
+Reduce size or stay out. Accept that
+you may not understand the move
+6
+Am I going in with full quantity at once?
+Start small; add only after it works
+Practice exercises
+ 1. Find 5 sideways days on BankNifty 5-min. Mark every fake breakout and breakdown inside the
+range. How many would have stopped you out?
+2. Find 3 days with 300–400 point swings both ways. Note where a “big target” holder would have
+been cut out.
+3. For one closing below a round number (like 53,000), track the next 3 days. Did breakouts fail?
+4. Before results or news, write your plan. After the event, compare what you felt (fear or greed) with
+what the market did.
+
+[page 68]
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+7. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 00:20
+What traps are: chart traps and psychology traps
+00:20 – 01:30
+Three chart traps: sideways, fast momentum, breakout/breakdown
+01:30 – 02:40
+The fear trap: three green candles, then selling
+02:40 – 04:15
+Outside traps: news and results; 70–80% from the chart
+04:15 – 07:15
+Sideways trap and how to avoid it (small size after breakout)
+07:15 – 10:30
+Fast-momentum trap; no-seller breakout
+10:30 – 12:15
+53,500 example; book profit; never greedy
+12:15 – 14:00
+Breakout/breakdown trap; find the operator's position
+14:00 – 17:00
+30 September: closes below 53,000; breakouts converted to failure
+17:00 – 18:30
+Buying when the closing price holds; 52,200 breakout traps sellers
+18:30 – 19:40
+After 4–5 days of selling and a breakdown close, the next breakdown may be a sell trap
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 69]
+Chapter 10
+ The Operator
+ How the operator builds a position, and how to find it in sideways and trending
+ markets
+ Detailed study notes from the video lesson “Operator.mp4” (Trader Lakshya, about
+ 27 minutes)
+ 06:00 – BankNifty 1-minute chart. The board: retail (R) buyers and sellers (B, S) vs the operator (O), who takes the
+ other side when retail gets activated.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 70]
+1. The lesson in one page
+“The operator runs the market.” The more you know about how he builds his position, the easier
+trading becomes. The video covers:
+Topic
+Key idea
+Rule 1: distance
+Whenever the operator builds a position, you'll see distance: the market moves
+200–300 points away from that level
+Rule 2: psychology
+The operator never works in a running market. He waits until retail buyers or sellers
+get activated, then takes the other side
+Sideways market
+If the day stays in a range and closes in it, no operator position was built. Trade
+against whichever retail side is heavier
+Trending market
+Momentum with distance means an operator is sitting there. Trade on his side until
+he books profit
+The core rule of the lesson
+“If it closes within that range, the operator doesn't make a position there. The number-one rule is to
+put distance in it.”
+No distance = no operator. Distance = operator. Then ask: which side is he on, and has he
+booked profit yet?
+Mindset first (00:30)
+A trade taken without looking at the chart is a mistake. A loss where you know why the market gave
+it is better than a lucky profit, because you can fix it.
+“Profit or loss is not important in the market. Knowledge is.”
+2. Rule 1: the operator always leaves distance (01:30 –
+04:15)
+ 1. Whenever the operator makes a position, whether buying or selling, you'll see distance.
+2. Distance means: if the operator built his position here, the market moves 200–300 points up (or
+down) from there.
+3. So can the operator build a position at the close? If you understand distance, you know: no,
+because there'd be no momentum afterwards.
+4. If he wanted to build at closing, you'd see double or triple momentum in the last 15–20 or 30–40
+minutes. Then you'd find him at the close, but not at the top level.
+
+[page 71]
+3. Why the operator never works in a running market
+(04:15 – 05:30)
+ 1. Say you're an operator and want to buy after a breakout. As soon as you try to buy big quantity,
+the price runs away from you. You'd want to buy here, but you'd get filled much higher.
+2. “So the operator will never work in a running market.”
+3. He works when retail buyers or sellers get activated.
+4. Example: a breakout. Retail gets activated and buys. What does the operator do? He sells,
+because he can fill big quantity against them with little risk.
+5. “If there's more buying in retail, the operator will sell. If there's more selling in retail, the operator
+will buy.” It is a zero-sum game: someone buys, someone sells.
+ 06:15 – The board: retail (R) buyers and sellers. When one side gets activated, the operator (O) takes the opposite
+ side.
+4. Rule 2: breakouts work only when one type of trader is
+activated (05:30 – 08:00)
+ 1. How do traders get activated? A double bottom, a retracement, a breakout. Some say trade the
+retracement, some say trade the breakout.
+2. If you trade the retracement, the market falls. Breakout buyers get activated, and the operator
+sees an opportunity.
+3. “If you take trades in retracement or breakout, your setup will never fail” only if you understand the
+psychology. Otherwise it will.
+4. Example: the market fell for 4 days, then broke out. Retail won't buy. They'll look for resistance
+and sell. The operator will buy and go.
+5. So breakouts and breakdowns both work, but they work when the same type of trader is
+activated. If buyers aren't activated, sellers are.
+6. After a 4-day fall, everyone expects resistance (“it'll take resistance here, and here”). Only one
+psychology works, so the breakout works.
+
+[page 72]
+07:15 – After a long fall, retail sells every bounce (arrows). The breakout traps those sellers, and the operator buys.
+Simple test
+Before trading a breakout, ask: who is getting activated here? If retail is eager to buy it, the operator
+will likely sell into them. If retail is too scared to buy (after a long fall), the breakout is more likely to
+work.
+5. Finding the operator in a sideways market (08:00 –
+11:00)
+One day's chart: totally sideways. Neither up nor down. Where is the operator?
+ 1. Remember Rule 1: whenever the operator makes a position, you'll see distance.
+2. Here the market went up, opened up, came down, retraced and closed down. No momentum.
+3. So the operator isn't up, down or in the middle. There's no operator here, only retail buying and
+selling.
+4. That doesn't mean he did nothing. He turned the market a little: whenever there was a breakdown
+or greed, he stopped the market a little. He wanted to build psychology and hit someone's SL.
+ 08:45 – A fully sideways day: a flat range with no distance. That means no operator position.
+How to trade the next day
+  “Whether the operator made a position or not, we have to work. We work every day in intraday.”
+ Look at how retail positioned: the market went up, broke down, then closed. Somewhere the
+sellers came in more.
+ So who do we target? The sellers. Even if the operator isn't sitting there, the seller is the target.
+
+[page 73]
+ In the 18 July session he planned a buying-side setup even if there was a gap down. Who was
+the target? The seller.
+ They waited until it took the closing resistance, understood the market would target the sellers,
+worked immediately, took a good benefit and left.
+Sideways day closes…
+Who got heavier?
+Next day, target…
+Plan
+Down (in the range)
+Sellers (greedy sellers)
+The sellers
+Buying setup
+Up (in the range)
+Buyers
+The buyers
+Selling setup
+Don't go all-in on a plan (10:15)
+“Don't assume I'll invest completely tomorrow. 100% nothing happens in the market.” Learn the
+setup first, then invest money when you've learned it.
+6. Finding the operator in a trending market (11:00 –
+15:00)
+ 1. Next session: the trending momentum is visible. There was no operator in the sideways part, and
+the target was the buyer.
+2. When selling came in, who was sitting there? There was no operator position, so the buyer was
+targeted, and got targeted.
+3. If there's momentum and distance, the operator has made a position here.
+4. After he targeted the buyer and gave his distance, the analysis for the next day was: what will he
+do? He'll make it fall.
+5. “The operator is sitting here. He gave distance.” It's not that the market stopped. If it had stopped
+and closed in the range, there'd be no operator.
+6. Next day's plan: “if you get a flat open or a gap down, make a selling plan”. The market did
+exactly that. The operator was sitting there, and the market turned around.
+The trending rule
+Whenever there's momentum, there'll be distance, and you can guess where the operator is sitting:
+at the start of that distance.
+
+[page 74]
+7. How the operator books profit and flips (15:00 – 20:00)
+ 1. Continuous momentum, then retracement: the market was taking out the sellers and then doing
+momentum.
+2. A little gap, but the market turned around, because the operator was sitting there.
+3. The operator gradually books profit. Retail starts coming in, thinking the breakdown has
+happened (here, the 52,000 breakdown).
+4. When retail rushes in without a retracement, sellers become very active.
+5. As soon as there's that activation, the operator becomes active on the other side. He books his
+profit slowly and takes the market up.
+6. Next-day analysis: traders can't sit. The operator is building a position, the market continues
+momentum, then it holds.
+7. The teacher's call: the market will go down a little, activate the sellers, then go up again. They
+made a call-side position and profited.
+Who can buy in a fast fall?
+When the market falls very fast, retail doesn't have the courage to buy. “Who will buy here? The
+operator will buy.” If it fell from there, the operator is sitting somewhere but couldn't add enough
+quantity. He'll bring the market back, increase quantity, and do momentum again.
+Retracement and reversal rule
+  If the operator is sitting but not removing the buyer (no retracement), the market would have
+held.
+ If there's no retracement, the market will go down again.
+ If buyers get activated, sellers get activated, and the operator works against them.
+ In fast momentum, can retail buy? No. They'll look to sell or get scared. So when the market
+moves fast, the operator is the one sitting there.
+ He takes support because he's building his position. Retail runs away scared. He moves the
+market again.
+8. Following one operator's level (20:00 – 22:30)
+  Keep the same operator's level in mind as the market moves. Again and again the market reacts
+there.
+ A small gap down can happen. When it does, keep a buying plan near the operator's level.
+ Sometimes the market makes momentum but not much. Some people bought and left. In a gap
+down he can go a little lower and take the market up again.
+ “Until this operator's SL is hit, we have to work according to this operator.”
+ When the market stops holding at the old level and starts holding at a new one, shift your focus
+to the new level.
+ At the end of the video there are two operator levels: one above (with less money) and one below
+(with good money). Whichever way the market goes, work according to the operator on that side.
+
+[page 75]
+9. Summary (22:30 – 26:40)
+#
+Point
+1
+There will always be distance when the operator makes his position. So during closing time, the operator
+is usually not sitting there; he's either above or below
+2
+He works by looking at psychology. Which side is activated?
+3
+He can work in breakouts too: in a negative trend, a breakout may give him a chance to work. He works
+only after the breakout and takes benefit from it
+4
+In a sideways market there's no operator position; target the heavier retail side
+5
+In a trending market, find the start of the distance; that's where he sits. Work with him until he books profit
+“Somewhere there was selling and here it's going up. Who can sell in this kind of market? People like
+you and me can move the market too.” But big, lasting moves have an operator behind them. “By
+repeating, every point will become clear.”
+10. Daily operator worksheet
+My summary of the video's method as an evening routine.
+#
+Question
+Write down
+1
+Did today's move have distance (200–300+ points away from a level)?
+Yes / No
+2
+If no: where did it close in the range? Who got heavier, buyers or
+sellers?
+Target for tomorrow
+3
+If yes: where did the distance start? That's the operator's level
+Level
+4
+Which side is he on (the move up = buyer, the move down = seller)?
+Buyer / Seller
+5
+Has he booked profit? (retail rushing in, sellers or buyers activated,
+reversal)
+Yes / No
+6
+Tomorrow's plan: flat / gap up / gap down → which trade?
+Plan
+Practice exercises
+ 1. Go back 20 days on BankNifty 1-min. Label each day: sideways (no distance) or trending
+(distance). Mark the start of each distance move.
+2. For each sideways day, note where it closed and whether the next day moved against the heavier
+side.
+3. Find 3 breakouts after a long fall (like the 4-day fall). Did they work? Were retail traders selling
+into them?
+4. Track one operator level for a week. How many times did price react there?
+
+[page 76]
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+11. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 00:30
+Topic: how the operator makes his position; sideways vs trending
+00:30 – 01:15
+Knowledge over profit or loss; learn from losses
+01:30 – 04:15
+Rule 1: distance (200–300 points); can he build at the close?
+04:15 – 05:30
+He never works in a running market; retail activation
+05:30 – 08:00
+Rule 2: breakouts work when one type of trader is activated; 4-day fall
+08:00 – 10:15
+Sideways day: no distance, no operator; target the sellers
+10:15 – 11:00
+Sideways day closing up: target the buyers; don't go all-in
+11:00 – 15:00
+Trending market: momentum plus distance means operator; selling plan
+15:00 – 20:00
+Profit booking, 52,000 breakdown, operator flips; fast falls
+20:00 – 22:30
+Following one operator level; shift focus when it changes
+22:30 – 26:40
+Summary: distance, psychology, breakouts in a negative trend
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 77]
+Chapter 11
+ Operator Entry and Exit
+ Where the big player enters, when he exits, and why expiry-day charts must be read
+ separately
+ Detailed study notes from the video lesson “operator entry exit.mp4” (Trader
+ Lakshya, about 15 minutes)
+ 01:30 – The board: the operator (O) splits capital into units of 10L / 20L / 50L and keeps adding at a level (54,200
+ here) until the market turns down.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 78]
+1. The lesson in one page
+The teacher covers three things about the operator (the big player whose money actually moves
+the market):
+#
+Topic
+Key idea
+1
+Operator entry
+Look for the operator at the turning point: the level where the market reversed
+with strength. Retail money can't do that.
+2
+Operator exit
+Operators usually exit after a breakdown (or breakout), when the next day's
+reaction shows profit booking.
+3
+Expiry-day charts
+On expiry, written options simply expire, so no profit booking is needed. Read
+expiry charts separately.
+The core rule of the lesson
+Once you know where the operator entered and which side he is on, trade on his side until he
+exits. If he is sitting as a seller, most of your trades should be sells, and supports that look strong
+are likely to be traps.
+2. Why retail can't move the market (00:25 – 00:50)
+  When the market falls and then goes up from a level, “it will be the operator's magic that takes the
+market up”.
+ Retail with Rs 10 lakh actually trades with only Rs 7–8 lakh, and nothing happens with such small
+capital.
+ Retail traders who use bigger capital feel more psychological pressure. As soon as an opposite
+candle forms, they exit.
+ So “retail momentum never happens”. Big, sustained moves need operator money.
+3. Point 1: how the operator enters (00:50 – 02:10)
+The operator doesn't put all his money in at once. He works like this:
+ 1. He divides his capital into units: Rs 10 lakh, 20 lakh or 50 lakh, depending on what's needed.
+2. He applies these units continuously (in seconds or microseconds) and keeps going until
+momentum comes.
+3. Example: an operator decides 54,200 should not be crossed. The market is coming up, but he
+wants it to go down from there.
+4. He keeps investing units at that level. Green candles start turning red as his position builds.
+5. Then buyers decrease. If his position “survives”, you see the downside.
+6. A reaction starts where the buyers are sitting. Buyers from below start booking profit, and new
+sellers gradually take advantage.
+
+[page 79]
+02:45 – The operator's selling zone at the top (box). Every turning point like this is where you should look for operator
+ entry.
+Where to look
+“The operator's entry might have happened wherever there is a turning point in the market.” When
+the market gains a lot of momentum from a level, assume a good trader is sitting there, and that he
+is the reason others lost.
+4. Operators above operators (02:15 – 03:40)
+  It's not one operator driving everything. There is a bigger operator above and a smaller
+operator below.
+ Sometimes the big operator's funds are stuck elsewhere, so he can't act here, or he's working in
+another market.
+ When he does come in, he can still take advantage even after a move has started, “because he
+has a lot of money compared to this person's level”.
+ “The market doesn't look at people like us.” Retail just comes in between. Sometimes psychology
+catches on, but the operators drive the move.
+5. Trade on the operator's side (04:02 – 05:00)
+ 1. Second point: the positions you build this month will mostly be selling, because the operator is
+sitting as a seller.
+2. Sometimes it feels like the market could go either way. Example: BankNifty closed with support
+at 54,000, so it looks like it might go up.
+3. But if the operator is sitting after selling, that support is likely a trap, and maybe the market gets
+pulled up first just to trap more people.
+4. So which probability do you give more weight to? As long as he is sitting after selling, until he
+books profit or exits, favour sells.
+Remember
+Support that “looks strong” inside an operator's selling trend is often bait. Don't buy it just because
+price paused there.
+
+[page 80]
+6. Point 2: when the operator exits (05:09 – 08:50)
+“Exit is normally done by the operator after the breakdown, because after the breakdown the
+psychology changes.” Example: the 54,000 breakdown.
+ 1. After the breakdown the operator can book profit. Like a normal seller, he removes his quantity
+gradually.
+2. If he exits there, he becomes a buyer, so the market should go up. But not directly: he will hold
+the market around 54,000.
+3. Retail sees this and thinks “it is taking resistance, it will fall again”. In fact, if it keeps holding at
+54,000, he has exited and is buying, and it will go up.
+4. If instead the market keeps falling away (opens lower and doesn't stop), the seller hasn't booked
+yet. It will spend more time down there, so keep selling.
+5. “If a gap down opens and the market starts taking resistance again (stops and holds), understand
+that it stopped after the breakdown. The operator has exited.”
+Case 2: a straight fall with no retracement (07:02)
+  The market came straight down, nothing stopped it, a small candle formed and it closed near the
+low.
+ No retracement means no profit booking yet. If it's not booked, he hasn't exited.
+ If the market now comes back up near resistance and that level is not crossed, the seller is still
+sitting there. He may even add new quantity at that resistance. Trade with him.
+ “I can't see any order, so I have to assume.” The next session shows the answer: if the market
+stops and comes back up, he exited, and the next trade is buying. If it doesn't, keep working on the
+sell side.
+What happens after the breakdown
+What it means
+What to do
+Market stops and holds around the
+broken level (even after a gap down)
+Operator probably exited and is
+now buying
+Next trades lean to buying
+Market closes at the level / takes
+resistance there the next day
+Exit confirmed
+Plan buys
+Market keeps falling, no pause, no
+retracement
+Seller hasn't booked yet
+Keep selling
+Bounce into resistance that doesn't
+cross it
+Seller still sitting, maybe adding
+Sell near that resistance
+“The selling trade will remain in the market until he exits.”
+
+[page 81]
+7. Point 3: the expiry-day mistake (08:49 – 12:30)
+ 1. On expiry day, an operator may buy puts, take the market down and close it there directly.
+2. On the chart you see a breakdown and a close, but no holding afterwards.
+3. Why? On expiry, puts and calls expire, so there's no need to book profit. “He took it and went.”
+4. So don't expect the usual pattern. The next day the market may start going straight up.
+5. “See the chart of the expiry separately. If you match it with normal days, your analysis won't
+work.”
+Example from the video (11:24)
+  On an expiry chart, the market rose from below, but without much momentum.
+ That means someone wrote (sold) puts. If calls had been bought from below, there would have
+been big momentum.
+ If puts are written, the market doesn't need to move much. They simply expire, so no booking
+shows up afterwards.
+ Next, the market trapped those who wanted to sell. He had made a selling plan, but 54,000
+didn't break down, so he didn't trade. It still confirmed where the operator was.
+8. Timing: holidays, Fridays and big news (12:27 – 14:30)
+  Operators often use holidays. Before a 2-day holiday, retail is afraid to hold positional trades. The
+operator builds his trade on Friday and sits.
+ Example: on a Friday near 54,000 the teacher said the operator's position could be there. The next
+day the market “troubled” everyone, making a breakout and closing above it. That breakout was
+only taking out the sellers.
+ So in order: on expiry day the puts were written and expired; the next day the sellers were
+troubled; on Friday the operator built his position.
+ “It is very important to see the time in the market: when is it happening, when is the holiday, what
+is in the news.”
+ Ignore small news. Keep the big events in mind.
+How to read any chart
+“If you understand everything according to the day and the time, you will understand how the
+operator will work.” Mark expiry days, Fridays, pre-holiday days and big-event days on your chart.
+
+[page 82]
+9. Putting it together
+Question
+Where to look
+What it tells you
+Where did the operator
+enter?
+Turning points with strong momentum
+after them
+Which side he's on (buyer or seller)
+Is he still in?
+No breakdown yet, gaps continue in his
+direction
+Keep trading his side; treat opposite
+signals as traps
+Has he exited?
+After a breakdown: the market stops and
+holds near the broken level; next day
+closes there
+Flip bias toward the other side
+Is today expiry?
+Weak momentum moves, breakdowns
+with no holding
+Read it separately; written options just
+expire
+Practice exercises
+ 1. On BankNifty 5-minute, mark the last 5 major turning points. For each, write: buyer or seller
+operator? How do you know?
+2. Find a breakdown of a round number (e.g. 54,000). What happened the next day: gap down, or
+stop and recover? Was it an exit?
+3. Compare 3 expiry days with the day after. Did the expiry day's move continue, or reverse?
+4. Note any holiday weekend: what did Friday's close look like, and how did Monday open?
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+
+[page 83]
+10. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 00:25
+Three things about the operator; where to search for entry
+00:25 – 00:50
+Why retail capital can't move the market
+00:50 – 02:10
+Operator units (10L/20L/50L); building a sell at 54,200
+02:15 – 03:40
+Bigger and smaller operators; retail comes in between
+04:02 – 05:00
+Trade on the operator's side; 54,000 support as a trap
+05:12 – 08:50
+Operator exit after breakdown; next-day reading; gap down
+08:55 – 10:40
+Expiry day: options expire, no booking; check separately
+10:40 – 11:25
+Recap: entry, exit, expiry
+11:25 – 12:30
+Expiry chart example: written puts, weak momentum
+12:27 – 14:30
+Holidays, Friday positions, timing and big news
+14:30 – 14:50
+Summary: understand the day and the time
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 84]
+Chapter 12
+ How Operators Make Entry and Exit
+ Operators don't exit directly: they hedge first, so they profit on both sides
+Detailed study notes from the video lesson “How to make entry and exit.mp4” (Trader
+ Lakshya, about 14 minutes)
+ 02:45 – Nifty 1-minute chart. The board compares Entry/Exit for retail and for operators: retail buys, books profit and
+ exits. The operator starts selling before he exits his buy.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 85]
+1. The lesson in one page
+This video explains how market makers (operators) enter, exit and book profit, and why that
+matters for your own trades.
+Step
+What retail does
+What the operator does
+Entry
+Buys in one go
+Enters slowly, according to SL hunting. Never
+invests all the money at the start
+Momentum
+Holds and hopes
+Pushes the market up by hunting the sellers' SLs
+Exit
+Books profit and exits directly. “That's all
+for us”
+Doesn't exit directly. First builds an opposite (sell)
+position, then exits the buy
+Result
+Profit only on one side
+Makes money on both sides: the buy, and the fall
+that follows
+The core rule of the lesson
+When an operator wants to book a big buy position, he first builds a selling position. Then he
+exits the buy in large quantity. The market falls suddenly, and his sells profit too. If you understand
+this, “everything will become clear to you”.
+2. Who are the operators? (00:50 – 01:20)
+  Operators are the big banks and entities that invest very large amounts of money and can run
+the market.
+ It isn't a single big trader. “There are entities anyway, not a single one.”
+ Whoever the big operator is, he reads the situation and decides when it is beneficial to take the
+market up (or down).
+3. How an operator enters (01:20 – 02:05)
+ 1. He decides it's beneficial to take the market up, so he makes his entry, slowly.
+2. He takes it up according to SL hunting. Is there resistance anywhere? He has to deal with it.
+3. The market will fall and rise on the way. Retail thinks: “should it be sold here?”. Then the SL
+moves up.
+4. “No one invests complete money at the starting point.” He invests money step by step to stop the
+market falling.
+5. After that, the market is taken up by hunting stop losses.
+
+[page 86]
+01:45 – The operator's entry (E) is a small box at the bottom. He then takes the market up by SL hunting (arrow) and
+ buys more on the way.
+4. How the operator exits: the key concept (02:05 – 04:40)
+If he took the market up, it won't keep going up forever. It could fall and start buying again. So what
+will he do? Either his buy gets cut, or he books profit. How he books profit is the key.
+What retail does
+“There was a profit in the market. After booking the profit, we exited. That's all for us.”
+What the operator does
+ 1. If he feels there won't be more momentum in buying and it's time to book profit, he starts making
+an opposite trade: a sell position.
+2. Why? His buy is a very large quantity. When that much exits together, it pushes the market
+down, and some rejection will come anyway.
+3. So his new sell position makes money from that fall.
+4. His sell quantity may not equal his buy quantity. It may be less. But he still makes money.
+5. Order of steps: bought → positive momentum → before profit booking, starts selling some
+quantity → then exits the buy → market falls → the sells profit.
+ 04:30 – The board: the operator bought at the bottom (box) and made profit. Before exiting he sells (S). His exit then
+ drives the market down.
+
+[page 87]
+Why this matters to you
+The market was going well, with upside momentum. Then gaps appear and it starts falling directly.
+“You won't even get a chance to make a trade.”
+That sudden fall is often the operator's exit plus his pre-built sell. People like you don't hold a big
+position there, so the operator moves out of the buy and comfortably captures the fall too.
+5. The same idea in a falling market (05:45 – 07:45)
+Now the reverse: the operator has been selling and the market is in a negative trend.
+ 1. One day the market closed very negatively, below the 24,500 level. Overall selling and the trend
+are negative.
+2. Normally, if a gap down opens, the rejection comes again and the market keeps falling.
+3. But the operator thinks: after going down further, more people will sell here. No one is focusing
+on buying.
+4. SL hunting can't happen downward, because buyers aren't there. The market keeps going down,
+even the close is negative. There are no buyer SLs to hit.
+5. So what does the operator do? He starts buying gradually. That's the positive momentum you
+see.
+6. He holds his selling position. He doesn't cut it. It's maintained.
+7. Slowly he builds buy quantity (in BankNifty). Even if it breaks down again, his sells cover it: his
+sell is a hedge, and the buy on the other side is smaller than the sell.
+8. So if a breakdown happens, “what will you lose? You won't lose anything.”
+ 06:30 – Nifty chart: the operator sold at the top (S, hold). After the fall he starts buying (B) near the lows while still
+ holding the sells.
+What retail sees vs what happens
+  Retail thinks he's still sitting there selling, but the big trader is slowly buying.
+ “It's a mistake to sit after buying”, retail thinks. What happens the next day? A gap opens, and
+slowly he books his own profit.
+ The market falls, falls, falls, then continues to rise. “By doing this he plays the game, and we
+don't even realise it.”
+
+[page 88]
+07:15 – The fall (curved line), the base, and the turn up. The operator buys on the opposite side while his sells act as a
+ hedge.
+6. How to tell if the operator has built a position (07:06 –
+09:40)
+First, the rule for a falling market: when there's a breakdown inside a negative trend and you then see
+positive momentum, the operator may have started buying. If a gap up then opens with more
+positive momentum, the market can go even higher.
+Now the opposite case: after a rally, selling appears at the top. Did the operator build a selling
+position? Check two things:
+ 1. Has selling actually started? (You will see it.)
+2. How did the market close? If it had closed sitting right on support, that would be the warning
+sign: an operator could have sold there and will continue the fall.
+3. In the video's chart that didn't happen. The market broke the closing price and was still trying to
+go up. “Even though the operator may have sold here, it is still trying to go up after breaking the
+closing price. So it is still a positive chart.”
+ 08:45 – After a rally, selling appears at the top. The key is the close: sitting right on support is the warning; breaking
+ the closing price and pushing up means the chart is still positive.
+
+[page 89]
+7. Traps at support and checking other indices (08:27 –
+09:45)
+  A support can also be used as a trap: the operator lets buyers pile in there, or makes a small
+breakdown so others sell, and then trades the opposite side.
+ Confirm with the other indices. Check BankNifty, and Sensex too: did something happen there
+that brought buyers in?
+ In the example, the market closed taking support at the ..500 level, with positive momentum
+already there. Could the operator have sold, with others buying there and the market falling the
+next day?
+ That is only confirmed by the next day's chart. “If the operator is sitting here, there will be big
+momentum. If it's small, there will be no momentum.”
+ The teacher's read: “as far as I can understand, the operator is not sitting in this chart yet.”
+8. Closing price and round numbers (09:45 – 12:40)
+ 1. Often there is a closing price (yesterday's close) and a round number close together.
+2. To eat stop losses, the market breaks down that level once. If buyers were sitting there, it breaks
+the closing price to hit their SLs.
+3. After that, “it is not necessary to break down further, because the buyers' SLs have been eaten”.
+So the chart stays positive and the trend won't change quickly.
+4. Here there was double support: the closing price and the round number. Breaking it once only
+took out the buyers, and then it can give more positive momentum.
+5. Different situation (the warning): the market makes downside momentum and closes directly
+on support, with no closing-price level in between. Then you can say the operator sold and is
+going to drop the market.
+6. Remember how he did it before: he broke down, closed the chart negative, and took it positive the
+next day. In the same way he could close on support and drop it the next day.
+The 83,000 example (11:43)
+Suppose 83,000 (Sensex) is a level and the closing price is below it. If 83,000 breaks down, the
+market doesn't have to break the closing price too. It can go up from there, “because to eat SLs
+only one breakdown is needed”. So it seems the operator hasn't done any big selling.
+But if in future you see the market close right on a support (say at 80,500) with no closing price
+nearby, after positive momentum, then: the operator first builds his selling position there, the buyers
+get a gap down the next day, and he books profit. “You won't even get a chance to make a trade.”
+Simple rule
+One quick break of the closing price or a round number, followed by a push back up, is usually just
+an SL hunt. Chart still positive.
+A rally that ends with the market closing right on support (no SL hunt below it) is the warning.
+Expect selling or a gap down next.
+
+[page 90]
+How to spot a trend change (12:55)
+“Whenever you want to know if the trend changed, check whether the operator made his trade and
+then made the opposite trade. If he starts making it, understand that the trend has changed.”
+9. Summary table
+What you see
+Likely meaning
+What to watch next
+Strong rally, then sudden fall
+with gaps
+Operator exiting his buy after building
+sells
+Don't buy the dip blindly; watch for
+follow-through selling
+Negative trend, then slow
+positive momentum near the
+lows
+Operator buying gradually while
+holding sells as a hedge
+A gap up or more upside next day
+confirms
+Selling at the top, but the
+market breaks the closing price
+and pushes up
+SL hunt of buyers; chart still positive
+Positive momentum can resume
+Rally ends with a close sitting
+right on support (no closing
+price in between)
+Operator may have sold; trap for
+buyers
+Gap down / selling next day;
+confirm with the next chart and
+other indices
+Practice exercises
+ 1. Find 5 sharp falls after a strong rally on Nifty/BankNifty 1-min. Before each fall, was there small
+selling at the top (the operator building sells)?
+2. Find 5 days that closed near a round number after one break below it. What happened next day:
+continued fall, or bounce?
+3. Every time you suspect a breakdown, check a second index (Nifty vs BankNifty vs Sensex). Do
+they agree?
+4. Write down: “If I were the operator holding a huge buy here, how would I exit without crashing my
+own price?”
+Risk caution
+These lessons explain one teacher's way of reading the market. It is not a guaranteed system.
+Always trade with a stop loss and small position sizes while practising. BankNifty options can lose
+value very fast. Paper-trade or backtest these ideas before using real money.
+
+[page 91]
+10. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 00:50
+Topic: market makers, entry, exit, profit booking
+00:50 – 01:20
+Who operators are: big banks and entities
+01:20 – 02:05
+Operator entry: slowly, by SL hunting, never all money at once
+02:05 – 03:30
+Operator exit: builds a sell position before exiting the buy
+03:30 – 05:30
+Chart example: bought, momentum, sells, then the market falls suddenly
+05:45 – 07:45
+Falling-market version: holds sells, buys gradually as a hedge
+07:06 – 09:40
+How to tell if the operator built a position: check the close
+08:27 – 09:45
+Support traps; confirm with other indices and the next day
+09:45 – 12:40
+Closing price, round numbers, double support; the warning close
+11:43 – 13:35
+The 83,000 example; trend change = operator's opposite trade
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
+
+[page 92]
+Chapter 13
+ How to Analyse BankNifty
+ Gaps, trapped traders and stop-loss hunting
+ Detailed study notes from the video lesson “analysis banknifty.mp4” (Trader
+ Lakshya, about 12 minutes)
+ 07:00 – BankNifty on the 15-minute timeframe, rallying up to the 47,000 resistance and getting rejected.
+How to use these notes
+1. Read one section at a time, then re-watch that part of the video using the timestamp guide at the
+end.
+2. Open a BankNifty chart and look for the same things yourself.
+3. Do the practice exercises for a few weeks. A method only works once you have repeated it
+enough times to become experience.
+
+[page 93]
+1. The lesson in one page
+The video teaches one way of thinking about BankNifty. Don't only ask “will the market go up or
+down?”. Ask “who is trapped right now, where are their stop losses and targets, and what does
+the market have to do to take their money?”
+The teacher builds this idea from three building blocks:
+Building block
+What the teacher says
+What it means in plain words
+Gaps
+“Whatever gaps remain inside the
+market, they definitely come to fill them.”
+When BankNifty opens far above or below the
+previous close, it leaves an empty price zone.
+Price often comes back later to that zone (a
+“gap fill”).
+Trapped traders
+“Who must be sitting here and thinking
+the market will fall so much from here?”
+After a strong move, many small traders jump
+in late. If price reverses, they are stuck with
+losing trades.
+Stop-loss (SL)
+hunting
+“You have to find out the SL hunt over
+the small level and the large level.”
+Before the big move, price often runs the other
+way first to hit those traders' stop losses. Then
+it moves in the real direction.
+The core rule of the lesson
+Before the market makes a big move in one direction, it first removes the weak hands (traders
+who would profit from that move) by hitting their stop losses. Then it often opens with a big gap the
+next day, so they can't get back in at a good price.
+The teacher applies this to the live BankNifty chart around the 47,000 level. He explains two possible
+paths: a bullish one (gap up toward 48,000) and a bearish mirror image (gap down). He also says
+clearly that the analysis can be wrong, and you need to know in advance how it can be wrong.
+2. First lesson: how to learn the market (00:00 – 01:50)
+Before touching the chart, the teacher spends about two minutes on how to learn:
+  The market today is choppy (“non-directional”). You can make a profit in 10 minutes, and then
+keep losing again and again.
+ When traders lose, they rush to learn more. But learning only works if you follow a process.
+ A process must be implemented, then repeated, again and again. If you learn something but
+don't use it, you forget it in a few days, and it never turns into experience.
+ So whatever he teaches in the video, you must practise it on charts. That way you won't later say
+“Sir never taught us this”.
+Why this matters
+Reading these notes once won't make you a better trader. The gap and trap ideas below only
+become useful after you have spotted them yourself on many past charts. Section 10 gives you a
+practice routine for this.
+
+[page 94]
+3. Gaps and gap filling (00:45 – 02:50)
+What is a gap?
+A gap appears when today's open is far away from yesterday's close, so no trading happened in
+between. On a BankNifty chart you see it as an empty space between two candles.
+  Gap up: today opens well above yesterday's close.
+ Gap down: today opens well below yesterday's close.
+ Unfilled gap: price has not yet come back into that empty zone.
+The teacher's gap rules
+ 1. Gaps that remain open usually get filled later, whether the gap was made by a gap up or a gap
+down.
+2. If there is an open gap above the current price, there are buyers somewhere who see that gap
+as their target. They buy hoping the market goes up and fills it.
+3. If there is an open gap below, sellers build positions expecting the market to fall and fill it.
+4. So an open gap tells you where the crowd's target is. Ask: “should I also keep my target there,
+or will the market refuse to go there?”
+5. Outside events also matter. In this example it was the budget: big budget momentum brings
+buyers in, and their target is the gap fill. But “when we analyse the event we can be wrong. If we
+analyse according to the chart, we can be more correct.”
+ 02:45 – The teacher marks buyers (B) who entered on the way up from 44,500, and draws the target (T) they expect:
+ an upside gap fill toward 48,000.
+A key idea that is easy to miss (02:40)
+“If others have kept their targets here, then the market is not going to go there.”
+When too many traders share the same obvious target, the market often doesn't give it to them
+directly. It may first shake them out, or reach the target in a way they can't take part in, such as an
+overnight gap.
+
+[page 95]
+4. The BankNifty case study: the 47,000 rejection (02:57 –
+03:30)
+Now the teacher opens the BankNifty 15-minute chart. Here is what the chart shows, step by step:
+ 1. Earlier, BankNifty was trading around 48,000 – 48,250.
+2. It then made a big gap down to around 47,100 and kept falling. This left an unfilled gap roughly
+between 47,100 and 48,000.
+3. The market fell to about 44,500, then turned and climbed steadily (“market control is going up”).
+4. It rallied to a high near 46,900, just under 47,000 (the start of the old gap and a big round
+number).
+5. From there it got rejected and fell fast, closing around 45,955.
+ 03:15 – The high (H) is made just below 47,000 (circled on the price scale), followed by a sharp fall to the close (C).
+The question the teacher asks is: “Will the market fill the gap up to 48,000 or not? And who is
+trapped now?”
+The easy reading is wrong (03:16): “You will think that if it made a high at 47,000, there will be a lot of
+sellers here, and the market will trap them and go up. But it is not like that. You have to understand
+it in a different way.” The next two sections explain that different way.
+
+[page 96]
+07:00 – The 47,000 resistance line (top) and the rally from 44,500 drawn as a curve. Traders who bought this rally are
+ now under pressure.
+5. Scenario A: how the market could still fill the gap up
+(03:32 – 05:00)
+The teacher asks you to imagine the obvious path and see who it helps:
+The obvious path (what retail traders expect)
+47,000 breaks, price runs up, and the gap fills to 48,000. Lots of traders already expect this. They
+bought calls on the breakout with targets near 48,000.
+What the market does instead (the teacher's logic)
+ 1. Buyers enter early. “The market took the call”: people bought the breakout and price went up a
+little.
+2. The market hunts their stop losses first. “It is necessary to remove the buyer”. Price falls,
+triggers buyers' SLs and pushes them out. That is the sharp fall from 46,900 you see on the chart.
+3. Positions get built again. After the weak buyers are out, stronger players build new positions at
+lower prices.
+4. Then the market goes to the original target. “Our SL was eaten, and then the market went
+towards our target again.” The gap fill can still happen, but only after the shakeout.
+Simple way to remember it
+Trap → SL hit → reload → real move. The market rarely rewards the crowd on the first try.
+Why the market did NOT fill the gap this time (04:50)
+“Somewhere it could make up the gap of 48,000, but the market did not do so. Why not? Because the
+market does not want to fill this gap yet.” The fast selling from the high showed that sellers arrived,
+and the buyers who bought near 47,000 got trapped.
+
+[page 97]
+6. Reading the 1-minute chart: who is trapped? (05:02 –
+06:15)
+The teacher zooms into the 1-minute chart to see how the fall happened:
+ 05:30 – 1-minute chart: strong upside momentum, a high near 46,900, then a fast drop through the 46,460 line and a
+ slow grind lower.
+ The market first made continuous upside momentum and a new high.
+ Then it dropped very fast. “Who is sitting here thinking the market will fall so much from here?”
+Nobody. In a fall that fast, neither a big trader nor a small retail trader can build a selling
+position.
+ Instead, people think a retracement is happening and buy on the way down: “they buy here, they
+buy here, they buy here”. The market keeps falling slowly; they think it should take support, and it
+falls more.
+ Why do they buy? They expect the market to break out of 47,000 and fill the gap. “No one has
+sold here; some people have even bought here.”
+ So the trapped people are these dip buyers, and their stop losses are the market's target. That is
+why the teacher concludes: this gap will not fill now.
+ 05:45 – The teacher circles the area where late buyers would have bought, expecting a 47,000 breakout.
+
+[page 98]
+The question to ask on every chart
+“If the market wanted to go to the obvious target, whose money would it take first?”
+That answer tells you where the trap is and which way the stop-loss hunt is likely to go.
+7. How your analysis can be wrong: the big gap up (06:30
+– 07:45)
+This is one of the most important parts. The teacher says: “It can happen that we are wrong.” He
+then explains exactly how.
+ 1. Suppose after this fall the market suddenly opens around 46,750 the next day (a large gap up).
+2. Traders who were buying near the 47,000 resistance had already cut their positions and run
+away when price fell.
+3. Now price jumps straight up overnight. Those traders can't buy again at a good price, and the
+market can hit the gap target (48,000) directly.
+4. So the gap fill happens without them. The market took their stop loss first and then gave the
+move to someone else.
+Two things the teacher tells you to remember (07:45)
+1. Events (like the budget) are extra knowledge. “Even if you forget them, no problem, because I
+want you to understand the chart.”
+2. If the 48,000 gap were going to fill, the market would first break 47,000, give a closing that
+removes the buyers, and only then make the upside move. It didn't do that; it was rejected. So the
+fill can now only come with a big gap up: “A big direct gap up has to be given so that other people
+cannot buy. Only then can the market hit it.”
+He also warns about chasing big targets: “We feel the target should be big. But there is so much
+retracement inside the market that our trailing SL hits.” In other words, when the market retraces this
+much, holding out for a huge target often ends with your trailing stop being hit first.
+8. If BankNifty heads for 48,000: what to expect (08:02 –
+09:40)
+ 1. First, 47,000 would break out.
+2. Then the market removes the buyers (“whatever buyers there are, it would have removed
+them”).
+3. The next day it keeps up the upside momentum.
+4. If it doesn't do this and you see rejections instead, you know the buyers are still sitting there and
+need to be removed first.
+5. Once they are removed, the market should open at a place where they can't get back in easily.
+6. Traders who made a good profit book it, then use it to re-enter and catch the momentum again.
+7. So the market must give a big enough gap that the buyers sitting on the left side are pushed out
+and too scared to re-enter.
+
+[page 99]
+Summary of the bullish logic (09:10)
+“For the first time, this gap will not fill. If there is a gap fill, there should be a big gap.”
+That shows the market has removed the weak buyers and opened where they can't follow. After
+that you see real upside momentum.
+9. Scenario B: the mirror image, a downside gap (10:15 –
+11:25)
+The same logic works in reverse. Suppose there is an open gap below and the market is falling
+toward it.
+ 10:45 – The teacher's drawing of the bearish path: sellers (S) enter on the breakdown, price bounces up to hit their
+ stop losses, then falls to the gap (G) below.
+1. Sellers enter, expecting the downside gap to fill.
+2. To remove the sellers, the market may break a round number (a “psychology number”) to pull in
+even more sellers.
+3. Then it suddenly moves up after the breakdown. Sellers' stop losses get hit.
+4. Or the market refuses to break the round number, sits there and moves up. Sellers think it
+“took support” and exit.
+5. Once the sellers are out, the market slowly comes down again and hits the target below.
+6. Or the next day it opens with a big gap down, so the sellers can't sell at a good price, and the
+market reaches the target without them.
+
+[page 100]
+11:15 – Sellers (S): “Either the sellers get stopped out or whatever weak hands there are get taken out, and then the
+ next day it gaps down so much they can't sell.”
+Step
+Bullish case (gap above)
+Bearish case (gap below)
+1. Crowd's target
+Fill the gap up (e.g. 48,000)
+Fill the gap down
+2. Crowd's trade
+Buy / buy calls near resistance or breakout
+Sell / buy puts near support or breakdown
+3. Trap
+Sharp fall hits buyers' SL
+Sharp rise hits sellers' SL
+4. Signal
+Rejection at resistance, fast selling
+Fake breakdown of a round number, then
+a bounce
+5. Final move
+Big gap up; buyers can't re-enter
+Big gap down; sellers can't re-enter
+Closing words of the teacher (11:27 – 11:45): “You have to find the SL hunt at small levels, and
+also at large levels. If you remember these patterns and use them again and again, learning the stock
+market becomes easy.”
+10. Your daily BankNifty analysis checklist
+This checklist turns the lesson into steps you can follow every evening before the next trading day.
+(These steps are my summary of the video's method, not the teacher's exact words.)
+#
+Step
+What to write down
+1
+Mark all unfilled gaps on the 15-minute and daily
+chart
+Gap zones above and below the current price
+2
+Mark round numbers and resistance/support near
+price
+e.g. 45,000 / 46,000 / 47,000; recent highs and lows
+3
+Find the crowd's obvious target
+“Most people expect price to go to ___”
+4
+Find who is trapped
+Where did late buyers buy? Where did late sellers
+sell?
+5
+Find where their stop losses are
+Below recent swing lows (buyers), above recent
+swing highs (sellers)
+
+[page 101]
+#
+Step
+What to write down
+6
+Zoom into the 1-minute chart of the last move
+Fast move (people left behind) or slow grind (people
+trapped)?
+7
+Write both scenarios
+Bullish path and bearish path, and what you would
+see first in each
+8
+Write how you could be wrong
+e.g. “If it opens with a big gap up above ___, my
+bearish view is wrong”
+9
+Next day: watch the open
+Gap up/down size vs. your levels. Did a shakeout
+happen first?
+10
+Evening: review
+Which scenario happened? Write one line on what
+you learned
+Practice exercises
+ 1. Gap hunt: On the BankNifty daily chart for the last 3 months, mark every gap bigger than 200
+points. How many got filled? How many days did it take?
+2. Trap spotting: Find 5 days where price broke a high and then fell sharply (like the 47,000
+rejection). Mark where late buyers entered and where their SL probably was.
+3. Mirror practice: Find 5 days with a fake breakdown of a round number followed by a bounce.
+That is Scenario B in real life.
+4. 1-minute replay: Use TradingView's Replay button (visible in the video's toolbar) on a past day.
+Pause before each big move and write who is trapped. Then press play and check.
+5. Write it down: Keep a notebook. The teacher says learning without repeating gets forgotten in a
+few days.
+Risk caution
+This video explains one teacher's way of reading the market. It is not a guaranteed system. The
+teacher himself says the analysis can be wrong. Always trade with a stop loss and small position
+sizes while practising. BankNifty options can lose value very fast. Paper-trade or backtest these
+ideas before using real money.
+
+[page 102]
+11. Timestamp guide for re-watching
+Time
+Topic
+00:00 – 01:50
+How to learn: follow a process, implement it, repeat it
+00:45 – 01:00
+Gaps in the market usually get filled
+01:52 – 02:50
+Gap up means buyers, gap down means sellers; the crowd's target; “if others' targets are
+here, the market won't go there”
+02:57 – 03:30
+BankNifty 15-min chart: rally, high near 47,000, sellers arrive
+03:32 – 04:50
+Scenario A: 47,000 breakout, buyers' SL hunted, then the target
+04:50 – 05:00
+Why the market did not fill the 48,000 gap this time
+05:02 – 06:15
+1-minute chart: fast fall, who is trapped, slow fall
+06:30 – 07:45
+How we can be wrong: a sudden big gap up to 46,750 hits the target directly
+07:45 – 08:00
+The two things to remember
+08:02 – 09:40
+What has to happen for BankNifty to reach 48,000
+09:40 – 10:15
+Whenever you see a gap, ask what the market must do first
+10:15 – 11:25
+Scenario B: downside gap, round-number fake breakdown, sellers' SL hunt
+11:27 – 11:47
+SL hunting at small and large levels; repeat to learn
+Note: these notes were made from the teacher's spoken audio (transcribed with speech recognition)
+together with the chart drawings on screen. A few sentences are lightly reworded so they read clearly
+in English. If something seems unclear, re-watch that timestamp.
