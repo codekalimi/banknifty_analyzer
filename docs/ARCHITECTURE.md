@@ -83,7 +83,7 @@ A personal analysis agent for BankNifty that:
   - OHLC sanity
   - timezone (IST)
   - holidays and special sessions (e.g. Muhurat trading)
-- **Calendar.** Holds trading days, holidays, and the **historical** BankNifty expiry schedule (it has changed over the years, e.g. weekly expiries ended in Nov 2024). It also holds news events: RBI policy, budget, and HDFC Bank and ICICI Bank results. The news events are kept in `calendar/events.yaml` and edited by hand.
+- **Calendar.** Trading days come from the stored candles (past) and NSE's holiday list (future). BankNifty expiry days come from rule periods in `calendar/expiry_rules.yaml`, each sourced to an NSE circular. **Every past expiry is checked against NSE's F&O bhavcopy for that day** (483 of 483 verified for 2015–2026), and future ones against Kite's live contracts. The result is `calendar/banknifty_expiries.csv`. News days (RBI policy, budget, bank results) go in `calendar/events.yaml`, which is not built yet.
 
 ### 4.2 Fact engine
 - **Level builder:** swing highs and lows, previous day high/low/close, round numbers (100s and 500s), open gaps (high to low, with how much is left), the starting point of each distance move (the operator level), and the most-traded price.

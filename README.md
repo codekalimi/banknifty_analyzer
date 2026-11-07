@@ -9,7 +9,8 @@ Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Day-to-day commands: [do
 | Phase | Status |
 |---|---|
 | 0. Foundation | done |
-| 1. Data | Kite login, download, store and quality checks done (expiry / holiday calendar next) |
+| 1. Data | done: 11 years of candles, quality checks, verified expiry/holiday calendar |
+| 2. Fact engine | next |
 
 ## Quick start (Mac, development)
 ```bash

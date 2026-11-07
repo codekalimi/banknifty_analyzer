@@ -57,3 +57,17 @@ uv run bna data show BANKNIFTY 5minute --last 12
 | All, intraday | Diwali Muhurat days (e.g. 11 Nov 2015, 30 Oct 2016, 21 Oct 2025) | one-hour special session | treated as special, not missing |
 | All, intraday | 16 Jan 2015, plus a few days with 1–9 missing bars | gaps in Kite's history | flagged as warnings; analysis should skip incomplete days |
 | VIX 5/15-minute | Dec 2018 – 2019 (≈255 / 56 candles) | high/low inconsistent with open/close by 0.01–0.05 | VIX intraday is context only; use daily VIX |
+
+## Calendar (trading days, holidays, expiries)
+```bash
+uv run bna calendar show                 # next ~6 weeks: trading days, expiry, trading days to expiry
+uv run bna calendar holidays             # download NSE's holiday list for this year (merges into calendar/nse_holidays.csv)
+uv run bna calendar build                # regenerate expiries from rules and verify against NSE (cached; fast after the first run)
+```
+- **Every December:** NSE publishes next year's holidays. Run `bna calendar holidays`, then `bna calendar build`, and commit `calendar/`. Until then, only Republic Day 2027 is added by hand.
+- **When NSE changes an expiry rule:** add a new regime to `calendar/expiry_rules.yaml` (with the circular number), run `bna calendar build`, and check that there are 0 mismatches.
+- Statuses in `calendar/banknifty_expiries.csv`:
+  - `verified`: NSE's bhavcopy of that day shows BANKNIFTY contracts expiring that day
+  - `kite_confirmed`: a future date that Kite's live contract list matches
+  - `future`: a rule-generated date not yet confirmable
+  - `mismatch`: investigate (usually a missing holiday)
