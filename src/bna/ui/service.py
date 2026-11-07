@@ -182,3 +182,52 @@ def run_bna(args: list[str], timeout: int = 600) -> tuple[int, str]:
 
 def as_records(levels: list[Any]) -> list[dict[str, Any]]:
     return [{"Price": f"{lv.price:,.0f}", "Role": lv.role, "Note": lv.note} for lv in levels]
+
+
+# ------------------------------------------------------------------ plan vs market
+
+
+def session_bars(cache: Any) -> dict[date, pd.DataFrame]:
+    five = cache.frame("BANKNIFTY", "5minute")
+    return {d: g.reset_index(drop=True) for d, g in five.groupby(five["ts"].dt.date)}
+
+
+def collect_reviews(data_dir: Path, cache: Any, cal: Any, p: Any, rules_days: int = 60) -> pd.DataFrame:
+    """Review rows for every saved Claude plan and for the free rules plan.
+
+    The rules plan is recomputed (it is deterministic) for the last `rules_days` sessions and for
+    every day that has a Claude plan, so both can be compared on the same days."""
+    from bna.agent.rules_only import make_plan
+    from bna.backtest.review import review
+    from bna.data.marketview import MarketView
+    from bna.engine.facts import build_facts
+
+    by_day = session_bars(cache)
+    rows: list[dict] = []
+    ai_days: set[date] = set()
+    for path in saved_plans(data_dir):
+        try:
+            sp = load_saved(path)
+        except Exception:
+            continue
+        pl = sp.plan
+        bars = by_day.get(pl.for_day) if pl.for_day else None
+        if bars is None or bars.empty:
+            continue
+        slip = p.plan.slippage_pts * p.scale(pl.prev_close)
+        rows.append(review(pl, bars, slip, source="ai").row())
+        ai_days.add(pl.made_on)
+    traded = sorted(d for d in by_day if d <= max(by_day, default=date.min))
+    recent = set(traded[-rules_days - 1 :])
+    for d in sorted(recent | ai_days):
+        nxt = cal.next_trading_day(d)
+        bars = by_day.get(nxt) if nxt else None
+        if bars is None or bars.empty:
+            continue
+        try:
+            f = build_facts(MarketView(cache, d), cal, p)
+        except ValueError:
+            continue
+        pl = make_plan(f, p)
+        rows.append(review(pl, bars, p.plan.slippage_pts * f.scale, source="rules").row())
+    return pd.DataFrame(rows)

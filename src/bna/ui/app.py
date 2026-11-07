@@ -15,6 +15,7 @@ import streamlit as st
 
 from bna.agent.rules_only import make_plan
 from bna.agent.schemas import Plan
+from bna.backtest.review import summary
 from bna.config import load_settings
 from bna.data import auth
 from bna.data.calendar import TradingCalendar
@@ -67,6 +68,63 @@ def _bars(day: date, stamp: float) -> pd.DataFrame:
     return store.read("BANKNIFTY", "5minute", day - timedelta(days=4), day + timedelta(days=1))
 
 
+def _plans_stamp() -> float:
+    return max((f.stat().st_mtime for f in sv.saved_plans(s.data_dir)), default=0.0)
+
+
+@st.cache_data(show_spinner="Checking past plans against the market…")
+def _reviews(stamp: float, plans_stamp: float, rules_days: int) -> pd.DataFrame:
+    cache = CandleCache(store)
+    return sv.collect_reviews(s.data_dir, cache, TradingCalendar.load(s.data_dir), load_params(), rules_days)
+
+
+@st.cache_data(show_spinner=False)
+def _session(day: date, stamp: float) -> pd.DataFrame:
+    b = store.read("BANKNIFTY", "5minute", day, day + timedelta(days=1))
+    b["ts"] = pd.to_datetime(b["ts"])
+    return b
+
+
+def candle_fig(bars: pd.DataFrame, xfmt: str, height: int = 520) -> go.Figure:
+    fig = go.Figure(
+        go.Candlestick(
+            x=bars.ts.dt.strftime(xfmt),
+            open=bars.open,
+            high=bars.high,
+            low=bars.low,
+            close=bars.close,
+            increasing_line_color=UP,
+            increasing_fillcolor=UP,
+            decreasing_line_color=DOWN,
+            decreasing_fillcolor=DOWN,
+            name="BankNifty 5 min",
+        )
+    )
+    fig.update_layout(
+        height=height,
+        xaxis_rangeslider_visible=False,
+        margin={"l": 10, "r": 120, "t": 30, "b": 10},
+        showlegend=False,
+        xaxis={"type": "category", "nticks": 12},
+        yaxis={"tickformat": ",.0f"},
+    )
+    return fig
+
+
+def hline(
+    fig: go.Figure, y: float, color: str, text: str, dash: str = "dot", pos: str = "bottom right"
+) -> None:
+    fig.add_hline(
+        y=y,
+        line_width=1.5,
+        line_dash=dash,
+        line_color=color,
+        annotation_text=text,
+        annotation_position=pos,
+        annotation_font_size=11,
+    )
+
+
 def _trading_days(stamp: float) -> list[date]:
     d = store.read("BANKNIFTY", "day", date.today() - timedelta(days=120))
     return sorted({ts.date() for ts in pd.to_datetime(d["ts"])}, reverse=True)
@@ -117,9 +175,11 @@ with st.sidebar:
     if not days:
         st.stop()
     st.subheader("Plan day")
+    qd = st.query_params.get("day")
     made_on = st.selectbox(
         "Plan made at the close of",
         days,
+        index=next((i for i, d in enumerate(days) if str(d) == qd), 0),
         format_func=lambda d: f"{d:%a %d %b %Y}",
         help="The plan is for the next trading session after this day.",
     )
@@ -155,8 +215,15 @@ if vix_close:
     cols[4].metric("Expected range", f"~{pts:,.0f} pts")
     cols[4].caption(f"VIX x 0.076 = {pct:.2f}%")
 
-tab_plan, tab_chart, tab_rules, tab_history, tab_book = st.tabs(
-    ["🧠 Claude plan", "📊 Chart", "⚙️ Rules plan (free)", "🗂 Saved plans", "📘 Book & help"]
+tab_plan, tab_review, tab_record, tab_chart, tab_rules, tab_book = st.tabs(
+    [
+        "🧠 Claude plan",
+        "✅ Plan vs market",
+        "📈 Track record",
+        "📊 Chart",
+        "⚙️ Rules plan (free)",
+        "📘 Book & help",
+    ]
 )
 
 next_is_expiry = bool(cal.next_expiry and cal.next_expiry == for_day)
@@ -231,21 +298,7 @@ with tab_chart:
     bars = bars[bars.ts.dt.date <= made_on]
     days_shown = sorted(set(bars.ts.dt.date))[-3:]
     bars = bars[bars.ts.dt.date.isin(days_shown)]
-    x = bars.ts.dt.strftime("%a %H:%M")
-    fig = go.Figure(
-        go.Candlestick(
-            x=x,
-            open=bars.open,
-            high=bars.high,
-            low=bars.low,
-            close=bars.close,
-            increasing_line_color=UP,
-            increasing_fillcolor=UP,
-            decreasing_line_color=DOWN,
-            decreasing_fillcolor=DOWN,
-            name="BankNifty 5 min",
-        )
-    )
+    fig = candle_fig(bars, "%a %H:%M", height=560)
     plan_for_chart = saved.plan if saved else None
     if plan_for_chart:
         lo, hi = float(bars.low.min()), float(bars.high.max())
@@ -265,14 +318,6 @@ with tab_chart:
                 annotation_font_size=11,
             )
             last_y = lv.price
-    fig.update_layout(
-        height=560,
-        xaxis_rangeslider_visible=False,
-        margin={"l": 10, "r": 120, "t": 30, "b": 10},
-        showlegend=False,
-        xaxis={"type": "category", "nticks": 12},
-        yaxis={"tickformat": ",.0f"},
-    )
     st.plotly_chart(fig, width="stretch", theme="streamlit")
     st.caption(
         "Last 3 sessions, 5-minute candles. Dotted lines are the Claude plan's key levels "
@@ -289,32 +334,233 @@ with tab_rules:
     st.markdown("**Why:** " + rp.reasoning)
 
 
-with tab_history:
-    rows = []
-    for p in sv.saved_plans(s.data_dir):
-        try:
-            sp = sv.load_saved(p)
-        except Exception:
-            continue
-        pl = sp.plan
-        rows.append(
+OUTCOME_TEXT = {
+    "target": "🎯 Target hit",
+    "stop": "🛑 Stopped out",
+    "time": "⏱ Closed at 15:15",
+    "no_fill": "⏸ Entry never reached",
+    "no_trade": "⏸ No trade",
+}
+rev_all = _reviews(stamp, _plans_stamp(), 60)
+
+
+def _review_card(r: pd.Series, title: str) -> None:
+    with st.container(border=True):
+        st.markdown(f"#### {title}")
+        bias_txt = BIAS_ICON[r.bias]
+        verdict = "–" if pd.isna(r.bias_right) else ("✅ right" if r.bias_right else "❌ wrong")
+        st.markdown(f"**Bias:** {bias_txt} → {verdict}")
+        st.markdown(f"**Scenario used:** {sv.OPEN_LABEL[r.open_type]} → {r.planned_action.upper()}")
+        st.markdown(f"**Result:** {OUTCOME_TEXT.get(r.outcome, r.outcome)}")
+        if r.outcome in ("target", "stop", "time"):
+            st.metric("Points (after costs)", f"{r.points:+,.0f}", f"{r.r:+.2f} R", delta_color="normal")
+            st.caption(
+                f"Entry {r.entry:,.0f} at {pd.Timestamp(r.entry_time):%H:%M} · "
+                f"exit {r.exit:,.0f} at {pd.Timestamp(r.exit_time):%H:%M} · stop {r.stop:,.0f} · target {r.target:,.0f}"
+            )
+        elif r.planned_action != "none" and not pd.isna(r.target_touched):
+            st.caption(
+                "The target price " + ("was" if r.target_touched else "was not") + " traded during the day."
+            )
+
+
+with tab_review:
+    rv = rev_all[rev_all.made_on == made_on] if len(rev_all) else rev_all
+    if for_day is None or rv.empty:
+        st.info(
+            f"{for_day:%A %d %b} hasn't been traded yet (or its data isn't downloaded). "
+            "After 15:30 that day, press **2 · Update data** and come back here."
+            if for_day
+            else "No next session found."
+        )
+    else:
+        first = rv.iloc[0]
+        if not first.complete:
+            st.warning("This session is still in progress: the review will change until the close.")
+        st.subheader(f"What happened on {for_day:%A %d %b}")
+        c = st.columns(5)
+        c[0].metric("Open", f"{first.open:,.0f}", f"{first.gap:+,.0f} gap")
+        c[1].metric("Opening type", sv.OPEN_LABEL[first.open_type])
+        c[2].metric(
+            "High / low", f"{first.high:,.0f}", f"low {first.low:,.0f}", delta_color="off", delta_arrow="off"
+        )
+        c[3].metric("Close", f"{first.close:,.0f}", f"{first.change:+,.0f} pts")
+        exp_txt = None
+        if vix_close:
+            exp_txt = f"expected ~{sv.expected_range(vix_close, t.close)[1]:,.0f}"
+        c[4].metric("Range", f"{first.range:,.0f} pts", exp_txt, delta_color="off", delta_arrow="off")
+
+        ai = rv[rv.source == "ai"]
+        ru = rv[rv.source == "rules"]
+        cols = st.columns(2)
+        with cols[0]:
+            if len(ai):
+                _review_card(ai.iloc[0], "🧠 Claude plan")
+            else:
+                st.info("No Claude plan was made for this day.")
+        with cols[1]:
+            if len(ru):
+                _review_card(ru.iloc[0], "⚙️ Rules plan")
+
+        show = ai.iloc[0] if len(ai) else (ru.iloc[0] if len(ru) else None)
+        bars_d = _session(for_day, stamp)
+        if show is not None and len(bars_d):
+            fig = candle_fig(bars_d, "%H:%M")
+            hline(fig, first.prev_close, GREY, f"{first.prev_close:,.0f} prev close", dash="dash")
+            if show.outcome in ("target", "stop", "time", "no_fill") and not pd.isna(show.target):
+                if not pd.isna(show.entry):
+                    hline(fig, show.entry, BLUE, f"{show.entry:,.0f} entry", pos="top right")
+                if not pd.isna(show.stop):
+                    hline(fig, show.stop, DOWN, f"{show.stop:,.0f} stop")
+                hline(fig, show.target, UP, f"{show.target:,.0f} target", pos="top right")
+            for when, label, sym in (
+                (show.entry_time, "entry", "triangle-up"),
+                (show.exit_time, "exit", "x"),
+            ):
+                if not pd.isna(when):
+                    ts = pd.Timestamp(when)
+                    row = bars_d[bars_d.ts == ts]
+                    if len(row):
+                        price = show.entry if label == "entry" else show.exit
+                        fig.add_trace(
+                            go.Scatter(
+                                x=[ts.strftime("%H:%M")],
+                                y=[price],
+                                mode="markers+text",
+                                marker={
+                                    "size": 12,
+                                    "symbol": sym,
+                                    "color": BLUE,
+                                    "line": {"width": 2, "color": "#fcfcfb"},
+                                },
+                                text=[label],
+                                textposition="middle left",
+                                hovertemplate=f"{label} %{{y:,.0f}} at %{{x}}<extra></extra>",
+                            )
+                        )
+            st.plotly_chart(fig, width="stretch", theme="streamlit")
+            who = "Claude" if len(ai) else "rules"
+            st.caption(f"The {who} plan's lines for the scenario that applied. Grey dashed = previous close.")
+
+
+def _kpis(df: pd.DataFrame, title: str) -> None:
+    k = summary(df)
+    with st.container(border=True):
+        st.markdown(f"**{title}**")
+        c = st.columns(2)
+        c[0].metric("Trades", f"{k['trades']}", f"of {k['days']} days", delta_color="off", delta_arrow="off")
+        c[1].metric("Total points", f"{k['total_points']:+,.0f}")
+        c = st.columns(2)
+        c[0].metric("Win rate", f"{k['win_rate']:.0%}" if k["win_rate"] is not None else "–")
+        c[1].metric("Bias right", f"{k['bias_hit']:.0%}" if k["bias_hit"] is not None else "–")
+        pf = f"{k['profit_factor']:.2f}" if k["profit_factor"] is not None else "–"
+        ar = f"{k['avg_r']:+.2f}" if k["avg_r"] is not None else "–"
+        st.caption(f"Targets {k['targets']} · stops {k['stops']} · avg R {ar} · profit factor {pf}")
+
+
+with tab_record:
+    rules_days = st.radio(
+        "Rules plan history",
+        [30, 60, 120, 250],
+        index=1,
+        horizontal=True,
+        format_func=lambda n: f"last {n} days",
+    )
+    rev = rev_all if rules_days == 60 else _reviews(stamp, _plans_stamp(), rules_days)
+    ai = rev[rev.source == "ai"] if len(rev) else rev
+    ru = rev[rev.source == "rules"] if len(rev) else rev
+    cols = st.columns(3)
+    with cols[0]:
+        _kpis(ai, "🧠 Claude plans")
+    with cols[1]:
+        _kpis(
+            ru[ru.made_on.isin(set(ai.made_on))] if len(ai) else ru.iloc[0:0], "⚙️ Rules, same days as Claude"
+        )
+    with cols[2]:
+        _kpis(ru, f"⚙️ Rules, last {rules_days} days")
+    st.caption(
+        "Plans are played on the next day's 5-minute candles with conservative fills and costs, "
+        "the same way as the backtests. Only finished sessions count. Few days = mostly luck: "
+        "judge after 50+ days."
+    )
+
+    if len(rev):
+        fig = go.Figure()
+        for src, name, color in (("rules", "Rules plan", GREY), ("ai", "Claude plan", BLUE)):
+            d = rev[(rev.source == src) & rev.complete].sort_values("for_day")
+            if d.empty:
+                continue
+            cum = d.points.where(d.outcome.isin(["target", "stop", "time"]), 0).cumsum()
+            fig.add_trace(
+                go.Scatter(
+                    x=d.for_day,
+                    y=cum,
+                    name=name,
+                    mode="lines+markers",
+                    line={"color": color, "width": 2},
+                    marker={"size": 8, "line": {"width": 2, "color": "#fcfcfb"}},
+                    hovertemplate="%{x|%a %d %b}: %{y:+,.0f} pts<extra>" + name + "</extra>",
+                )
+            )
+            fig.add_annotation(
+                x=d.for_day.iloc[-1],
+                y=cum.iloc[-1],
+                text=f"{name} {cum.iloc[-1]:+,.0f}",
+                showarrow=False,
+                xanchor="left",
+                xshift=8,
+                font={"size": 12},
+            )
+        fig.add_hline(y=0, line_width=1, line_color=GREY)
+        fig.update_layout(
+            height=360,
+            margin={"l": 10, "r": 140, "t": 30, "b": 10},
+            yaxis={"title": "Cumulative points", "tickformat": "+,.0f"},
+            legend={"orientation": "h", "y": 1.12},
+            hovermode="x unified",
+        )
+        st.markdown("**Cumulative points**")
+        st.plotly_chart(fig, width="stretch", theme="streamlit")
+
+        table = rev.sort_values(["for_day", "source"], ascending=[False, True]).copy()
+        table = pd.DataFrame(
             {
-                "For day": pl.for_day,
-                "Made at close of": pl.made_on,
-                "Close": f"{pl.prev_close:,.0f}",
-                "Bias": pl.bias,
-                "Confidence": f"{pl.confidence:.0%}",
-                "Gap up": sv.scenario_lines(pl.scenarios["gap_up"])[0],
-                "Flat": sv.scenario_lines(pl.scenarios["flat"])[0],
-                "Gap down": sv.scenario_lines(pl.scenarios["gap_down"])[0],
-                "Cost": f"${sp.cost_usd:.2f}" if sp.cost_usd else "",
+                "For day": table.for_day,
+                "Plan": table.source.map({"ai": "🧠 Claude", "rules": "⚙️ Rules"}),
+                "Bias": table.bias,
+                "Bias right": table.bias_right.map({True: "✅", False: "❌"}).fillna("–"),
+                "Opening": table.open_type.map(sv.OPEN_LABEL),
+                "Action": table.planned_action.str.upper(),
+                "Result": table.outcome.map(OUTCOME_TEXT),
+                "Points": table.points.astype(float).where(table.outcome.isin(["target", "stop", "time"])),
+                "R": table.r.astype(float).where(table.outcome.isin(["target", "stop", "time"])),
+                "Day change": table.change,
+                "Range": table.range,
+                "Finished": table.complete.map({True: "", False: "in progress"}),
             }
         )
-    if rows:
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-        st.caption("Pick a day in the sidebar to see its full plan.")
-    else:
-        st.info("No saved Claude plans yet.")
+        st.markdown("**Every reviewed day** (pick a day in the sidebar to see its full review)")
+        st.dataframe(
+            table,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Points": st.column_config.NumberColumn(format="%+.0f"),
+                "R": st.column_config.NumberColumn(format="%+.2f"),
+                "Day change": st.column_config.NumberColumn(format="%+.0f"),
+                "Range": st.column_config.NumberColumn(format="%.0f"),
+            },
+        )
+    pending = [
+        sv.load_saved(p).plan
+        for p in sv.saved_plans(s.data_dir)
+        if p.stem not in {str(d) for d in ai.made_on}
+    ]
+    if pending:
+        st.markdown(
+            "**Claude plans waiting for their session:** "
+            + ", ".join(f"{pl.for_day:%a %d %b}" for pl in pending)
+        )
 
 
 with tab_book:
@@ -335,6 +581,7 @@ with tab_book:
 2. Press **Update data**.
 3. Open **Claude plan**, tick the box and press **Make the Claude plan**.
 4. Before the open: check which opening happened (gap up, flat or gap down) and read that card.
+5. Next evening, after **Update data**, open **Plan vs market** to see how the plan did, and **Track record** for the running score.
 
 **Reading the plan:**
 - **Flat open** means the first price is within the band shown on the card. Above it is a gap up, below it a gap down.

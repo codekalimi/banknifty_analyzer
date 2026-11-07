@@ -104,6 +104,65 @@ def ui(
 
 
 @app.command()
+def review(
+    day: Annotated[str, typer.Argument(help="Plan made at this day's close (default: all recent)")] = "",
+    days: Annotated[int, typer.Option(help="Rules-plan history length")] = 60,
+) -> None:
+    """Plan vs market: how the saved Claude plans and the rules plan did on the next session."""
+    from datetime import date
+
+    from bna.backtest.review import summary
+    from bna.data.calendar import TradingCalendar
+    from bna.data.marketview import CandleCache
+    from bna.data.store import CandleStore
+    from bna.engine.params import load_params
+    from bna.ui.service import collect_reviews
+
+    s = _settings()
+    df = collect_reviews(
+        s.data_dir,
+        CandleCache(CandleStore(s.data_dir)),
+        TradingCalendar.load(s.data_dir),
+        load_params(),
+        days,
+    )
+    if df.empty:
+        console.print("Nothing to review yet.")
+        return
+    if day:
+        df = df[df.made_on == date.fromisoformat(day)]
+        if df.empty:
+            console.print(f"No reviewed plan made on {day} (its next session may not be downloaded yet).")
+            raise typer.Exit(1)
+    t = Table(title="Plan vs market")
+    for col in ("For day", "Plan", "Bias", "Right?", "Opening", "Action", "Result", "Points", "R"):
+        t.add_column(col)
+    traded = {"target", "stop", "time"}
+    for r in df.sort_values(["for_day", "source"]).itertuples():
+        ok = {True: "yes", False: "no"}.get(r.bias_right, "-")  # type: ignore[arg-type]
+        t.add_row(
+            str(r.for_day) + ("" if r.complete else " (in progress)"),
+            "Claude" if r.source == "ai" else "rules",
+            str(r.bias),
+            ok,
+            str(r.open_type),
+            str(r.planned_action),
+            str(r.outcome),
+            f"{r.points:+.0f}" if r.outcome in traded else "",
+            f"{r.r:+.2f}" if r.outcome in traded else "",
+        )
+    console.print(t)
+    for src, name in (("ai", "Claude"), ("rules", "Rules")):
+        k = summary(df[df.source == src])
+        if k["days"]:
+            wr = f"{k['win_rate']:.0%}" if k["win_rate"] is not None else "-"
+            console.print(
+                f"[bold]{name}:[/] {k['days']} days, {k['trades']} trades, win {wr}, "
+                f"total {k['total_points']:+,.0f} pts, targets {k['targets']}, stops {k['stops']}"
+            )
+
+
+@app.command()
 def doctor() -> None:
     """Check the whole setup. Exit code 1 if anything is broken."""
     s = _settings()

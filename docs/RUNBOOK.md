@@ -7,9 +7,21 @@ All commands are run from the project folder: `cd ~/Downloads/BankNifty/banknift
 uv run bna ui            # opens http://127.0.0.1:8501 in your browser; keep the terminal open
 ```
 - Sidebar: Kite login status, data date, AI spend, and the daily buttons (1 Log in to Kite, 2 Update data).
-- Tabs: Claude plan (with the data-study notes and the paid "Make the Claude plan" button), Chart (last 3 sessions with the plan's levels), Rules plan (free), Saved plans, Book & help.
+- Tabs:
+  - **Claude plan:** the data-study notes and the paid "Make the Claude plan" button (it asks you to confirm first).
+  - **Plan vs market:** for the day picked in the sidebar, what the next session did and how the Claude and rules plans played out (entry, exit, points, R), with a chart.
+  - **Track record:** running score (trades, win rate, total points, bias right), cumulative points, and every reviewed day.
+  - **Chart**, **Rules plan (free)**, **Book & help**.
+- Open a past day directly: `http://127.0.0.1:8501/?day=2026-11-05`.
 - It runs only on this Mac (127.0.0.1); nobody else can open it. Stop it with Ctrl+C in the terminal.
 - The buttons run the same `bna` commands as the terminal, so both always agree.
+
+## Plan vs market (terminal)
+```bash
+uv run bna review              # every reviewed day (Claude plans + rules plan, last 60 days)
+uv run bna review 2026-11-06   # just the plan made at that close
+```
+Plans are played on the next session's 5-minute bars with the backtest simulator (conservative fills, costs).
 
 ## Health check
 ```bash
