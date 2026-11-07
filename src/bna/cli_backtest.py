@@ -221,6 +221,9 @@ def ai_backtest(
     model: Annotated[str, typer.Option(help="live (the daily model) or research (cheaper)")] = "live",
     max_usd: Annotated[float, typer.Option(help="Stop when this run has spent this much")] = 12.0,
     factor: Annotated[float, typer.Option(help="Price scaling to hide real levels (1 = off)")] = 1.0,
+    pack: Annotated[
+        str, typer.Option(help="Knowledge pack: backtest (transcripts) or backtest_book")
+    ] = "backtest",
 ) -> None:
     """AI plans vs rules-only plans on the same days, both played on next-day 5-minute bars.
 
@@ -259,7 +262,7 @@ def ai_backtest(
     )
     done = pd.read_parquet(out_path) if out_path.exists() else pd.DataFrame()
     done_days = set(pd.to_datetime(done["made_on"]).dt.date) if not done.empty else set()
-    client, ledger, kp = make_client(s), ledger_for(s), build_pack("backtest")
+    client, ledger, kp = make_client(s), ledger_for(s), build_pack(pack)  # type: ignore[arg-type]
     spent, rows = 0.0, done.to_dict("records") if not done.empty else []
     console.print(
         f"{len(days)} days, {len(done_days)} already done. Model {s.ai.model_research}, "
