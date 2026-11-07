@@ -12,7 +12,8 @@ Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Day-to-day commands: [do
 | 1. Data | done: 11 years of candles, quality checks, verified expiry/holiday calendar |
 | 2. Fact engine | done: 19 rule detectors, golden tests on the worked examples, no look-ahead |
 | 3. Rule backtest | done: first results in docs/results/2026-11-07_rules_v001.md |
-| 4. AI analyst + plan-level backtest | next |
+| 4a. Plan schema, rules-only planner, plan-level backtest | done: docs/results/2026-11-07_plans_v001.md |
+| 4b. AI analyst (Claude) | next |
 
 ## Quick start (Mac, development)
 ```bash

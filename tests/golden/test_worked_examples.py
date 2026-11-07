@@ -44,8 +44,15 @@ def cache() -> CandleCache:
 @pytest.fixture(scope="module")
 def facts(cache: CandleCache, tc: cal.TradingCalendar) -> dict[date, Facts]:
     p = load_params()
-    days = [date(2026, 10, 29), date(2026, 10, 30), date(2026, 11, 2), date(2026, 11, 3), date(2026, 11, 4),
-            date(2026, 11, 5), date(2026, 11, 6)]  # fmt: skip
+    days = [
+        date(2026, 10, 29),
+        date(2026, 10, 30),
+        date(2026, 11, 2),
+        date(2026, 11, 3),
+        date(2026, 11, 4),
+        date(2026, 11, 5),
+        date(2026, 11, 6),
+    ]
     return {d: build_facts(MarketView(cache, d), tc, p) for d in days}
 
 
@@ -130,3 +137,26 @@ def test_view_refuses_future(cache: CandleCache) -> None:
     with pytest.raises(LookAheadError):
         v.range("BANKNIFTY", "5minute", date(2026, 10, 29), date(2026, 11, 2))
     assert v.daily("BANKNIFTY", 5)["ts"].iloc[-1].date() == date(2026, 10, 29)
+
+
+def test_rules_plan_for_30_oct_buys_b1(facts: dict[date, Facts]) -> None:
+    """Plan made at the 29 Oct close: flat open -> buy the B1 dip (the hunt we discussed)."""
+    from bna.agent.rules_only import make_plan
+    from bna.backtest.simulate import simulate
+
+    p = load_params()
+    pl = make_plan(facts[date(2026, 10, 29)], p)
+    assert pl.bias == "bullish" and pl.for_day == date(2026, 10, 30)
+    flat = pl.scenarios["flat"]
+    assert flat.action == "buy" and flat.entry == pytest.approx(54654, abs=10)
+    bars = CandleStore(FIX).read("BANKNIFTY", "5minute", date(2026, 10, 30), date(2026, 10, 31))
+    r = simulate(pl, bars, p.plan.slippage_pts * facts[date(2026, 10, 29)].scale)
+    assert r.open_type == "flat" and r.outcome == "target"  # 30 Oct dipped to 54,580.75 and ran to 55,068
+
+
+def test_rules_plan_for_9_nov(facts: dict[date, Facts]) -> None:
+    from bna.agent.rules_only import make_plan
+
+    pl = make_plan(facts[date(2026, 11, 6)], load_params())
+    assert pl.for_day == date(2026, 11, 9) and pl.bias == "bullish"
+    assert pl.scenarios["flat"].entry == pytest.approx(59000, abs=1)  # the round-number dip

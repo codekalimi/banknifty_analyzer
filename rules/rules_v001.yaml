@@ -71,3 +71,18 @@ gaps:                        # R33–R35
 
 fib:                         # R45
   ratio: 0.618
+
+plan:                        # rules-only planner and plan simulator
+  stop_buffer_pts: 150       # stop beyond the entry level by the max SL-hunt depth (R11)
+  min_entry_gap_pts: 40      # an entry level must be at least this far from the close
+  min_risk_pts: 60
+  max_risk_pts: 350          # wider than this: no trade
+  target_r: 1.5              # target when no level gives at least min_target_r
+  min_target_r: 1.0
+  target_before_pts: 20      # R10: book a little before the level
+  opening_range_bars: 6      # gap against the bias: wait 30 minutes, trade the reclaim
+  or_stop_buffer_pts: 20
+  entry_until: "13:30"
+  exit_at: "15:15"
+  slippage_pts: 3            # per side, in points
+  level_search_pct: 2.0      # entry/target levels within 2% of the close

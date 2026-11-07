@@ -140,3 +140,71 @@ def _detector_names() -> dict[str, str]:
         "R47": "Trend day",
         "R52": "Second index confirms",
     }
+
+
+@backtest_app.command("plans")
+def plans(
+    start: Annotated[str, typer.Option("--from")] = "2015-02-01",
+    split: Annotated[str, typer.Option(help="First day of the out-of-sample period")] = "2023-01-01",
+) -> None:
+    """Rules-only plans played on the next day's 5-minute bars, vs 'always buy' and 'follow yesterday'."""
+    from bna.backtest import plans_report
+    from bna.data.marketview import CandleCache
+
+    s = _settings()
+    p = load_params()
+    cal = TradingCalendar.load(s.data_dir)
+    store = CandleStore(s.data_dir)
+    last = store.last_ts("BANKNIFTY", "day")
+    days = [d for d in cal.days if date.fromisoformat(start) <= d and last is not None and d < last.date()]
+    with Progress(console=console) as bar:
+        task = bar.add_task("Plans for every day", total=len(days))
+        trades = plans_report.run_trades(
+            CandleCache(store),
+            cal,
+            p,
+            days,
+            plans_report.POLICY_NAMES,
+            progress=lambda i, n: bar.update(task, completed=i),
+        )
+    sp = date.fromisoformat(split)
+    rows = plans_report.report(trades, sp)
+    path = plans_report.save(trades, rows, s.data_dir / "reports" / "backtest", p.version, sp)
+    t = Table(title=f"Plan backtest, rules v{p.version} (slippage {p.plan.slippage_pts:g} pts/side at 50k)")
+    for col in (
+        "Period",
+        "Policy",
+        "Trades",
+        "Fill",
+        "Win",
+        "Avg R",
+        "Avg pts",
+        "Total pts",
+        "PF",
+        "Max DD (R)",
+        "p",
+    ):
+        t.add_column(col)
+    for r in rows:
+        t.add_row(
+            r.period,
+            r.policy,
+            str(r.trades),
+            _pct(r.fill_rate),
+            _pct(r.win_rate),
+            f"{r.avg_r:+.3f}",
+            f"{r.avg_points:+.1f}",
+            f"{r.total_points:+,.0f}",
+            f"{r.profit_factor:.2f}",
+            f"{r.max_dd_r:.1f}",
+            f"{r.p_value:.3f}",
+        )
+    console.print(t)
+    for r in rows:
+        if r.policy == "rules_v1":
+            parts = ", ".join(
+                f"{k} {v['trades']} tr win {v['win_rate']:.0%} avgR {v['avg_r']:+.2f}"
+                for k, v in r.by_open.items()
+            )
+            console.print(f"rules_v1 {r.period} by open: {parts}; outcomes {r.outcomes}")
+    console.print(f"Report: {path}")

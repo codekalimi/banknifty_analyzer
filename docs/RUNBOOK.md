@@ -88,5 +88,10 @@ uv run bna backtest rules                # each rule vs next day, in-sample (<20
 uv run bna backtest rules --rebuild      # rebuild the signal table (after changing rules or detectors)
 uv run bna backtest rules --split 2024-01-01
 ```
+uv run bna backtest plans               # rules-only plans played on next-day 5-min bars, vs baselines
+uv run bna facts plan                    # tomorrow's rules-only plan (gap up / flat / gap down)
+uv run bna facts plan 2026-10-29         # the plan made at any past close
+```
+
 - The signal table is cached in `data/research/` per rules version and last data day. JSON reports go to `data/reports/backtest/`.
 - Dated summaries of important runs: `docs/results/`.

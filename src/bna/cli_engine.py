@@ -131,3 +131,37 @@ def scan(
     for rule in sorted(names, key=lambda x: int(x[1:])):
         t.add_row(rule, names[rule], str(fired[rule]), f"{fired[rule] / n:.0%}" if n else "-")
     console.print(t)
+
+
+@facts_app.command("plan")
+def plan_cmd(
+    day: Annotated[str, typer.Argument(help="Plan made at this day's close (default: latest)")] = "",
+) -> None:
+    """The rules-only plan for the next session."""
+    from bna.agent.rules_only import make_plan
+
+    s = _settings()
+    d = date.fromisoformat(day) if day else CandleStore(s.data_dir).last_ts("BANKNIFTY", "day").date()  # type: ignore[union-attr]
+    f = _build(d)
+    pl = make_plan(f, load_params())
+    console.print(
+        f"[bold]Plan for {pl.for_day} (made at {pl.made_on} close {pl.prev_close:,.2f})[/]  "
+        f"bias [bold]{pl.bias}[/] confidence {pl.confidence:.0%}  rules {', '.join(pl.rules_used) or '-'}"
+    )
+    console.print(f"Why: {pl.reasoning}")
+    console.print(f"Flat open = within ±{pl.flat_band:.0f} of {pl.prev_close:,.0f}. {pl.invalidation}")
+    for ot in ("gap_up", "flat", "gap_down"):
+        sc = pl.scenarios[ot]  # type: ignore[index]
+        if sc.action == "none":
+            console.print(f"  {ot:<8} stand aside")
+        elif sc.entry_type == "opening_range":
+            console.print(
+                f"  {ot:<8} {sc.action.upper()} the reclaim of the first {(sc.or_bars or 0) * 5} min range, "
+                f"target {sc.target:,.0f}  [{', '.join(sc.rules)}] {sc.note}"
+            )
+        else:
+            console.print(
+                f"  {ot:<8} {sc.action.upper()} at {sc.entry:,.0f}  SL {sc.stop:,.0f}  "
+                f"target {sc.target:,.0f}  "
+                f"(until {sc.entry_until:%H:%M}) [{', '.join(sc.rules)}] {sc.note}"
+            )

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import time
 from pathlib import Path
 
 import yaml
@@ -93,6 +94,22 @@ class Fib(_S):
     ratio: float = Field(gt=0, lt=1)
 
 
+class Plan(_S):
+    stop_buffer_pts: float = Field(gt=0)
+    min_entry_gap_pts: float = Field(ge=0)
+    min_risk_pts: float = Field(gt=0)
+    max_risk_pts: float = Field(gt=0)
+    target_r: float = Field(gt=0)
+    min_target_r: float = Field(gt=0)
+    target_before_pts: float = Field(ge=0)
+    opening_range_bars: int = Field(ge=1)
+    or_stop_buffer_pts: float = Field(ge=0)
+    entry_until: time
+    exit_at: time
+    slippage_pts: float = Field(ge=0)
+    level_search_pct: float = Field(gt=0)
+
+
 class Params(_S):
     version: int
     reference_price: float = Field(gt=0)
@@ -110,6 +127,7 @@ class Params(_S):
     streak: Streak
     gaps: Gaps
     fib: Fib
+    plan: Plan
 
     def scale(self, price: float) -> float:
         """Multiplier for point values at this price level."""
