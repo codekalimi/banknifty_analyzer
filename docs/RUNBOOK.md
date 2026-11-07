@@ -71,3 +71,13 @@ uv run bna calendar build                # regenerate expiries from rules and ve
   - `kite_confirmed`: a future date that Kite's live contract list matches
   - `future`: a rule-generated date not yet confirmable
   - `mismatch`: investigate (usually a missing holiday)
+
+## Fact engine
+```bash
+uv run bna facts show                    # latest day: every rule, levels, SL hunts, gaps, legs, boxes
+uv run bna facts show 2026-11-02         # any past day (uses only data up to that day's close)
+uv run bna facts show 2026-11-02 --json  # the full facts, as the AI analyst will receive them
+uv run bna facts scan --from 2015-02-01  # how often each rule fires (all 11 years in ~40 s)
+```
+- Rule definitions: `docs/RULES.md`. Parameters: `rules/rules_v001.yaml`.
+- Golden tests (`tests/golden/`) pin the engine to the hand-analysed days of 29 Oct – 6 Nov 2026.

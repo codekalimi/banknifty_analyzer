@@ -1,0 +1,73 @@
+# Fact-engine parameters, version 1.
+# Rule ids (R1..R52) are the numbers in "BankNifty Core Rules.pdf".
+#
+# POINT values are given at BankNifty = reference_price and scale with price
+# (250 pts at 50,000 = 295 pts at 59,000 = 90 pts at 18,000 in 2015), so one setting works
+# across all 11 years. Round-number steps are absolute (a 500 level is a 500 level).
+# Change values only through the tuning process (out-of-sample check + approval); every
+# change becomes a new file rules_vNNN.yaml.
+
+version: 1
+reference_price: 50000
+
+swings:
+  swing_pct: 0.35            # zigzag reversal size, % of price (≈ 175 pts at 50,000)
+  lookback_days: 10          # trading days of 5-minute bars used for swings and legs
+
+distance:                    # R14 "no distance = no operator"
+  distance_pts: 250          # a move this big away from a level = operator footprint
+  fast_pts_per_bar: 25       # R8/R17: average speed of a "very fast" move (per 5-min bar)
+
+close:                       # R18 close near the high/low
+  near_extreme: 0.85         # close in the top 15% (or bottom 15%) of the day's range
+
+sideways:                    # R15 sideways day
+  range_ratio: 0.75          # day range below 75% of the median range ...
+  lookback_days: 20          # ... of the last 20 days, and no distance leg inside the day
+  close_side_low: 0.40       # closed in the lower 40% of the range → sellers heavier (buy plan)
+  close_side_high: 0.60      # closed in the upper 40% → buyers heavier (sell plan)
+
+boxes:                       # consolidation boxes → breakout levels ("B1")
+  min_bars: 24               # at least 2 hours of 5-minute bars
+  max_height_pts: 200
+  breakout_confirm_pts: 20   # a close this far beyond the box confirms the breakout
+
+levels:
+  lookback_days: 3           # prior days whose highs/lows/closes/boxes count as key levels
+  merge_pts: 30              # levels closer than this are one zone
+  round_step: 500            # absolute round-number step
+
+hunts:                       # R11 one quick break, then back = SL hunt
+  min_depth_pts: 40          # break at least this far beyond the level ...
+  max_depth_pts: 150         # ... but not further (that is a real breakdown)
+  reclaim_bars: 9            # back across the level within 45 minutes
+  rearm_bars: 6              # bars before the same level can be hunted again
+  armed_bars: 6              # price must hold on the right side of the level this long (30 min) first
+  report_days: 3             # SL hunts reported for the last N days
+
+open:
+  flat_pts: 60               # R37 |open - previous close| within this = flat opening
+  big_gap_pts: 300           # R5 big gap
+
+support_close:               # R24 rally that closes right on support, no hunt below
+  near_pts: 40
+  max_break_pts: 10
+
+rejection:                   # R22 bounce into resistance that doesn't cross
+  near_pts: 40               # high came within this of the level ...
+  close_away_pts: 100        # ... and closed at least this far away from it
+
+double_top:                  # R38 obvious pattern
+  tolerance_pts: 50
+  lookback_days: 10
+
+streak:                      # R13 4–5 days of falling
+  min_days: 4
+  breakdown_lookback_days: 5
+
+gaps:                        # R33–R35
+  lookback_days: 250
+  max_distance_pct: 12       # ignore gaps further than this from price
+
+fib:                         # R45
+  ratio: 0.618
