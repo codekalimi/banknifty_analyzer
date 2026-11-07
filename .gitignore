@@ -15,6 +15,7 @@ build/
 /secrets/
 .env
 .env.*
+commands.txt
 
 # OS / editors
 .DS_Store
