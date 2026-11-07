@@ -15,6 +15,7 @@ dependencies = [
     "pandas>=3.1.1",
     "pyarrow>=26.0.1",
     "duckdb>=2.0.0",
+    "pyyaml>=6.0.3",
 ]
 
 [project.scripts]
@@ -28,6 +29,7 @@ dev = [
     "pyright>=1.1.390",
     "pre-commit>=4.0",
     "pandas-stubs>=3.1.0.261029",
+    "types-pyyaml>=6.0.12.20261103",
 ]
 
 [build-system]

@@ -1,0 +1,498 @@
+date,weekday,kind,nominal,holiday_shifted,status,source
+2015-01-29,Thu,monthly,2015-01-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2015-02-26,Thu,monthly,2015-02-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2015-03-26,Thu,monthly,2015-03-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2015-04-30,Thu,monthly,2015-04-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2015-05-28,Thu,monthly,2015-05-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2015-06-25,Thu,monthly,2015-06-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2015-07-30,Thu,monthly,2015-07-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2015-08-27,Thu,monthly,2015-08-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2015-09-24,Thu,monthly,2015-09-24,False,verified,Original NSE schedule: last Thursday of the expiry month
+2015-10-29,Thu,monthly,2015-10-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2015-11-26,Thu,monthly,2015-11-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2015-12-31,Thu,monthly,2015-12-31,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-01-28,Thu,monthly,2016-01-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-02-25,Thu,monthly,2016-02-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-03-31,Thu,monthly,2016-03-31,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-04-28,Thu,monthly,2016-04-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-05-26,Thu,monthly,2016-05-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-06-02,Thu,weekly,2016-06-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-06-09,Thu,weekly,2016-06-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-06-16,Thu,weekly,2016-06-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-06-23,Thu,weekly,2016-06-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-06-30,Thu,monthly,2016-06-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-07-07,Thu,weekly,2016-07-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-07-14,Thu,weekly,2016-07-14,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-07-21,Thu,weekly,2016-07-21,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-07-28,Thu,monthly,2016-07-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-08-04,Thu,weekly,2016-08-04,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-08-11,Thu,weekly,2016-08-11,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-08-18,Thu,weekly,2016-08-18,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-08-25,Thu,monthly,2016-08-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-09-01,Thu,weekly,2016-09-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-09-08,Thu,weekly,2016-09-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-09-15,Thu,weekly,2016-09-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-09-22,Thu,weekly,2016-09-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-09-29,Thu,monthly,2016-09-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-10-06,Thu,weekly,2016-10-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-10-13,Thu,weekly,2016-10-13,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-10-20,Thu,weekly,2016-10-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-10-27,Thu,monthly,2016-10-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-11-03,Thu,weekly,2016-11-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-11-10,Thu,weekly,2016-11-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-11-17,Thu,weekly,2016-11-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-11-24,Thu,monthly,2016-11-24,False,verified,Original NSE schedule: last Thursday of the expiry month
+2016-12-01,Thu,weekly,2016-12-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-12-08,Thu,weekly,2016-12-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-12-15,Thu,weekly,2016-12-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-12-22,Thu,weekly,2016-12-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2016-12-29,Thu,monthly,2016-12-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2017-01-05,Thu,weekly,2017-01-05,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-01-12,Thu,weekly,2017-01-12,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-01-19,Thu,weekly,2017-01-19,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-01-25,Wed,monthly,2017-01-26,True,verified,Original NSE schedule: last Thursday of the expiry month
+2017-02-02,Thu,weekly,2017-02-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-02-09,Thu,weekly,2017-02-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-02-16,Thu,weekly,2017-02-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-02-23,Thu,monthly,2017-02-23,False,verified,Original NSE schedule: last Thursday of the expiry month
+2017-03-02,Thu,weekly,2017-03-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-03-09,Thu,weekly,2017-03-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-03-16,Thu,weekly,2017-03-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-03-23,Thu,weekly,2017-03-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-03-30,Thu,monthly,2017-03-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2017-04-06,Thu,weekly,2017-04-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-04-13,Thu,weekly,2017-04-13,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-04-20,Thu,weekly,2017-04-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-04-27,Thu,monthly,2017-04-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2017-05-04,Thu,weekly,2017-05-04,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-05-11,Thu,weekly,2017-05-11,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-05-18,Thu,weekly,2017-05-18,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-05-25,Thu,monthly,2017-05-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2017-06-01,Thu,weekly,2017-06-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-06-08,Thu,weekly,2017-06-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-06-15,Thu,weekly,2017-06-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-06-22,Thu,weekly,2017-06-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-06-29,Thu,monthly,2017-06-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2017-07-06,Thu,weekly,2017-07-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-07-13,Thu,weekly,2017-07-13,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-07-20,Thu,weekly,2017-07-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-07-27,Thu,monthly,2017-07-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2017-08-03,Thu,weekly,2017-08-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-08-10,Thu,weekly,2017-08-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-08-17,Thu,weekly,2017-08-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-08-24,Thu,weekly,2017-08-24,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-08-31,Thu,monthly,2017-08-31,False,verified,Original NSE schedule: last Thursday of the expiry month
+2017-09-07,Thu,weekly,2017-09-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-09-14,Thu,weekly,2017-09-14,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-09-21,Thu,weekly,2017-09-21,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-09-28,Thu,monthly,2017-09-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2017-10-05,Thu,weekly,2017-10-05,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-10-12,Thu,weekly,2017-10-12,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-10-18,Wed,weekly,2017-10-19,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-10-26,Thu,monthly,2017-10-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2017-11-02,Thu,weekly,2017-11-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-11-09,Thu,weekly,2017-11-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-11-16,Thu,weekly,2017-11-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-11-23,Thu,weekly,2017-11-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-11-30,Thu,monthly,2017-11-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2017-12-07,Thu,weekly,2017-12-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-12-14,Thu,weekly,2017-12-14,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-12-21,Thu,weekly,2017-12-21,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2017-12-28,Thu,monthly,2017-12-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2018-01-04,Thu,weekly,2018-01-04,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-01-11,Thu,weekly,2018-01-11,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-01-18,Thu,weekly,2018-01-18,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-01-25,Thu,monthly,2018-01-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2018-02-01,Thu,weekly,2018-02-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-02-08,Thu,weekly,2018-02-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-02-15,Thu,weekly,2018-02-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-02-22,Thu,monthly,2018-02-22,False,verified,Original NSE schedule: last Thursday of the expiry month
+2018-03-01,Thu,weekly,2018-03-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-03-08,Thu,weekly,2018-03-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-03-15,Thu,weekly,2018-03-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-03-22,Thu,weekly,2018-03-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-03-28,Wed,monthly,2018-03-29,True,verified,Original NSE schedule: last Thursday of the expiry month
+2018-04-05,Thu,weekly,2018-04-05,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-04-12,Thu,weekly,2018-04-12,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-04-19,Thu,weekly,2018-04-19,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-04-26,Thu,monthly,2018-04-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2018-05-03,Thu,weekly,2018-05-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-05-10,Thu,weekly,2018-05-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-05-17,Thu,weekly,2018-05-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-05-24,Thu,weekly,2018-05-24,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-05-31,Thu,monthly,2018-05-31,False,verified,Original NSE schedule: last Thursday of the expiry month
+2018-06-07,Thu,weekly,2018-06-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-06-14,Thu,weekly,2018-06-14,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-06-21,Thu,weekly,2018-06-21,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-06-28,Thu,monthly,2018-06-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2018-07-05,Thu,weekly,2018-07-05,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-07-12,Thu,weekly,2018-07-12,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-07-19,Thu,weekly,2018-07-19,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-07-26,Thu,monthly,2018-07-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2018-08-02,Thu,weekly,2018-08-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-08-09,Thu,weekly,2018-08-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-08-16,Thu,weekly,2018-08-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-08-23,Thu,weekly,2018-08-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-08-30,Thu,monthly,2018-08-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2018-09-06,Thu,weekly,2018-09-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-09-12,Wed,weekly,2018-09-13,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-09-19,Wed,weekly,2018-09-20,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-09-27,Thu,monthly,2018-09-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2018-10-04,Thu,weekly,2018-10-04,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-10-11,Thu,weekly,2018-10-11,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-10-17,Wed,weekly,2018-10-18,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-10-25,Thu,monthly,2018-10-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2018-11-01,Thu,weekly,2018-11-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-11-06,Tue,weekly,2018-11-08,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-11-15,Thu,weekly,2018-11-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-11-22,Thu,weekly,2018-11-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-11-29,Thu,monthly,2018-11-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2018-12-06,Thu,weekly,2018-12-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-12-13,Thu,weekly,2018-12-13,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-12-20,Thu,weekly,2018-12-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2018-12-27,Thu,monthly,2018-12-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-01-03,Thu,weekly,2019-01-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-01-10,Thu,weekly,2019-01-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-01-17,Thu,weekly,2019-01-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-01-24,Thu,weekly,2019-01-24,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-01-31,Thu,monthly,2019-01-31,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-02-07,Thu,weekly,2019-02-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-02-14,Thu,weekly,2019-02-14,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-02-21,Thu,weekly,2019-02-21,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-02-28,Thu,monthly,2019-02-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-03-07,Thu,weekly,2019-03-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-03-14,Thu,weekly,2019-03-14,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-03-20,Wed,weekly,2019-03-21,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-03-28,Thu,monthly,2019-03-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-04-04,Thu,weekly,2019-04-04,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-04-11,Thu,weekly,2019-04-11,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-04-18,Thu,weekly,2019-04-18,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-04-25,Thu,monthly,2019-04-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-05-02,Thu,weekly,2019-05-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-05-09,Thu,weekly,2019-05-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-05-16,Thu,weekly,2019-05-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-05-23,Thu,weekly,2019-05-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-05-30,Thu,monthly,2019-05-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-06-06,Thu,weekly,2019-06-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-06-13,Thu,weekly,2019-06-13,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-06-20,Thu,weekly,2019-06-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-06-27,Thu,monthly,2019-06-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-07-04,Thu,weekly,2019-07-04,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-07-11,Thu,weekly,2019-07-11,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-07-18,Thu,weekly,2019-07-18,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-07-25,Thu,monthly,2019-07-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-08-01,Thu,weekly,2019-08-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-08-08,Thu,weekly,2019-08-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-08-14,Wed,weekly,2019-08-15,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-08-22,Thu,weekly,2019-08-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-08-29,Thu,monthly,2019-08-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-09-05,Thu,weekly,2019-09-05,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-09-12,Thu,weekly,2019-09-12,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-09-19,Thu,weekly,2019-09-19,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-09-26,Thu,monthly,2019-09-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-10-03,Thu,weekly,2019-10-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-10-10,Thu,weekly,2019-10-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-10-17,Thu,weekly,2019-10-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-10-24,Thu,weekly,2019-10-24,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-10-31,Thu,monthly,2019-10-31,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-11-07,Thu,weekly,2019-11-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-11-14,Thu,weekly,2019-11-14,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-11-21,Thu,weekly,2019-11-21,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-11-28,Thu,monthly,2019-11-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2019-12-05,Thu,weekly,2019-12-05,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-12-12,Thu,weekly,2019-12-12,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-12-19,Thu,weekly,2019-12-19,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2019-12-26,Thu,monthly,2019-12-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-01-02,Thu,weekly,2020-01-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-01-09,Thu,weekly,2020-01-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-01-16,Thu,weekly,2020-01-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-01-23,Thu,weekly,2020-01-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-01-30,Thu,monthly,2020-01-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-02-06,Thu,weekly,2020-02-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-02-13,Thu,weekly,2020-02-13,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-02-20,Thu,weekly,2020-02-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-02-27,Thu,monthly,2020-02-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-03-05,Thu,weekly,2020-03-05,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-03-12,Thu,weekly,2020-03-12,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-03-19,Thu,weekly,2020-03-19,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-03-26,Thu,monthly,2020-03-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-04-01,Wed,weekly,2020-04-02,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-04-09,Thu,weekly,2020-04-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-04-16,Thu,weekly,2020-04-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-04-23,Thu,weekly,2020-04-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-04-30,Thu,monthly,2020-04-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-05-07,Thu,weekly,2020-05-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-05-14,Thu,weekly,2020-05-14,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-05-21,Thu,weekly,2020-05-21,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-05-28,Thu,monthly,2020-05-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-06-04,Thu,weekly,2020-06-04,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-06-11,Thu,weekly,2020-06-11,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-06-18,Thu,weekly,2020-06-18,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-06-25,Thu,monthly,2020-06-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-07-02,Thu,weekly,2020-07-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-07-09,Thu,weekly,2020-07-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-07-16,Thu,weekly,2020-07-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-07-23,Thu,weekly,2020-07-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-07-30,Thu,monthly,2020-07-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-08-06,Thu,weekly,2020-08-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-08-13,Thu,weekly,2020-08-13,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-08-20,Thu,weekly,2020-08-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-08-27,Thu,monthly,2020-08-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-09-03,Thu,weekly,2020-09-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-09-10,Thu,weekly,2020-09-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-09-17,Thu,weekly,2020-09-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-09-24,Thu,monthly,2020-09-24,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-10-01,Thu,weekly,2020-10-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-10-08,Thu,weekly,2020-10-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-10-15,Thu,weekly,2020-10-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-10-22,Thu,weekly,2020-10-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-10-29,Thu,monthly,2020-10-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-11-05,Thu,weekly,2020-11-05,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-11-12,Thu,weekly,2020-11-12,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-11-19,Thu,weekly,2020-11-19,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-11-26,Thu,monthly,2020-11-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2020-12-03,Thu,weekly,2020-12-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-12-10,Thu,weekly,2020-12-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-12-17,Thu,weekly,2020-12-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-12-24,Thu,weekly,2020-12-24,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2020-12-31,Thu,monthly,2020-12-31,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-01-07,Thu,weekly,2021-01-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-01-14,Thu,weekly,2021-01-14,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-01-21,Thu,weekly,2021-01-21,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-01-28,Thu,monthly,2021-01-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-02-04,Thu,weekly,2021-02-04,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-02-11,Thu,weekly,2021-02-11,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-02-18,Thu,weekly,2021-02-18,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-02-25,Thu,monthly,2021-02-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-03-04,Thu,weekly,2021-03-04,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-03-10,Wed,weekly,2021-03-11,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-03-18,Thu,weekly,2021-03-18,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-03-25,Thu,monthly,2021-03-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-04-01,Thu,weekly,2021-04-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-04-08,Thu,weekly,2021-04-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-04-15,Thu,weekly,2021-04-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-04-22,Thu,weekly,2021-04-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-04-29,Thu,monthly,2021-04-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-05-06,Thu,weekly,2021-05-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-05-12,Wed,weekly,2021-05-13,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-05-20,Thu,weekly,2021-05-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-05-27,Thu,monthly,2021-05-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-06-03,Thu,weekly,2021-06-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-06-10,Thu,weekly,2021-06-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-06-17,Thu,weekly,2021-06-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-06-24,Thu,monthly,2021-06-24,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-07-01,Thu,weekly,2021-07-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-07-08,Thu,weekly,2021-07-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-07-15,Thu,weekly,2021-07-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-07-22,Thu,weekly,2021-07-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-07-29,Thu,monthly,2021-07-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-08-05,Thu,weekly,2021-08-05,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-08-12,Thu,weekly,2021-08-12,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-08-18,Wed,weekly,2021-08-19,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-08-26,Thu,monthly,2021-08-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-09-02,Thu,weekly,2021-09-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-09-09,Thu,weekly,2021-09-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-09-16,Thu,weekly,2021-09-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-09-23,Thu,weekly,2021-09-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-09-30,Thu,monthly,2021-09-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-10-07,Thu,weekly,2021-10-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-10-14,Thu,weekly,2021-10-14,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-10-21,Thu,weekly,2021-10-21,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-10-28,Thu,monthly,2021-10-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-11-03,Wed,weekly,2021-11-04,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-11-11,Thu,weekly,2021-11-11,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-11-18,Thu,weekly,2021-11-18,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-11-25,Thu,monthly,2021-11-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2021-12-02,Thu,weekly,2021-12-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-12-09,Thu,weekly,2021-12-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-12-16,Thu,weekly,2021-12-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-12-23,Thu,weekly,2021-12-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2021-12-30,Thu,monthly,2021-12-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-01-06,Thu,weekly,2022-01-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-01-13,Thu,weekly,2022-01-13,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-01-20,Thu,weekly,2022-01-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-01-27,Thu,monthly,2022-01-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-02-03,Thu,weekly,2022-02-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-02-10,Thu,weekly,2022-02-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-02-17,Thu,weekly,2022-02-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-02-24,Thu,monthly,2022-02-24,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-03-03,Thu,weekly,2022-03-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-03-10,Thu,weekly,2022-03-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-03-17,Thu,weekly,2022-03-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-03-24,Thu,weekly,2022-03-24,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-03-31,Thu,monthly,2022-03-31,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-04-07,Thu,weekly,2022-04-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-04-13,Wed,weekly,2022-04-14,True,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-04-21,Thu,weekly,2022-04-21,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-04-28,Thu,monthly,2022-04-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-05-05,Thu,weekly,2022-05-05,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-05-12,Thu,weekly,2022-05-12,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-05-19,Thu,weekly,2022-05-19,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-05-26,Thu,monthly,2022-05-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-06-02,Thu,weekly,2022-06-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-06-09,Thu,weekly,2022-06-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-06-16,Thu,weekly,2022-06-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-06-23,Thu,weekly,2022-06-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-06-30,Thu,monthly,2022-06-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-07-07,Thu,weekly,2022-07-07,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-07-14,Thu,weekly,2022-07-14,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-07-21,Thu,weekly,2022-07-21,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-07-28,Thu,monthly,2022-07-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-08-04,Thu,weekly,2022-08-04,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-08-11,Thu,weekly,2022-08-11,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-08-18,Thu,weekly,2022-08-18,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-08-25,Thu,monthly,2022-08-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-09-01,Thu,weekly,2022-09-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-09-08,Thu,weekly,2022-09-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-09-15,Thu,weekly,2022-09-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-09-22,Thu,weekly,2022-09-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-09-29,Thu,monthly,2022-09-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-10-06,Thu,weekly,2022-10-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-10-13,Thu,weekly,2022-10-13,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-10-20,Thu,weekly,2022-10-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-10-27,Thu,monthly,2022-10-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-11-03,Thu,weekly,2022-11-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-11-10,Thu,weekly,2022-11-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-11-17,Thu,weekly,2022-11-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-11-24,Thu,monthly,2022-11-24,False,verified,Original NSE schedule: last Thursday of the expiry month
+2022-12-01,Thu,weekly,2022-12-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-12-08,Thu,weekly,2022-12-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-12-15,Thu,weekly,2022-12-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-12-22,Thu,weekly,2022-12-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2022-12-29,Thu,monthly,2022-12-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2023-01-05,Thu,weekly,2023-01-05,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-01-12,Thu,weekly,2023-01-12,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-01-19,Thu,weekly,2023-01-19,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-01-25,Wed,monthly,2023-01-26,True,verified,Original NSE schedule: last Thursday of the expiry month
+2023-02-02,Thu,weekly,2023-02-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-02-09,Thu,weekly,2023-02-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-02-16,Thu,weekly,2023-02-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-02-23,Thu,monthly,2023-02-23,False,verified,Original NSE schedule: last Thursday of the expiry month
+2023-03-02,Thu,weekly,2023-03-02,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-03-09,Thu,weekly,2023-03-09,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-03-16,Thu,weekly,2023-03-16,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-03-23,Thu,weekly,2023-03-23,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-03-29,Wed,monthly,2023-03-30,True,verified,Original NSE schedule: last Thursday of the expiry month
+2023-04-06,Thu,weekly,2023-04-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-04-13,Thu,weekly,2023-04-13,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-04-20,Thu,weekly,2023-04-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-04-27,Thu,monthly,2023-04-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2023-05-04,Thu,weekly,2023-05-04,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-05-11,Thu,weekly,2023-05-11,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-05-18,Thu,weekly,2023-05-18,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-05-25,Thu,monthly,2023-05-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2023-06-01,Thu,weekly,2023-06-01,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-06-08,Thu,weekly,2023-06-08,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-06-15,Thu,weekly,2023-06-15,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-06-22,Thu,weekly,2023-06-22,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-06-28,Wed,monthly,2023-06-29,True,verified,Original NSE schedule: last Thursday of the expiry month
+2023-07-06,Thu,weekly,2023-07-06,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-07-13,Thu,weekly,2023-07-13,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-07-20,Thu,weekly,2023-07-20,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-07-27,Thu,monthly,2023-07-27,False,verified,Original NSE schedule: last Thursday of the expiry month
+2023-08-03,Thu,weekly,2023-08-03,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-08-10,Thu,weekly,2023-08-10,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-08-17,Thu,weekly,2023-08-17,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-08-24,Thu,weekly,2023-08-24,False,verified,"NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+2023-08-31,Thu,monthly,2023-08-31,False,verified,Original NSE schedule: last Thursday of the expiry month
+2023-09-06,Wed,weekly,2023-09-06,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-09-13,Wed,weekly,2023-09-13,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-09-20,Wed,weekly,2023-09-20,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-09-28,Thu,monthly,2023-09-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2023-10-04,Wed,weekly,2023-10-04,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-10-11,Wed,weekly,2023-10-11,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-10-18,Wed,weekly,2023-10-18,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-10-26,Thu,monthly,2023-10-26,False,verified,Original NSE schedule: last Thursday of the expiry month
+2023-11-01,Wed,weekly,2023-11-01,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-11-08,Wed,weekly,2023-11-08,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-11-15,Wed,weekly,2023-11-15,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-11-22,Wed,weekly,2023-11-22,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-11-30,Thu,monthly,2023-11-30,False,verified,Original NSE schedule: last Thursday of the expiry month
+2023-12-06,Wed,weekly,2023-12-06,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-12-13,Wed,weekly,2023-12-13,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-12-20,Wed,weekly,2023-12-20,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2023-12-28,Thu,monthly,2023-12-28,False,verified,Original NSE schedule: last Thursday of the expiry month
+2024-01-03,Wed,weekly,2024-01-03,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-01-10,Wed,weekly,2024-01-10,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-01-17,Wed,weekly,2024-01-17,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-01-25,Thu,monthly,2024-01-25,False,verified,Original NSE schedule: last Thursday of the expiry month
+2024-01-31,Wed,weekly,2024-01-31,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-02-07,Wed,weekly,2024-02-07,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-02-14,Wed,weekly,2024-02-14,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-02-21,Wed,weekly,2024-02-21,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-02-29,Thu,monthly,2024-02-29,False,verified,Original NSE schedule: last Thursday of the expiry month
+2024-03-06,Wed,weekly,2024-03-06,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-03-13,Wed,weekly,2024-03-13,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-03-20,Wed,weekly,2024-03-20,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-03-27,Wed,monthly,2024-03-27,False,verified,"NSE circular NSE/FAOP/60011, 28 Dec 2023: monthly/quarterly to last Wednesday from 1 Mar 2024 (first: 27 Mar 2024)"
+2024-04-03,Wed,weekly,2024-04-03,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-04-10,Wed,weekly,2024-04-10,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-04-16,Tue,weekly,2024-04-17,True,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-04-24,Wed,monthly,2024-04-24,False,verified,"NSE circular NSE/FAOP/60011, 28 Dec 2023: monthly/quarterly to last Wednesday from 1 Mar 2024 (first: 27 Mar 2024)"
+2024-04-30,Tue,weekly,2024-05-01,True,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-05-08,Wed,weekly,2024-05-08,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-05-15,Wed,weekly,2024-05-15,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-05-22,Wed,weekly,2024-05-22,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-05-29,Wed,monthly,2024-05-29,False,verified,"NSE circular NSE/FAOP/60011, 28 Dec 2023: monthly/quarterly to last Wednesday from 1 Mar 2024 (first: 27 Mar 2024)"
+2024-06-05,Wed,weekly,2024-06-05,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-06-12,Wed,weekly,2024-06-12,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-06-19,Wed,weekly,2024-06-19,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-06-26,Wed,monthly,2024-06-26,False,verified,"NSE circular NSE/FAOP/60011, 28 Dec 2023: monthly/quarterly to last Wednesday from 1 Mar 2024 (first: 27 Mar 2024)"
+2024-07-03,Wed,weekly,2024-07-03,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-07-10,Wed,weekly,2024-07-10,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-07-16,Tue,weekly,2024-07-17,True,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-07-24,Wed,weekly,2024-07-24,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-07-31,Wed,monthly,2024-07-31,False,verified,"NSE circular NSE/FAOP/60011, 28 Dec 2023: monthly/quarterly to last Wednesday from 1 Mar 2024 (first: 27 Mar 2024)"
+2024-08-07,Wed,weekly,2024-08-07,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-08-14,Wed,weekly,2024-08-14,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-08-21,Wed,weekly,2024-08-21,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-08-28,Wed,monthly,2024-08-28,False,verified,"NSE circular NSE/FAOP/60011, 28 Dec 2023: monthly/quarterly to last Wednesday from 1 Mar 2024 (first: 27 Mar 2024)"
+2024-09-04,Wed,weekly,2024-09-04,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-09-11,Wed,weekly,2024-09-11,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-09-18,Wed,weekly,2024-09-18,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-09-25,Wed,monthly,2024-09-25,False,verified,"NSE circular NSE/FAOP/60011, 28 Dec 2023: monthly/quarterly to last Wednesday from 1 Mar 2024 (first: 27 Mar 2024)"
+2024-10-01,Tue,weekly,2024-10-02,True,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-10-09,Wed,weekly,2024-10-09,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-10-16,Wed,weekly,2024-10-16,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-10-23,Wed,weekly,2024-10-23,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-10-30,Wed,monthly,2024-10-30,False,verified,"NSE circular NSE/FAOP/60011, 28 Dec 2023: monthly/quarterly to last Wednesday from 1 Mar 2024 (first: 27 Mar 2024)"
+2024-11-06,Wed,weekly,2024-11-06,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-11-13,Wed,weekly,2024-11-13,False,verified,"NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"
+2024-11-27,Wed,monthly,2024-11-27,False,verified,"NSE circular NSE/FAOP/60011, 28 Dec 2023: monthly/quarterly to last Wednesday from 1 Mar 2024 (first: 27 Mar 2024)"
+2024-12-24,Tue,monthly,2024-12-25,True,verified,"NSE circular NSE/FAOP/60011, 28 Dec 2023: monthly/quarterly to last Wednesday from 1 Mar 2024 (first: 27 Mar 2024)"
+2025-01-30,Thu,monthly,2025-01-30,False,verified,"NSE circular 65336, 29 Nov 2024: monthly/quarterly to last Thursday from 1 Jan 2025 (the Apr 2025 move to Monday was put on hold)"
+2025-02-27,Thu,monthly,2025-02-27,False,verified,"NSE circular 65336, 29 Nov 2024: monthly/quarterly to last Thursday from 1 Jan 2025 (the Apr 2025 move to Monday was put on hold)"
+2025-03-27,Thu,monthly,2025-03-27,False,verified,"NSE circular 65336, 29 Nov 2024: monthly/quarterly to last Thursday from 1 Jan 2025 (the Apr 2025 move to Monday was put on hold)"
+2025-04-24,Thu,monthly,2025-04-24,False,verified,"NSE circular 65336, 29 Nov 2024: monthly/quarterly to last Thursday from 1 Jan 2025 (the Apr 2025 move to Monday was put on hold)"
+2025-05-29,Thu,monthly,2025-05-29,False,verified,"NSE circular 65336, 29 Nov 2024: monthly/quarterly to last Thursday from 1 Jan 2025 (the Apr 2025 move to Monday was put on hold)"
+2025-06-26,Thu,monthly,2025-06-26,False,verified,"NSE circular 65336, 29 Nov 2024: monthly/quarterly to last Thursday from 1 Jan 2025 (the Apr 2025 move to Monday was put on hold)"
+2025-07-31,Thu,monthly,2025-07-31,False,verified,"NSE circular 65336, 29 Nov 2024: monthly/quarterly to last Thursday from 1 Jan 2025 (the Apr 2025 move to Monday was put on hold)"
+2025-08-28,Thu,monthly,2025-08-28,False,verified,"NSE circular 65336, 29 Nov 2024: monthly/quarterly to last Thursday from 1 Jan 2025 (the Apr 2025 move to Monday was put on hold)"
+2025-09-30,Tue,monthly,2025-09-30,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2025-10-28,Tue,monthly,2025-10-28,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2025-11-25,Tue,monthly,2025-11-25,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2025-12-30,Tue,monthly,2025-12-30,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-01-27,Tue,monthly,2026-01-27,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-02-24,Tue,monthly,2026-02-24,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-03-30,Mon,monthly,2026-03-31,True,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-04-28,Tue,monthly,2026-04-28,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-05-26,Tue,monthly,2026-05-26,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-06-30,Tue,monthly,2026-06-30,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-07-28,Tue,monthly,2026-07-28,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-08-25,Tue,monthly,2026-08-25,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-09-29,Tue,monthly,2026-09-29,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-10-27,Tue,monthly,2026-10-27,False,verified,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-11-23,Mon,monthly,2026-11-24,True,kite_confirmed,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2026-12-29,Tue,monthly,2026-12-29,False,kite_confirmed,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-01-25,Mon,monthly,2027-01-26,True,kite_confirmed,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-02-23,Tue,monthly,2027-02-23,False,future,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-03-30,Tue,monthly,2027-03-30,False,kite_confirmed,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-04-27,Tue,monthly,2027-04-27,False,future,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-05-25,Tue,monthly,2027-05-25,False,future,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-06-29,Tue,monthly,2027-06-29,False,kite_confirmed,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-07-27,Tue,monthly,2027-07-27,False,future,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-08-31,Tue,monthly,2027-08-31,False,future,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-09-28,Tue,monthly,2027-09-28,False,kite_confirmed,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-10-26,Tue,monthly,2027-10-26,False,future,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-11-30,Tue,monthly,2027-11-30,False,future,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+2027-12-10,Fri,monthly,2027-12-28,True,future,"NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"

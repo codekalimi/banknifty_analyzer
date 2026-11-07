@@ -17,6 +17,11 @@ def isolated_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setenv("BNA_DATA_DIR", str(tmp_path / "data"))
     monkeypatch.setenv("BNA_SECRETS_BACKEND", "file")
     monkeypatch.setenv("BNA_SECRETS_DIR", str(tmp_path / "secrets"))
+    from bna.data import calendar as cal
+
+    # never read or write the project's real calendar files from tests
+    monkeypatch.setattr(cal, "EXPIRIES_FILE", tmp_path / "calendar" / "banknifty_expiries.csv")
+    monkeypatch.setattr(cal, "HOLIDAYS_FILE", tmp_path / "calendar" / "nse_holidays.csv")
     return tmp_path
 
 

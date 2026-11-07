@@ -23,10 +23,12 @@ app.add_typer(config_app, name="config")
 
 
 def _register_subcommands() -> None:
+    from bna.cli_calendar import calendar_app
     from bna.cli_data import auth_app, data_app
 
     app.add_typer(auth_app, name="auth")
     app.add_typer(data_app, name="data")
+    app.add_typer(calendar_app, name="calendar")
 
 
 console = Console()

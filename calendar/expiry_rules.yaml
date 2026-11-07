@@ -1,0 +1,37 @@
+# BankNifty F&O expiry rules (NSE), from the exchange circulars.
+# Every generated date is checked against NSE's own F&O bhavcopy for that day
+# (`bna calendar build`); the verified result is calendar/banknifty_expiries.csv.
+#
+# Rules that apply throughout:
+# - Holiday: if the expiry day is a trading holiday, expiry is the previous trading day.
+# - Monthly week: there is no separate weekly expiry in the week of the monthly expiry
+#   (confirmed in the bhavcopy of 21 Sep 2023: weeklies 4/11/18 Oct Wed, monthly 26 Oct Thu, no 25 Oct).
+# A regime applies when the rule's nominal date (before holiday adjustment) falls in [from, to].
+
+monthly:   # last <weekday> of the month; also the quarterly contracts
+  - from: 2015-01-01
+    to: 2024-02-29
+    weekday: thu
+    source: "Original NSE schedule: last Thursday of the expiry month"
+  - from: 2024-03-01
+    to: 2024-12-31
+    weekday: wed
+    source: "NSE circular NSE/FAOP/60011, 28 Dec 2023: monthly/quarterly to last Wednesday from 1 Mar 2024 (first: 27 Mar 2024)"
+  - from: 2025-01-01
+    to: 2025-08-31
+    weekday: thu
+    source: "NSE circular 65336, 29 Nov 2024: monthly/quarterly to last Thursday from 1 Jan 2025 (the Apr 2025 move to Monday was put on hold)"
+  - from: 2025-09-01
+    to: null
+    weekday: tue
+    source: "NSE circular NSE/FAOP/68747, Jun 2025: monthly/quarterly to last Tuesday for contracts expiring after 31 Aug 2025; live Kite contracts on 7 Nov 2026 confirm"
+
+weekly:
+  - from: 2016-05-27
+    to: 2023-09-03
+    weekday: thu
+    source: "NSE launched weekly Bank Nifty options on 27 May 2016, expiring every Thursday"
+  - from: 2023-09-04
+    to: 2024-11-13
+    weekday: wed
+    source: "NSE circular 119/2023, 12 Jul 2023: weekly to Wednesday from 4 Sep 2023. Weekly BANKNIFTY discontinued after 13 Nov 2024 (SEBI framework, Oct 2024)"

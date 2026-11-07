@@ -166,6 +166,36 @@ def market_data(ctx: Context) -> list[CheckResult]:
 
 
 @check
+def trading_calendar(ctx: Context) -> list[CheckResult]:
+    import pandas as pd
+
+    from bna.data import calendar as cal
+
+    if not cal.EXPIRIES_FILE.exists():
+        return [CheckResult("calendar", Status.WARN, "no expiry calendar yet (bna calendar build)")]
+    df = pd.read_csv(cal.EXPIRIES_FILE)
+    counts = df["status"].value_counts().to_dict()
+    today = datetime.now(ctx.settings.app.tz).date()
+    hol = cal.load_holidays()
+    out = []
+    bad = counts.get("mismatch", 0) + counts.get("no_file", 0)
+    detail = ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))
+    out.append(CheckResult("calendar expiries", Status.FAIL if bad else Status.OK, detail))
+    if not any(d.year == today.year for d in hol):
+        out.append(
+            CheckResult(
+                "calendar holidays", Status.WARN, f"no NSE holidays for {today.year} (bna calendar holidays)"
+            )
+        )
+    else:
+        nxt = df[(df["date"] >= today.isoformat())]["date"].min()
+        out.append(
+            CheckResult("calendar holidays", Status.OK, f"{len(hol)} holidays stored; next expiry {nxt}")
+        )
+    return out
+
+
+@check
 def git_repo(_: Context) -> list[CheckResult]:
     if os.environ.get("BNA_ENV") == "prod":
         return []  # the Docker image has no .git
