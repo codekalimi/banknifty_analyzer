@@ -236,6 +236,10 @@ def collect_reviews(data_dir: Path, cache: Any, cal: Any, p: Any, rules_days: in
 # ------------------------------------------------------------------ open interest
 
 # What research/oi_study found (kept short; the full tables are in FINDINGS.md). Filled in from the study.
+PCR_HIGH_Z = 0.9  # top fifth of PCR vs its 60-day normal (research/oi_study)
 OI_VERDICT = (
-    "Being tested: treat these OI readings as context, not as signals, until the study says otherwise."
+    "What 11 years of NSE data say (research/oi_study): walls (most call/put OI) did NOT stop the next day's move "
+    "better than ordinary strikes; if anything price broke through them a bit more often. Futures build-up adds "
+    "nothing beyond the price move, and max pain does not pull the price. The one lead: PCR well above its normal "
+    "on an up day leans the next day up (about 60% vs 52%). Read OI as who is positioned where, not as signals."
 )

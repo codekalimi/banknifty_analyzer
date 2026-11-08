@@ -306,6 +306,25 @@ def pcr_report(f: pd.DataFrame) -> list[str]:
     for q in f["q"].cat.categories:
         x = f[f["q"] == q]
         out.append(f"| {q} | {len(x)} | {pct(x['next_up'])} | {pm(x['next_ret'])} |")
+    # The top group follows up days (puts get written into rallies), so check it within today's direction.
+    f["top"] = f["q"] == "5 highest"
+    f["today"] = pd.cut(f["price_pct"], [-99, -0.5, 0.5, 99], labels=["down 0.5%+", "flat", "up 0.5%+"])
+    out += [
+        "",
+        f"Check: is it just 'up days follow up days'? High PCR = top group (z ≥ {f['pcr_z'].quantile(0.8):.2f}). "
+        "Split by today's move and by era:",
+        "",
+        "| Today | Era | High PCR: next day up | return % | Other PCR: next day up | return % |",
+        "|---|---|---|---|---|---|",
+    ]
+    for today in ("up 0.5%+", "flat"):
+        for e in ["all", *sorted(f["era"].unique())]:
+            g = f[(f["today"] == today) & ((f["era"] == e) if e != "all" else True)]
+            a, b = g[g["top"]], g[~g["top"]]
+            out.append(
+                f"| {today} | {e} | {pct(a['next_up'])} ({len(a)}) | {pm(a['next_ret'])} | "
+                f"{pct(b['next_up'])} ({len(b)}) | {pm(b['next_ret'])} |"
+            )
     return out
 
 
@@ -331,6 +350,27 @@ def maxpain_report(f: pd.DataFrame) -> list[str]:
     return out
 
 
+VERDICT = [
+    "## Verdict (run of 8 Nov 2026, data to 6 Nov 2026)",
+    "",
+    "1. **Walls are not better support or resistance.** When price reached the strike with the most call OI "
+    "(or put OI), it bounced 42% of the time, against 48-49% for ordinary strikes at the same distance. "
+    "If anything walls break a little more often, and round numbers do no better. "
+    "Reading: a wall is a pool of positions, and once price gets there the writers' exits add fuel "
+    "(the stop-pool idea), so do not treat a wall as a place where price must turn.",
+    "2. **Futures build-up adds nothing beyond the price move.** Next-day direction is a coin flip for "
+    "all four build-ups. Down days (short build-up, long unwinding) are followed by bigger days, but that is "
+    "the down move itself, not the OI: short build-up and long unwinding give the same next day.",
+    "3. **PCR is the one lead.** When PCR is well above its own 60-day normal *on an up day*, the next day "
+    "was up about 60% of the time (other up days: 52%), average +0.25% (others: about 0). It held in each era, "
+    "including 2024-26, but it is a lean, not a signal: 4 days in 10 still went the other way.",
+    "4. **Max pain does not pull the price**, on expiry day or any other day (53-54%, a coin flip).",
+    "",
+    "So: show OI as context (who is positioned where), use high PCR on an up day as a small lean for the next "
+    "day, and do not base entries on walls or max pain.",
+]
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     store, bars, daily, hist, nxt = load()
@@ -347,6 +387,8 @@ def main() -> None:
         f"Data: NSE F&O bhavcopy, {len(hist)} sessions from {hist.index.min()} to {hist.index.max()}; "
         "next-session moves from Kite 5-minute candles. Numbers are shown as value ± about two standard "
         "errors: when two ranges overlap a lot, the difference is probably noise.",
+        "",
+        *VERDICT,
         "",
         *walls_report(w),
         "",

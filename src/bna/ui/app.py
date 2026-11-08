@@ -92,8 +92,12 @@ def _oi(day: date, stamp: float, oi_stamp: float) -> tuple[OiRead | None, pd.Dat
     """The day's OI reading and the last 15 days of readings."""
     ois = OiStore(s.data_dir)
     closes = daily_closes(CandleCache(store))
-    have = [d for d in ois.days() if d <= day][-15:]
+    have = [d for d in ois.days() if d <= day][-75:]  # 60 days for the PCR normal, 15 shown
     hist = oi_history(ois, closes, have)
+    if len(hist):
+        mu, sd = hist["pcr"].rolling(60).mean().shift(1), hist["pcr"].rolling(60).std().shift(1)
+        hist["pcr_z"] = (hist["pcr"] - mu) / sd
+        hist = hist.tail(15)
     prev = closes[closes.index < day]
     r = read_day(ois.load(day), day, closes.get(day), float(prev.iloc[-1]) if len(prev) else None)
     return r, hist
@@ -401,7 +405,7 @@ with tab_oi:
             "the nearest one still alive tomorrow. OI is in lakh units (contracts x lot size)."
         )
         bu = BUILD_UP_LABEL.get(r.build_up or "", "?")
-        c = st.columns(5)
+        c = st.columns([1.5, 1, 1, 1, 1])
         c[0].metric("Futures build-up", bu)
         c[0].caption(
             f"price {r.price_pct:+.2f}%, futures OI {r.fut_oi_pct:+.1f}%" if r.price_pct is not None else ""
@@ -410,7 +414,13 @@ with tab_oi:
         c[1].caption("most call OI above the close")
         c[2].metric("Put wall", f"{r.put_wall.strike:,.0f}" if r.put_wall else "-")
         c[2].caption("most put OI below the close")
-        c[3].metric("PCR", f"{r.pcr:.2f}" if r.pcr else "-")
+        z = oi_hist["pcr_z"].iloc[-1] if len(oi_hist) and oi_hist["day"].iloc[-1] == made_on else float("nan")
+        c[3].metric(
+            "PCR",
+            f"{r.pcr:.2f}" if r.pcr else "-",
+            f"z {z:+.1f} vs 60 days" if z == z else None,
+            delta_arrow="off",
+        )
         c[3].caption("put OI / call OI")
         c[4].metric("Max pain", f"{r.max_pain:,.0f}" if r.max_pain else "-")
         c[4].caption("least value to option buyers")
@@ -423,6 +433,12 @@ with tab_oi:
             "neutral": "Price or OI moved too little to read.",
         }
         st.markdown(f"**{bu}:** {meaning.get(r.build_up or '', '')}")
+        if z == z and z >= sv.PCR_HIGH_Z and (r.price_pct or 0) >= 0.5:
+            st.success(
+                f"**High PCR on an up day** (z {z:+.1f}). In 2016-2026 the next day was up about 60% of the time "
+                "(other up days 52%), average +0.25%. A small lean for tomorrow, not a signal.",
+                icon="📐",
+            )
 
         left, right = st.columns(2)
         left.plotly_chart(
@@ -451,6 +467,7 @@ with tab_oi:
                         "Put wall": h["put_wall"],
                         "Call wall": h["call_wall"],
                         "PCR": h["pcr"],
+                        "PCR z": h["pcr_z"],
                         "Max pain": h["max_pain"],
                     }
                 ),
@@ -464,6 +481,9 @@ with tab_oi:
                     "Put wall": st.column_config.NumberColumn(format="%,.0f"),
                     "Call wall": st.column_config.NumberColumn(format="%,.0f"),
                     "PCR": st.column_config.NumberColumn(format="%.2f"),
+                    "PCR z": st.column_config.NumberColumn(
+                        format="%+.1f", help="PCR vs its own last 60 days"
+                    ),
                     "Max pain": st.column_config.NumberColumn(format="%,.0f"),
                 },
             )
