@@ -1,7 +1,8 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { type DayView, type Job, useDay, useDays, useJob, useStatus } from "./api";
+import { DayPicker } from "./components/DayPicker";
 import { ErrorNote, JobNote, Loading, tone } from "./components/ui";
-import { dayLabel, dayLong, dayShort, n0, n2, pct0, signed0, signed2 } from "./format";
+import { dayLong, dayShort, n0, n2, pct0, signed0, signed2 } from "./format";
 import { recall, remember } from "./storage";
 import { OiTab } from "./tabs/OiTab";
 import { PlanTab } from "./tabs/PlanTab";
@@ -232,16 +233,10 @@ function Toolbar(props: { days: string[]; day: string; onDay: (d: string) => voi
           <span className="sub">From the close of {dayLong(props.day)}</span>
         </div>
         <div className="tools">
-          <label className="row small" style={{ gap: 6 }}>
+          <div className="row small" style={{ gap: 6 }}>
             <span className="label-caps">Close of</span>
-            <select value={props.day} onChange={(e) => props.onDay(e.target.value)} aria-label="Plan made at the close of">
-              {props.days.map((d) => (
-                <option key={d} value={d}>
-                  {dayLabel(d)}
-                </option>
-              ))}
-            </select>
-          </label>
+            <DayPicker days={props.days} value={props.day} onChange={props.onDay} label="Plan made at the close of" />
+          </div>
           <button
             className="btn"
             disabled={login.running || running("login")}

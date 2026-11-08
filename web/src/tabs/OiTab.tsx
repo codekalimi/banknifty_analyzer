@@ -2,9 +2,10 @@ import { marked } from "marked";
 import { useEffect, useRef, useState } from "react";
 import { type BuildUp, type LiveView, useFindings, useJob, useLive, useLiveDays, useOi } from "../api";
 import { BU_COLOR, LiveChart, OiBars, useColors } from "../components/charts";
+import { DayPicker } from "../components/DayPicker";
 import { Callout, DataTable, ErrorNote, Expander, JobNote, Loading, Metric, Panel, Seg, Signed, Strip, Tabs } from "../components/ui";
 import { recall, remember } from "../storage";
-import { dayLabel, dayShort, hhmm, lakh, n0, pctSigned, signed0 } from "../format";
+import { dayShort, hhmm, lakh, n0, pctSigned, signed0 } from "../format";
 
 const LABEL: Record<BuildUp, string> = {
   long_build: "Long build-up",
@@ -171,16 +172,10 @@ function Live() {
   return (
     <div className="stack" style={{ gap: 12 }}>
       <div className="row" style={{ gap: 14 }}>
-        <label className="row small" style={{ gap: 6 }}>
+        <div className="row small" style={{ gap: 6 }}>
           <span className="label-caps">Session</span>
-          <select value={d ?? ""} onChange={(e) => setDay(e.target.value)}>
-            {(days.data?.days ?? []).map((x) => (
-              <option key={x} value={x}>
-                {dayLabel(x)}
-              </option>
-            ))}
-          </select>
-        </label>
+          <DayPicker days={days.data?.days ?? []} value={d} onChange={setDay} label="Live session" align="left" />
+        </div>
         <div className="row small" style={{ gap: 6 }}>
           <span className="label-caps">Block</span>
           <Seg options={[[15, "15m"], [30, "30m"], [60, "60m"]]} value={win} onChange={setWin} />
