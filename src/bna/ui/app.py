@@ -8,6 +8,7 @@ the CLI always behave the same.
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -20,8 +21,11 @@ from bna.config import load_settings
 from bna.data import auth
 from bna.data.calendar import TradingCalendar
 from bna.data.marketview import CandleCache, MarketView
+from bna.data.oi import OiStore
 from bna.data.store import CandleStore
 from bna.engine.facts import Facts, build_facts
+from bna.engine.oi_read import BUILD_UP_LABEL, OiRead, daily_closes, read_day
+from bna.engine.oi_read import history as oi_history
 from bna.engine.params import load_params
 from bna.ops.budget import ledger_for
 from bna.secrets import get_store
@@ -76,6 +80,23 @@ def _plans_stamp() -> float:
 def _reviews(stamp: float, plans_stamp: float, rules_days: int) -> pd.DataFrame:
     cache = CandleCache(store)
     return sv.collect_reviews(s.data_dir, cache, TradingCalendar.load(s.data_dir), load_params(), rules_days)
+
+
+def _oi_stamp() -> float:
+    root = OiStore(s.data_dir).root
+    return max((p.stat().st_mtime for p in root.glob("*/*.parquet")), default=0.0) if root.exists() else 0.0
+
+
+@st.cache_data(show_spinner=False)
+def _oi(day: date, stamp: float, oi_stamp: float) -> tuple[OiRead | None, pd.DataFrame]:
+    """The day's OI reading and the last 15 days of readings."""
+    ois = OiStore(s.data_dir)
+    closes = daily_closes(CandleCache(store))
+    have = [d for d in ois.days() if d <= day][-15:]
+    hist = oi_history(ois, closes, have)
+    prev = closes[closes.index < day]
+    r = read_day(ois.load(day), day, closes.get(day), float(prev.iloc[-1]) if len(prev) else None)
+    return r, hist
 
 
 @st.cache_data(show_spinner=False)
@@ -162,7 +183,14 @@ with st.sidebar:
         with st.spinner("Downloading new candles…"):
             code, out = sv.run_bna(["data", "update"], timeout=1800)
         if code == 0:
-            st.success("Data updated.")
+            with st.spinner("Reading NSE's open-interest file…"):
+                oi_code, oi_out = sv.run_bna(["oi", "update"], timeout=600)
+            out += "\n\n" + oi_out
+            st.success(
+                "Data updated."
+                if oi_code == 0
+                else "Candles updated; the NSE open-interest file failed (try again later)."
+            )
             st.cache_data.clear()
         elif code == 3:
             st.error("Kite login needed: press step 1 first.")
@@ -215,12 +243,13 @@ if vix_close:
     cols[4].metric("Expected range", f"~{pts:,.0f} pts")
     cols[4].caption(f"VIX x 0.076 = {pct:.2f}%")
 
-tab_plan, tab_review, tab_record, tab_chart, tab_rules, tab_book = st.tabs(
+tab_plan, tab_review, tab_record, tab_chart, tab_oi, tab_rules, tab_book = st.tabs(
     [
         "🧠 Claude plan",
         "✅ Plan vs market",
         "📈 Track record",
         "📊 Chart",
+        "🧭 Open interest",
         "⚙️ Rules plan (free)",
         "📘 Book & help",
     ]
@@ -325,6 +354,123 @@ with tab_chart:
         if plan_for_chart
         else "Last 3 sessions, 5-minute candles. Make the Claude plan to see its levels here."
     )
+
+
+def _oi_bars(
+    chain: pd.DataFrame, close: float, cols: tuple[str, str], title: str, r: OiRead | None = None
+) -> go.Figure:
+    c = chain[(chain["strike"] - close).abs() <= close * 0.04]
+    fig = go.Figure()
+    for col, name, color in ((cols[0], "Calls", DOWN), (cols[1], "Puts", UP)):
+        fig.add_bar(
+            x=c["strike"], y=c[col] / 1e5, name=name, marker_color=color,
+            hovertemplate="%{x:,.0f}: %{y:,.1f} lakh<extra>" + name + "</extra>",
+        )  # fmt: skip
+    fig.add_vline(
+        x=close,
+        line_dash="dot",
+        line_color=GREY,
+        annotation_text=f"close {close:,.0f}",
+        annotation_font_size=11,
+    )
+    fig.update_layout(
+        title={"text": title, "font": {"size": 14}},
+        height=330,
+        barmode="group",
+        bargap=0.25,
+        margin={"l": 10, "r": 10, "t": 40, "b": 10},
+        legend={"orientation": "h", "y": 1.12, "x": 1, "xanchor": "right"},
+        xaxis={"tickformat": ",.0f", "title": None},
+        yaxis={"title": "lakh units", "tickformat": ",.0f"},
+    )
+    return fig
+
+
+FINDINGS = Path(__file__).resolve().parents[3] / "research" / "oi_study" / "FINDINGS.md"
+
+with tab_oi:
+    r, oi_hist = _oi(made_on, stamp, _oi_stamp())
+    if r is None:
+        st.info(
+            "No open-interest data for this day yet. Press **2 · Update data** "
+            "(it also reads NSE's daily F&O file, published in the evening)."
+        )
+    else:
+        st.caption(
+            f"From NSE's end-of-day F&O file. Options of the {r.expiry:%d %b} expiry ({r.days_to_expiry} days), "
+            "the nearest one still alive tomorrow. OI is in lakh units (contracts x lot size)."
+        )
+        bu = BUILD_UP_LABEL.get(r.build_up or "", "?")
+        c = st.columns(5)
+        c[0].metric("Futures build-up", bu)
+        c[0].caption(
+            f"price {r.price_pct:+.2f}%, futures OI {r.fut_oi_pct:+.1f}%" if r.price_pct is not None else ""
+        )
+        c[1].metric("Call wall", f"{r.call_wall.strike:,.0f}" if r.call_wall else "-")
+        c[1].caption("most call OI above the close")
+        c[2].metric("Put wall", f"{r.put_wall.strike:,.0f}" if r.put_wall else "-")
+        c[2].caption("most put OI below the close")
+        c[3].metric("PCR", f"{r.pcr:.2f}" if r.pcr else "-")
+        c[3].caption("put OI / call OI")
+        c[4].metric("Max pain", f"{r.max_pain:,.0f}" if r.max_pain else "-")
+        c[4].caption("least value to option buyers")
+
+        meaning = {
+            "long_build": "New buyers came in with the rise. They are the next late-buyer pool: their stops sit below.",
+            "short_cover": "Sellers were closing (stops and exits) into the rise: the fuel move. Fresh buyers did not add.",
+            "short_build": "New sellers came in with the fall. Their stops sit above: fuel for a squeeze later.",
+            "long_unwind": "Buyers were closing (stops and exits) into the fall. Fresh sellers did not add.",
+            "neutral": "Price or OI moved too little to read.",
+        }
+        st.markdown(f"**{bu}:** {meaning.get(r.build_up or '', '')}")
+
+        left, right = st.columns(2)
+        left.plotly_chart(
+            _oi_bars(r.chain, r.spot, ("call_oi", "put_oi"), "Open interest by strike", r), width="stretch"
+        )
+        right.plotly_chart(
+            _oi_bars(r.chain, r.spot, ("call_chg", "put_chg"), "Change in OI today", r), width="stretch"
+        )
+        st.caption(
+            "Big call OI above the price = call writers who want it to stay below. Big put OI below = put writers who "
+            "want it to stay above. Big OI on the wrong side of the price (calls below, puts above) = writers who are "
+            "losing and may have to cover."
+        )
+
+        if len(oi_hist):
+            st.subheader("Last days")
+            h = oi_hist.sort_values("day", ascending=False)
+            st.dataframe(
+                pd.DataFrame(
+                    {
+                        "Day": h["day"],
+                        "Close": h["spot"],
+                        "Change %": h["price_pct"],
+                        "Futures OI %": h["fut_oi_pct"],
+                        "Build-up": h["build_up"].map(BUILD_UP_LABEL),
+                        "Put wall": h["put_wall"],
+                        "Call wall": h["call_wall"],
+                        "PCR": h["pcr"],
+                        "Max pain": h["max_pain"],
+                    }
+                ),
+                hide_index=True,
+                width="stretch",
+                column_config={
+                    "Day": st.column_config.DateColumn(format="ddd DD MMM"),
+                    "Close": st.column_config.NumberColumn(format="%,.0f"),
+                    "Change %": st.column_config.NumberColumn(format="%+.2f"),
+                    "Futures OI %": st.column_config.NumberColumn(format="%+.1f"),
+                    "Put wall": st.column_config.NumberColumn(format="%,.0f"),
+                    "Call wall": st.column_config.NumberColumn(format="%,.0f"),
+                    "PCR": st.column_config.NumberColumn(format="%.2f"),
+                    "Max pain": st.column_config.NumberColumn(format="%,.0f"),
+                },
+            )
+        st.warning(sv.OI_VERDICT, icon="🔬")
+        if FINDINGS.exists():
+            with st.expander("The full study (11 years of NSE data)"):
+                st.markdown(FINDINGS.read_text(encoding="utf-8"))
 
 
 with tab_rules:

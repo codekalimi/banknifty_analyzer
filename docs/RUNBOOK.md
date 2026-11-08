@@ -23,6 +23,18 @@ uv run bna review 2026-11-06   # just the plan made at that close
 ```
 Plans are played on the next session's 5-minute bars with the backtest simulator (conservative fills, costs).
 
+## Open interest (NSE's free end-of-day file)
+
+```bash
+uv run bna oi update                     # days not stored yet (the UI's "Update data" does this too)
+uv run bna oi update --from 2016-01-01   # one-time history (about an hour; BANKNIFTY rows only)
+uv run bna oi show                       # last day: build-up, call/put walls, OI added, PCR, max pain
+uv run bna oi show 2026-11-06
+uv run python research/oi_study/study.py # does any of it predict the next day? -> research/oi_study/FINDINGS.md
+```
+
+The file is published in the evening (usually by 18:00-19:00). Days stored under `data/oi/BANKNIFTY/`.
+
 ## Health check
 ```bash
 uv run bna doctor        # OK / WARN / FAIL for every part; exit code 1 if anything failed

@@ -231,3 +231,11 @@ def collect_reviews(data_dir: Path, cache: Any, cal: Any, p: Any, rules_days: in
         pl = make_plan(f, p)
         rows.append(review(pl, bars, p.plan.slippage_pts * f.scale, source="rules").row())
     return pd.DataFrame(rows)
+
+
+# ------------------------------------------------------------------ open interest
+
+# What research/oi_study found (kept short; the full tables are in FINDINGS.md). Filled in from the study.
+OI_VERDICT = (
+    "Being tested: treat these OI readings as context, not as signals, until the study says otherwise."
+)

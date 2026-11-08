@@ -81,7 +81,10 @@ class NseFetcher:
         df.to_csv(path, index=False)
         return df
 
-    def _download_fo(self, day: date, symbol: str) -> pd.DataFrame | None:
+    def fo_bhavcopy(self, day: date) -> pd.DataFrame | None:
+        """The whole F&O bhavcopy for `day`, with NSE's own columns (old format or UDiFF).
+
+        None when NSE has no file for that day (holiday). Not cached: callers keep what they need."""
         urls = []
         if day < NEW_FORMAT_FROM:
             mon = day.strftime("%b").upper()
@@ -91,26 +94,35 @@ class NseFetcher:
             raw = self._get(url)
             if raw is None:
                 continue
-            with zipfile.ZipFile(io.BytesIO(raw)) as z:
-                csv = z.read(z.namelist()[0])
+            try:
+                with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                    csv = z.read(z.namelist()[0])
+            except zipfile.BadZipFile:
+                continue  # an error page instead of a file
             df = pd.read_csv(io.BytesIO(csv), low_memory=False)
             df.columns = [c.strip() for c in df.columns]
-            if "EXPIRY_DT" in df.columns:  # old format
-                df = df[df["SYMBOL"].str.strip() == symbol]
-                out = pd.DataFrame(
-                    {
-                        "instrument": df["INSTRUMENT"].str.strip(),
-                        "expiry": pd.to_datetime(df["EXPIRY_DT"], format="%d-%b-%Y"),
-                    }
-                )
-            else:  # UDiFF format
-                df = df[df["TckrSymb"].astype(str).str.strip() == symbol]
-                inst = df["FinInstrmTp"].map({"IDF": "FUTIDX", "IDO": "OPTIDX"}).fillna(df["FinInstrmTp"])
-                col = "FininstrmActlXpryDt" if "FininstrmActlXpryDt" in df.columns else "XpryDt"
-                out = pd.DataFrame({"instrument": inst, "expiry": pd.to_datetime(df[col])})
-            out["expiry"] = out["expiry"].dt.date
-            return out.drop_duplicates().sort_values(["expiry", "instrument"], ignore_index=True)
+            return df
         return None
+
+    def _download_fo(self, day: date, symbol: str) -> pd.DataFrame | None:
+        df = self.fo_bhavcopy(day)
+        if df is None:
+            return None
+        if "EXPIRY_DT" in df.columns:  # old format
+            df = df[df["SYMBOL"].str.strip() == symbol]
+            out = pd.DataFrame(
+                {
+                    "instrument": df["INSTRUMENT"].str.strip(),
+                    "expiry": pd.to_datetime(df["EXPIRY_DT"], format="%d-%b-%Y"),
+                }
+            )
+        else:  # UDiFF format
+            df = df[df["TckrSymb"].astype(str).str.strip() == symbol]
+            inst = df["FinInstrmTp"].map({"IDF": "FUTIDX", "IDO": "OPTIDX"}).fillna(df["FinInstrmTp"])
+            col = "FininstrmActlXpryDt" if "FininstrmActlXpryDt" in df.columns else "XpryDt"
+            out = pd.DataFrame({"instrument": inst, "expiry": pd.to_datetime(df[col])})
+        out["expiry"] = out["expiry"].dt.date
+        return out.drop_duplicates().sort_values(["expiry", "instrument"], ignore_index=True)
 
     def holidays(self) -> list[dict[str, str]]:
         """This year's NSE trading holidays for the F&O segment: [{date, description}]."""

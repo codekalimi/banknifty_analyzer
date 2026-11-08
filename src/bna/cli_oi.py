@@ -1,0 +1,104 @@
+"""`bna oi ...` commands: open interest from NSE's daily F&O bhavcopy (free, no login)."""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from typing import Annotated
+
+import typer
+from rich.console import Console
+from rich.table import Table
+
+oi_app = typer.Typer(help="Open interest (OI) from NSE's daily F&O file: build-up, walls, PCR, max pain.")
+console = Console()
+
+
+def _settings():
+    from bna.cli import _settings as load
+
+    return load()
+
+
+@oi_app.command("update")
+def update(
+    start: Annotated[
+        str | None, typer.Option("--from", help="First day (YYYY-MM-DD). Default: after the last stored day")
+    ] = None,
+) -> None:
+    """Download the days not stored yet (BANKNIFTY rows only, about 30 KB a day)."""
+    from bna.data.nse import NseFetcher
+    from bna.data.oi import OiStore, weekdays
+
+    s = _settings()
+    store = OiStore(s.data_dir)
+    if start:
+        first = date.fromisoformat(start)
+    else:
+        have = store.days()
+        first = have[-1] + timedelta(days=1) if have else date.today() - timedelta(days=60)
+    days = weekdays(first, date.today())
+    if not days:
+        console.print("Up to date.")
+        return
+    with console.status(f"Reading NSE bhavcopies, {days[0]} to {days[-1]}…") as st:
+        counts = store.update(
+            NseFetcher(s.data_dir / "nse"), days, lambda d, r: st.update(f"Reading NSE bhavcopies… {d} {r}")
+        )
+    have = store.days()
+    console.print(
+        f"Added {counts['added']}, holidays {counts['holiday']}, not published yet {counts['not_yet']}, "
+        f"failed {counts['failed']}. Stored: {len(have)} days"
+        + (f", {have[0]} to {have[-1]}." if have else ".")
+    )
+    if counts["failed"]:
+        raise typer.Exit(1)
+
+
+@oi_app.command("show")
+def show(
+    day: Annotated[str | None, typer.Argument(help="YYYY-MM-DD (default: last stored day)")] = None,
+) -> None:
+    """The day's OI reading: build-up, walls, where OI was added, PCR and max pain."""
+    from bna.data.marketview import CandleCache
+    from bna.data.oi import OiStore
+    from bna.data.store import CandleStore
+    from bna.engine.oi_read import BUILD_UP_LABEL, daily_closes, read_day
+
+    s = _settings()
+    store = OiStore(s.data_dir)
+    have = store.days()
+    if not have:
+        console.print("[red]No OI data yet. Run: bna oi update[/]")
+        raise typer.Exit(1)
+    d = date.fromisoformat(day) if day else have[-1]
+    closes = daily_closes(CandleCache(CandleStore(s.data_dir)))
+    prev = closes[closes.index < d]
+    r = read_day(store.load(d), d, closes.get(d), float(prev.iloc[-1]) if len(prev) else None)
+    if r is None:
+        console.print(f"[red]No OI for {d}.[/]")
+        raise typer.Exit(1)
+
+    def lv(x) -> str:
+        return f"{x.strike:,.0f}  ({x.value / 1e5:,.1f} lakh)" if x else "-"
+
+    t = Table(title=f"BANKNIFTY open interest, {d} (close {r.spot:,.0f})", show_header=False)
+    t.add_column(style="bold")
+    t.add_column()
+    chg = f"{r.price_pct:+.2f}%" if r.price_pct is not None else "?"
+    t.add_row(
+        "Futures build-up",
+        f"{BUILD_UP_LABEL.get(r.build_up or '', '?')}  (price {chg}, futures OI {r.fut_oi_pct:+.1f}%)",
+    )
+    t.add_row("Options expiry read", f"{r.expiry} ({r.days_to_expiry} days)")
+    t.add_row("Call wall (most call OI above)", lv(r.call_wall))
+    t.add_row("  next", lv(r.call_wall2))
+    t.add_row("Put wall (most put OI below)", lv(r.put_wall))
+    t.add_row("  next", lv(r.put_wall2))
+    t.add_row("Most call OI added today", lv(r.call_added))
+    t.add_row("Most put OI added today", lv(r.put_added))
+    t.add_row("PCR (puts / calls)", f"{r.pcr:.2f}" if r.pcr else "-")
+    t.add_row("Max pain", f"{r.max_pain:,.0f}" if r.max_pain else "-")
+    console.print(t)
+    console.print(
+        "[dim]Whether these help predict the next day is measured in research/oi_study/FINDINGS.md.[/]"
+    )
