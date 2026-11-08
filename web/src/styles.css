@@ -48,6 +48,8 @@
   --rail-meter: linear-gradient(90deg, #b08c3f, #c5a052);
   --seal-ring: #c5a052;
   --head: #eef0f4;
+  --toolbar-bg: transparent;
+  --toolbar-line: transparent;
   --head-2: #b3bdcd;
   --primary-off: #d9b870;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.6);
@@ -102,6 +104,8 @@
   --rail-meter: linear-gradient(90deg, #b08c3f, #c5a052);
   --seal-ring: #c5a052;
   --head: #0a1f44;
+  --toolbar-bg: #eae5d9;
+  --toolbar-line: rgba(10, 31, 68, 0.1);
   --head-2: #3f4f70;
   --primary-off: #0a1f44;
   --shadow: 0 1px 2px rgba(10, 31, 68, 0.04), 0 10px 24px -18px rgba(10, 31, 68, 0.25);
@@ -556,7 +560,9 @@ code {
   align-items: flex-end;
   gap: 16px;
   flex-wrap: wrap;
-  padding: 18px 24px 14px;
+  padding: 18px 24px 16px;
+  background: var(--toolbar-bg);
+  border-bottom: 1px solid var(--toolbar-line);
 }
 .toolbar .title {
   display: flex;
@@ -595,10 +601,10 @@ code {
   flex-wrap: wrap;
 }
 .jobs {
-  padding: 0 24px 4px;
+  padding: 12px 24px 0;
 }
 .page {
-  padding: 4px 24px 56px;
+  padding: 16px 24px 56px;
   max-width: 1760px;
 }
 
