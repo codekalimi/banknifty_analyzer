@@ -211,12 +211,19 @@ code {
   overflow-y: auto;
   scrollbar-width: none;
 }
+/* brand block: same navy and height as the quote bar, so the top reads as one band */
 .rail-brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 20px 18px 18px;
-  border-bottom: 1px solid var(--rail-border);
+  height: 67px;
+  flex: none;
+  padding: 0 18px;
+  background: var(--quote-bg);
+  border-bottom: 1px solid var(--hair);
+}
+.rail-brand .w1 {
+  color: #f3eee2;
 }
 .seal {
   width: 40px;
@@ -242,7 +249,7 @@ code {
   font-size: 8.5px;
   font-weight: 600;
   letter-spacing: 0.42em;
-  color: var(--rail-accent);
+  color: var(--gold);
 }
 .rail-sec {
   padding: 20px 20px 8px;
@@ -609,7 +616,7 @@ code {
 }
 .collapsed .rail-brand {
   justify-content: center;
-  padding: 16px 0;
+  padding: 0;
 }
 .collapsed .rail-brand .words,
 .collapsed .rail-sec,
@@ -672,9 +679,12 @@ code {
     border-right: 0;
     border-bottom: 1px solid var(--rail-border);
   }
-  .rail-brand {
+  .rail-brand,
+  .collapsed .rail-brand {
+    height: auto;
+    align-self: stretch;
     border: 0;
-    padding: 8px 6px 8px 12px;
+    padding: 8px 10px 8px 12px;
   }
   .seal {
     width: 30px;
