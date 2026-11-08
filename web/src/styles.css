@@ -1,55 +1,72 @@
-/* Trading-terminal look: dark by default, dense panels, thin borders, monospace numbers. */
+/* Kalimi Group look: navy and gold, dense terminal panels, monospace numbers.
+   Brand: navy #0A1F44, gold #C5A052, paper #F7F6F3 (same as kalimigroup.com).
+   Dark (navy) is the default; market green/red stay standard so prices read at a glance. */
 :root {
-  --bg: #0b0e13;
-  --panel: #10141b;
-  --panel-2: #151a23;
-  --raised: #1a202b;
-  --border: #222a36;
-  --border-2: #2d3746;
-  --ink: #e4e8ee;
-  --ink-2: #a8b1bf;
-  --muted: #6c7686;
-  --grid: #19202a;
+  --bg: #061229;
+  --panel: #0a1a36;
+  --panel-2: #0e2143;
+  --raised: #12284f;
+  --border: #1a2f55;
+  --border-2: #253f6b;
+  --ink: #eef0f4;
+  --ink-2: #b3bdcd;
+  --muted: #7584a0;
+  --grid: #11234a;
   --up: #22ab94;
   --down: #f0525a;
-  --blue: #3d7bfd;
-  --amber: #e5a33b;
-  --grey: #7d8796;
+  --blue: #5b8def;
+  --amber: #ef8a3c;
+  --grey: #8592a8;
   --up-soft: #1b5f55;
   --down-soft: #7d3337;
   --up-bg: rgba(34, 171, 148, 0.12);
   --down-bg: rgba(240, 82, 90, 0.12);
-  --blue-bg: rgba(61, 123, 253, 0.12);
-  --amber-bg: rgba(229, 163, 59, 0.12);
+  --blue-bg: rgba(91, 141, 239, 0.13);
+  --amber-bg: rgba(239, 138, 60, 0.13);
+  /* brand */
+  --navy: #0a1f44;
+  --gold: #c5a052;
+  --paper: #f7f6f3;
+  --accent: #c5a052;
+  --accent-text: #d9b870;
+  --accent-bg: rgba(197, 160, 82, 0.14);
+  --primary: #c5a052;
+  --primary-ink: #0a1f44;
   --surface: var(--panel);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, sans-serif;
+  --font: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, monospace;
   --r: 4px;
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --bg: #eef0f3;
+  --bg: #f7f6f3;
   --panel: #ffffff;
-  --panel-2: #f7f8fa;
+  --panel-2: #fbfaf7;
   --raised: #ffffff;
-  --border: #dfe3e9;
-  --border-2: #cdd3dc;
-  --ink: #131722;
-  --ink-2: #434a57;
-  --muted: #7a8291;
-  --grid: #eef0f3;
+  --border: #e6e2d9;
+  --border-2: #d5cfc2;
+  --ink: #1c1c1c;
+  --ink-2: #454b57;
+  --muted: #7d8089;
+  --grid: #efece6;
   --up: #089981;
   --down: #e5313d;
-  --blue: #2962ff;
-  --amber: #b7791f;
-  --grey: #8a919e;
+  --blue: #2f5fb3;
+  --amber: #c2620e;
+  --grey: #8a8f99;
   --up-soft: #8fd4c6;
   --down-soft: #f4a9ae;
   --up-bg: rgba(8, 153, 129, 0.1);
   --down-bg: rgba(229, 49, 61, 0.08);
-  --blue-bg: rgba(41, 98, 255, 0.08);
-  --amber-bg: rgba(183, 121, 31, 0.1);
+  --blue-bg: rgba(47, 95, 179, 0.08);
+  --amber-bg: rgba(194, 98, 14, 0.1);
+  --accent: #c5a052;
+  --accent-text: #8a6a24;
+  --accent-bg: rgba(197, 160, 82, 0.16);
+  --primary: #0a1f44;
+  --primary-ink: #f7f6f3;
   color-scheme: light;
 }
 
@@ -71,7 +88,7 @@ input {
   color: inherit;
 }
 a {
-  color: var(--blue);
+  color: var(--accent-text);
   text-decoration: none;
 }
 h1,
@@ -111,7 +128,7 @@ code {
   padding: 0 4px;
 }
 ::selection {
-  background: var(--blue-bg);
+  background: var(--accent-bg);
 }
 .up-t {
   color: var(--up);
@@ -147,21 +164,37 @@ code {
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 16px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  font-size: 13px;
+  gap: 9px;
+  padding: 0 16px 0 12px;
   border-right: 1px solid var(--border);
   white-space: nowrap;
+  color: var(--ink);
 }
 .brand .mark {
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
-  background: var(--blue);
-  display: grid;
-  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--accent);
+  flex: none;
+}
+.brand .words {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 3px;
+}
+.brand .w1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.brand .w2 {
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--accent-text);
 }
 .nav {
   display: flex;
@@ -188,7 +221,7 @@ code {
 }
 .nav button.on {
   color: var(--ink);
-  border-bottom-color: var(--blue);
+  border-bottom-color: var(--accent);
 }
 .status {
   display: flex;
@@ -243,7 +276,7 @@ code {
 }
 .meter > div {
   height: 100%;
-  background: var(--blue);
+  background: var(--accent);
 }
 .icon-btn {
   border: 0;
@@ -273,6 +306,12 @@ code {
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+.toolbar .title h1 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 .toolbar .title .sub {
   color: var(--muted);
@@ -534,16 +573,17 @@ code {
   transition: border-color 0.12s, background 0.12s;
 }
 .btn:hover:not(:disabled) {
-  border-color: var(--blue);
+  border-color: var(--accent);
 }
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 .btn.primary {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 600;
 }
 .btn.primary:hover:not(:disabled) {
   filter: brightness(1.1);
@@ -591,8 +631,8 @@ select {
   border-right: 0;
 }
 .seg button.on {
-  background: var(--blue-bg);
-  color: var(--blue);
+  background: var(--accent-bg);
+  color: var(--accent-text);
 }
 label.check {
   display: inline-flex;
@@ -602,7 +642,7 @@ label.check {
   user-select: none;
 }
 input[type="checkbox"] {
-  accent-color: var(--blue);
+  accent-color: var(--accent);
   width: 14px;
   height: 14px;
   margin: 0;
@@ -628,7 +668,7 @@ input[type="checkbox"] {
 }
 .tabs button.on {
   color: var(--ink);
-  border-bottom-color: var(--blue);
+  border-bottom-color: var(--accent);
 }
 
 /* ---- notes, tags */
@@ -850,7 +890,7 @@ pre.out {
   width: 12px;
   height: 12px;
   border: 2px solid var(--border-2);
-  border-top-color: var(--blue);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   vertical-align: -2px;
@@ -888,4 +928,10 @@ pre.out {
   position: absolute;
   top: 5px;
   right: 6px;
+}
+
+/* keyboard focus in brand gold */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }

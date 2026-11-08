@@ -161,13 +161,12 @@ export function App() {
   return (
     <div>
       <header className="topbar">
-        <div className="brand">
-          <span className="mark" aria-hidden>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 17l6-6 4 4 8-8" />
-            </svg>
+        <div className="brand" title="Kalimi Quant Labs · BankNifty analyzer">
+          <img className="mark" src="/kg-96.png" alt="" aria-hidden />
+          <span className="words">
+            <span className="w1">KALIMI</span>
+            <span className="w2">QUANT LABS</span>
           </span>
-          BANKNIFTY
         </div>
         <Tabs nav tabs={TABS} value={url.tab} onChange={url.setTab} />
         <StatusBar />
