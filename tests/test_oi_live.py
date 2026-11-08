@@ -60,9 +60,9 @@ def test_so_far_from_previous_close():
 
 def test_option_flow_window_and_day():
     f = option_flow(_frame(), DAY, 15).set_index("strike")
-    assert f.loc[101.0, "call_day"] == 60.0
-    assert f.loc[101.0, "call_win"] == 30.0  # 160 now vs 130 fifteen minutes earlier
-    assert f.loc[99.0, "put_day"] == 0.0
+    assert f.at[101.0, "call_day"] == 60.0
+    assert f.at[101.0, "call_win"] == 30.0  # 160 now vs 130 fifteen minutes earlier
+    assert f.at[99.0, "put_day"] == 0.0
 
 
 def test_banks_agreement():

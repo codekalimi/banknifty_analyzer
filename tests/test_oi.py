@@ -88,6 +88,7 @@ def test_read_day_walls_and_expiry():
     assert option_expiry(df, d) == date(2026, 11, 23)
     r = read_day(df, d, spot=10100.0, prev_close=10000.0)
     assert r is not None
+    assert r.call_wall and r.call_wall2 and r.put_wall and r.put_wall2 and r.call_added and r.put_added
     assert r.call_wall.strike == 10300 and r.call_wall2.strike == 10200
     assert r.put_wall.strike == 10000 and r.put_wall2.strike == 9900
     assert r.call_added.strike == 10200 and r.put_added.strike == 9900
@@ -108,7 +109,8 @@ def test_store_roundtrip(tmp_path):
     st.save(date(2026, 11, 7), None)
     assert st.days() == [d]
     assert st.known(date(2026, 11, 7))
-    assert len(st.load(d)) == 2
+    loaded = st.load(d)
+    assert loaded is not None and len(loaded) == 2
 
 
 def test_weekdays():
