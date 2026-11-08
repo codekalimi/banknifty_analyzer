@@ -15,14 +15,14 @@ const I = (d: ReactNode) => (
     {d}
   </svg>
 );
-const TABS: Array<[Tab, string, ReactNode]> = [
-  ["plan", "Claude plan", I(<><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" /></>)],
-  ["review", "Plan vs market", I(<><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" /></>)],
-  ["record", "Track record", I(<><path d="M3.5 19.5h17" /><path d="M5 15.5l4.5-5 3.5 3 6-7" /><path d="M15.5 6.5H19v3.5" /></>)],
-  ["chart", "Chart", I(<><path d="M7 3.5v17M17 3.5v17M12 6.5v11" /><rect x="5" y="7.5" width="4" height="7" rx=".5" /><rect x="15" y="9.5" width="4" height="6" rx=".5" /><rect x="10" y="9" width="4" height="5" rx=".5" /></>)],
-  ["oi", "Open interest", I(<><path d="M4 20.5h16" /><rect x="5" y="11" width="3" height="7" /><rect x="10.5" y="6" width="3" height="12" /><rect x="16" y="13" width="3" height="5" /></>)],
-  ["rules", "Rules plan", I(<><path d="M9 6.5h11M9 12h11M9 17.5h11" /><path d="M4 6.5h1M4 12h1M4 17.5h1" /></>)],
-  ["help", "Help", I(<><circle cx="12" cy="12" r="8.5" /><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7" /><path d="M12 17h.01" /></>)],
+const TABS: Array<[Tab, string, ReactNode, string]> = [
+  ["plan", "Claude plan", I(<><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" /></>), "Plan"],
+  ["review", "Plan vs market", I(<><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" /></>), "vs Market"],
+  ["record", "Track record", I(<><path d="M3.5 19.5h17" /><path d="M5 15.5l4.5-5 3.5 3 6-7" /><path d="M15.5 6.5H19v3.5" /></>), "Record"],
+  ["chart", "Chart", I(<><path d="M7 3.5v17M17 3.5v17M12 6.5v11" /><rect x="5" y="7.5" width="4" height="7" rx=".5" /><rect x="15" y="9.5" width="4" height="6" rx=".5" /><rect x="10" y="9" width="4" height="5" rx=".5" /></>), "Chart"],
+  ["oi", "Open interest", I(<><path d="M4 20.5h16" /><rect x="5" y="11" width="3" height="7" /><rect x="10.5" y="6" width="3" height="12" /><rect x="16" y="13" width="3" height="5" /></>), "OI"],
+  ["rules", "Rules plan", I(<><path d="M9 6.5h11M9 12h11M9 17.5h11" /><path d="M4 6.5h1M4 12h1M4 17.5h1" /></>), "Rules"],
+  ["help", "Help", I(<><circle cx="12" cy="12" r="8.5" /><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7" /><path d="M12 17h.01" /></>), "Help"],
 ];
 
 // ?day=YYYY-MM-DD&tab=oi keeps the view in the address bar, so a link or a reload opens the same place.
@@ -102,7 +102,19 @@ function RailStatus() {
   );
 }
 
-function Rail(props: { tab: Tab; onTab: (t: Tab) => void }) {
+function useMedia(q: string) {
+  const [m, setM] = useState(() => window.matchMedia(q).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(q);
+    const on = () => setM(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, [q]);
+  return m;
+}
+
+function Rail(props: { tab: Tab; onTab: (t: Tab) => void; collapsed: boolean; canToggle: boolean; onToggle: () => void }) {
+  const c = props.collapsed;
   return (
     <aside className="rail">
       <div className="rail-brand" title="Kalimi Quant Labs · BankNifty analyzer">
@@ -114,10 +126,11 @@ function Rail(props: { tab: Tab; onTab: (t: Tab) => void }) {
       </div>
       <div className="rail-sec">Bank Nifty desk</div>
       <nav className="rail-nav" role="tablist" aria-label="Sections">
-        {TABS.map(([id, label, icon]) => (
+        {TABS.map(([id, label, icon, short]) => (
           <button key={id} role="tab" aria-selected={props.tab === id} className={props.tab === id ? "on" : ""} onClick={() => props.onTab(id)} title={label}>
             {icon}
             <span className="lbl">{label}</span>
+            <span className="short">{short}</span>
           </button>
         ))}
       </nav>
@@ -125,7 +138,18 @@ function Rail(props: { tab: Tab; onTab: (t: Tab) => void }) {
         <RailStatus />
         <div className="rail-end">
           <span className="rail-note">Analysis only · never places orders</span>
-          <ThemeToggle />
+          <div className="rail-btns">
+            <ThemeToggle />
+            {props.canToggle ? (
+              <button className="icon-btn" onClick={props.onToggle} aria-label={c ? "Expand the sidebar" : "Collapse the sidebar"} title={c ? "Expand the sidebar" : "Collapse the sidebar"}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3.5" y="4.5" width="17" height="15" rx="1.5" />
+                  <path d="M9 4.5v15" />
+                  <path d={c ? "M13 10l2.5 2-2.5 2" : "M15.5 10L13 12l2.5 2"} />
+                </svg>
+              </button>
+            ) : null}
+          </div>
         </div>
       </div>
     </aside>
@@ -254,9 +278,14 @@ export function App() {
   const q = useDay(day);
   const d = q.data;
 
+  const narrow = useMedia("(max-width: 1180px)");
+  const [folded, setFolded] = useState(() => recall("bna.rail") === "collapsed");
+  useEffect(() => remember("bna.rail", folded ? "collapsed" : "open"), [folded]);
+  const collapsed = folded || narrow;
+
   return (
-    <div className="app">
-      <Rail tab={url.tab} onTab={url.setTab} />
+    <div className={`app${collapsed ? " collapsed" : ""}`}>
+      <Rail tab={url.tab} onTab={url.setTab} collapsed={collapsed} canToggle={!narrow} onToggle={() => setFolded((f) => !f)} />
       <div className="main">
         <QuoteBar d={d} day={day} />
         {days.error ? (
