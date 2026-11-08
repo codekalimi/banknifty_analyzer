@@ -1,44 +1,108 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Job } from "../api";
 
+export type Tone = "up" | "down" | "flat";
+
+export const tone = (x: number | null | undefined, inverse = false): Tone =>
+  x == null || x === 0 ? "flat" : (x > 0) !== inverse ? "up" : "down";
+
+const ARROW: Record<Tone, string> = { up: "▲ ", down: "▼ ", flat: "" };
+
+/** One number with a caps label; `text` switches the value to the body font for words like "Long build-up". */
 export function Metric(props: {
   label: string;
   value: ReactNode;
   sub?: ReactNode;
   delta?: string | null;
-  tone?: "up" | "down" | "flat";
+  tone?: Tone;
   compact?: boolean;
+  text?: boolean;
+  valueTone?: Tone;
   title?: string;
 }) {
+  const vt = props.valueTone && props.valueTone !== "flat" ? ` ${props.valueTone}-t` : "";
   return (
     <div className={`metric${props.compact ? " compact" : ""}`} title={props.title}>
       <div className="label">{props.label}</div>
-      <div className="value">{props.value}</div>
-      {props.delta ? <span className={`pill ${props.tone ?? "flat"}`}>{props.delta}</span> : null}
-      {props.sub ? <div className="sub">{props.sub}</div> : null}
+      <div className={`value${props.text ? " text" : ""}${vt}`}>{props.value}</div>
+      {props.delta || props.sub ? (
+        <div className="line2">
+          {props.delta ? (
+            <span className={`delta ${props.tone ?? "flat"}`}>
+              {ARROW[props.tone ?? "flat"]}
+              {props.delta}
+            </span>
+          ) : null}
+          {props.sub ? <span className="sub">{props.sub}</span> : null}
+        </div>
+      ) : null}
     </div>
   );
 }
 
-export const tone = (x: number | null | undefined, inverse = false): "up" | "down" | "flat" =>
-  x == null || x === 0 ? "flat" : (x > 0) !== inverse ? "up" : "down";
-
-export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`card ${className}`}>{children}</div>;
+/** A row of metrics in one bordered strip with dividers. */
+export function Strip({ children, cols }: { children: ReactNode; cols?: string }) {
+  return (
+    <div className="strip" style={cols ? { gridTemplateColumns: cols, gridAutoFlow: "row" } : undefined}>
+      {children}
+    </div>
+  );
 }
 
-export function Callout({ kind = "info", children }: { kind?: "info" | "warn" | "good" | "bad"; children: ReactNode }) {
-  return <div className={`callout ${kind}`}>{children}</div>;
+export function Panel(props: {
+  title?: ReactNode;
+  right?: ReactNode;
+  children: ReactNode;
+  flush?: boolean;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <section className={`panel ${props.className ?? ""}`} style={props.style}>
+      {props.title || props.right ? (
+        <div className="panel-h">
+          {typeof props.title === "string" ? <span className="label-caps">{props.title}</span> : props.title}
+          {props.right ? <div className="right">{props.right}</div> : null}
+        </div>
+      ) : null}
+      <div className={`panel-b${props.flush ? " flush" : ""}`}>{props.children}</div>
+    </section>
+  );
+}
+
+export function Tag({ kind, children, title }: { kind?: "up" | "down" | "blue" | "amber"; children: ReactNode; title?: string }) {
+  return (
+    <span className={`tag ${kind ?? ""}`} title={title}>
+      {children}
+    </span>
+  );
+}
+
+export function Callout({
+  kind = "info",
+  title,
+  children,
+}: {
+  kind?: "info" | "warn" | "good" | "bad";
+  title?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={`callout ${kind}`}>
+      {title ? <span className="ttl">{title}</span> : null}
+      {children}
+    </div>
+  );
 }
 
 export function Tabs<T extends string>(props: {
   tabs: Array<[T, string]>;
   value: T;
   onChange: (t: T) => void;
-  sub?: boolean;
+  nav?: boolean;
 }) {
   return (
-    <div className={`tabs${props.sub ? " sub" : ""}`} role="tablist">
+    <nav className={props.nav ? "nav" : "tabs"} role="tablist">
       {props.tabs.map(([id, label]) => (
         <button
           key={id}
@@ -50,7 +114,7 @@ export function Tabs<T extends string>(props: {
           {label}
         </button>
       ))}
-    </div>
+    </nav>
   );
 }
 
@@ -60,9 +124,14 @@ export function Seg<T extends string | number>(props: {
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="seg">
+    <div className="seg" role="group">
       {props.options.map(([v, label]) => (
-        <button key={String(v)} className={props.value === v ? "on" : ""} onClick={() => props.onChange(v)}>
+        <button
+          key={String(v)}
+          className={props.value === v ? "on" : ""}
+          aria-pressed={props.value === v}
+          onClick={() => props.onChange(v)}
+        >
           {label}
         </button>
       ))}
@@ -97,6 +166,7 @@ export function DataTable<R>({
   maxHeight?: number;
   onRowClick?: (r: R) => void;
 }) {
+  if (!rows.length) return <div className="empty">No rows.</div>;
   return (
     <div className="table-wrap" style={maxHeight ? { maxHeight } : undefined}>
       <table className="data">
@@ -111,11 +181,7 @@ export function DataTable<R>({
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr
-              key={i}
-              onClick={onRowClick ? () => onRowClick(r) : undefined}
-              style={onRowClick ? { cursor: "pointer" } : undefined}
-            >
+            <tr key={i} onClick={onRowClick ? () => onRowClick(r) : undefined} className={onRowClick ? "click" : ""}>
               {columns.map((c) => (
                 <td key={c.key} className={c.right ? "r" : ""}>
                   {c.render(r)}
@@ -129,40 +195,66 @@ export function DataTable<R>({
   );
 }
 
+/** A signed number coloured green or red. */
+export function Signed({ value, text }: { value: number | null | undefined; text: string }) {
+  const t = tone(value);
+  return <span className={t === "flat" ? "" : `${t}-t`}>{text}</span>;
+}
+
 export const Spinner = () => <span className="spinner" aria-hidden />;
 
 export function Loading({ what = "Loading" }: { what?: string }) {
   return (
-    <p className="muted">
+    <div className="empty">
       <Spinner />
       {what}…
-    </p>
+    </div>
   );
 }
 
 export function ErrorNote({ error }: { error: unknown }) {
-  return <Callout kind="bad">Could not load: {error instanceof Error ? error.message : String(error)}</Callout>;
+  return (
+    <Callout kind="bad" title="Could not load.">
+      {error instanceof Error ? error.message : String(error)}
+    </Callout>
+  );
 }
 
 const JOB_TEXT: Record<Job["status"], string> = {
   running: "Working…",
   done: "Done.",
   failed: "It failed.",
-  login_needed: "Kite login needed: press 1 · Log in to Kite first.",
+  login_needed: "Kite login needed: press Log in first.",
 };
 
-export function JobNote({ job, error, running }: { job: Job | null; error: string | null; running?: string }) {
-  if (error) return <Callout kind="bad">{error}</Callout>;
+export function JobNote({
+  job,
+  error,
+  running,
+  name,
+}: {
+  job: Job | null;
+  error: string | null;
+  running?: string;
+  name?: string;
+}) {
+  if (error)
+    return (
+      <Callout kind="bad" title={name}>
+        {error}
+      </Callout>
+    );
   if (!job) return null;
   const kind = job.status === "running" ? "info" : job.status === "done" ? "good" : "bad";
   return (
-    <div>
-      <Callout kind={kind}>
+    <div className={`callout ${kind}`} style={{ padding: 0 }}>
+      <div style={{ padding: "8px 12px" }}>
         {job.status === "running" ? <Spinner /> : null}
+        {name ? <span className="ttl">{name}</span> : null}
         {job.status === "running" && running ? running : JOB_TEXT[job.status]}
-      </Callout>
+      </div>
       {job.status !== "running" && job.output ? (
-        <Expander title="Details">
+        <Expander title={<span className="small">Details</span>}>
           <pre className="out">{job.output}</pre>
         </Expander>
       ) : null}

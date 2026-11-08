@@ -2,7 +2,7 @@ import { marked } from "marked";
 import { useEffect, useRef, useState } from "react";
 import { type BuildUp, useFindings, useJob, useLive, useLiveDays, useOi } from "../api";
 import { BU_COLOR, LiveChart, OiBars, useColors } from "../components/charts";
-import { Callout, DataTable, ErrorNote, Expander, JobNote, Loading, Metric, Seg, Tabs } from "../components/ui";
+import { Callout, DataTable, ErrorNote, Expander, JobNote, Loading, Metric, Panel, Seg, Signed, Strip, Tabs } from "../components/ui";
 import { recall, remember } from "../storage";
 import { dayLabel, dayShort, hhmm, lakh, n0, pctSigned, signed0 } from "../format";
 
@@ -14,16 +14,23 @@ const LABEL: Record<BuildUp, string> = {
   neutral: "Neutral",
 };
 
-function BuildUpLegend() {
-  const c = useColors();
-  const col = BU_COLOR(c);
+/** A build-up name with its colour square, used in tables and metrics. */
+function Bu({ k, text }: { k: BuildUp | null | undefined; text?: string }) {
+  const col = BU_COLOR(useColors());
+  if (!k) return <span className="muted">–</span>;
   return (
-    <div className="row small" style={{ gap: 16, marginTop: 4 }}>
+    <span style={{ whiteSpace: "nowrap" }}>
+      <span className="dot" style={{ background: col[k] }} />
+      {text ?? LABEL[k]}
+    </span>
+  );
+}
+
+function BuildUpLegend() {
+  return (
+    <div className="row small muted" style={{ gap: 14 }}>
       {(Object.keys(LABEL) as BuildUp[]).map((k) => (
-        <span key={k}>
-          <span className="dot" style={{ background: col[k] }} />
-          {LABEL[k]}
-        </span>
+        <Bu key={k} k={k} />
       ))}
     </div>
   );
@@ -62,11 +69,12 @@ function Live() {
   }, [tick, auto, isToday, days.data?.market_open, job.running, fetchedAt, d, win]);
 
   const v = live.data;
+  const last = v?.blocks?.length ? v.blocks[v.blocks.length - 1] : null;
   return (
-    <div>
-      <div className="row" style={{ alignItems: "flex-end", gap: 18 }}>
-        <div style={{ minWidth: 220 }}>
-          <div className="muted small">Session</div>
+    <div className="stack" style={{ gap: 12 }}>
+      <div className="row" style={{ gap: 14 }}>
+        <label className="row small" style={{ gap: 6 }}>
+          <span className="label-caps">Session</span>
           <select value={d ?? ""} onChange={(e) => setDay(e.target.value)}>
             {(days.data?.days ?? []).map((x) => (
               <option key={x} value={x}>
@@ -74,110 +82,113 @@ function Live() {
               </option>
             ))}
           </select>
+        </label>
+        <div className="row small" style={{ gap: 6 }}>
+          <span className="label-caps">Block</span>
+          <Seg options={[[15, "15m"], [30, "30m"], [60, "60m"]]} value={win} onChange={setWin} />
         </div>
-        <div>
-          <div className="muted small">Block</div>
-          <Seg options={[[15, "15 min"], [30, "30 min"], [60, "60 min"]]} value={win} onChange={setWin} />
-        </div>
-        <div style={{ width: 200 }}>
-          <button className="btn" disabled={job.running} onClick={() => job.run({ day: d, window: win })}>
-            🔄 Refresh from Kite
-          </button>
-        </div>
+        <button className="btn" disabled={job.running} onClick={() => job.run({ day: d, window: win })}>
+          Refresh from Kite
+        </button>
         <label className="check small" title="Fetches every 5 minutes while the market is open and this page is open">
           <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} />
-          Auto every 5 min (market hours)
+          Auto every 5 min
         </label>
+        {auto && isToday && days.data?.market_open ? <span className="led up" title="Auto refresh is on" /> : null}
+        {v?.fetched_at ? (
+          <span className="small muted mono" style={{ marginLeft: "auto" }}>
+            fetched {dayShort(v.fetched_at)} {hhmm(v.fetched_at)}
+          </span>
+        ) : null}
       </div>
-      <div style={{ marginTop: 8 }}>
-        <JobNote job={job.job} error={job.error} running="Fetching 5-minute candles with OI from Kite (about 20 s)…" />
-      </div>
-      {v?.fetched_at ? <p className="caption">Last fetched {dayShort(v.fetched_at)} {hhmm(v.fetched_at)}</p> : null}
+      <JobNote job={job.job} error={job.error} running="Fetching 5-minute candles with OI from Kite (about 20 s)…" />
 
       {live.isLoading ? <Loading /> : null}
       {v && !v.available ? (
-        <Callout kind="info">
-          Nothing fetched for this session yet. In market hours press <b>Refresh from Kite</b> (or turn on <b>Auto</b>).
-          Each fetch also saves the day for later study.
-        </Callout>
+        <Panel>
+          <div className="empty">
+            Nothing fetched for this session yet. In market hours press <b>Refresh from Kite</b> (or turn on <b>Auto</b>).
+            Each fetch also saves the day for later study.
+          </div>
+        </Panel>
       ) : null}
       {v?.available ? (
         <>
-          <div className="grid g5" style={{ gridTemplateColumns: "1.4fr 1.4fr 0.8fr 1.4fr", marginTop: 8 }}>
+          <Strip>
             {v.so_far ? (
-              <Metric label={`Futures so far (${hhmm(v.so_far.as_of)})`} value={v.so_far.label} sub={`price ${pctSigned(v.so_far.price_pct)}, OI ${pctSigned(v.so_far.oi_pct)} (live feed)`} />
+              <Metric
+                text
+                label={`Futures so far · ${hhmm(v.so_far.as_of)}`}
+                value={<Bu k={v.so_far.build_up} text={v.so_far.label} />}
+                sub={`price ${pctSigned(v.so_far.price_pct)} · OI ${pctSigned(v.so_far.oi_pct)}`}
+              />
             ) : (
               <div />
             )}
-            {v.blocks?.length ? (
-              (() => {
-                const b = v.blocks[v.blocks.length - 1];
-                return (
-                  <Metric
-                    label={`Last block (${hhmm(b.start)})`}
-                    value={b.label}
-                    sub={`price ${pctSigned(b.price_pct)}, OI ${pctSigned(b.oi_pct)}${b.complete ? "" : ", still open"}`}
-                  />
-                );
-              })()
+            {last ? (
+              <Metric
+                text
+                label={`Last block · ${hhmm(last.start)}${last.complete ? "" : " (open)"}`}
+                value={<Bu k={last.build_up} text={last.label} />}
+                sub={`price ${pctSigned(last.price_pct)} · OI ${pctSigned(last.oi_pct)}`}
+              />
             ) : (
               <div />
             )}
-            {v.agreement ? <Metric label="Banks with the index" value={`${v.agreement[0]} of ${v.agreement[1]}`} sub="today's direction" /> : <div />}
+            {v.agreement ? (
+              <Metric label="Banks with index" value={`${v.agreement[0]}/${v.agreement[1]}`} sub="today's direction" />
+            ) : (
+              <div />
+            )}
             <Metric
-              label="Official (NSE, evening)"
-              value={v.official ? v.official.label : "not yet"}
+              text
+              label="Official · NSE evening"
+              value={v.official ? <Bu k={v.official.build_up} text={v.official.label} /> : <span className="muted">not yet</span>}
               sub={v.official ? `futures OI ${pctSigned(v.official.fut_oi_pct, 1)}, all months` : "published after the close"}
             />
-          </div>
-          <div className="section">
+          </Strip>
+          <Panel title="Near-month futures · price and OI change per block" right={<BuildUpLegend />}>
             <LiveChart price={v.price ?? []} blocks={v.blocks ?? []} />
-            <BuildUpLegend />
             <p className="caption">
-              Bars: change in near-month futures OI in each block. Green = price up, orange = price down; dark = new
-              positions (build-up), light = positions closing (covering / unwinding). Live-feed OI can differ from the
-              official end-of-day figure: read the blocks as the flow within the day.
+              Bright = new positions (build-up), faded = positions closing (covering / unwinding). Live-feed OI can differ
+              from the official end-of-day figure: read the blocks as the flow within the day.
             </p>
-          </div>
+          </Panel>
           {v.flow?.length && v.so_far ? (
-            <div className="grid g2 section">
-              <div>
-                <div className="chart-title">Option OI added in the last {win} min</div>
+            <div className="grid g2">
+              <Panel title={`Option OI added · last ${win} min`}>
                 <OiBars rows={v.flow} spot={v.so_far.close} keys={["call_win", "put_win"]} />
-              </div>
-              <div>
-                <div className="chart-title">Option OI added since the previous close</div>
+              </Panel>
+              <Panel title="Option OI added · since previous close">
                 <OiBars rows={v.flow} spot={v.so_far.close} keys={["call_day", "put_day"]} />
-              </div>
+              </Panel>
             </div>
           ) : null}
-          <div className="grid section" style={{ gridTemplateColumns: "minmax(0,3fr) minmax(0,2fr)" }}>
-            <div>
-              <div className="chart-title">{win}-minute blocks</div>
+          <div className="grid g-plan">
+            <Panel title={`${win}-minute blocks`} flush>
               <DataTable
                 maxHeight={380}
                 rows={[...(v.blocks ?? [])].reverse()}
                 columns={[
-                  { key: "b", label: "Block", render: (r) => hhmm(r.start) + (r.complete ? "" : " …") },
+                  { key: "b", label: "Block", render: (r) => <span className="mono">{hhmm(r.start) + (r.complete ? "" : " …")}</span> },
                   { key: "c", label: "Close", right: true, render: (r) => n0(r.close) },
-                  { key: "p", label: "Price %", right: true, render: (r) => pctSigned(r.price_pct) },
-                  { key: "o", label: "OI change", right: true, render: (r) => signed0(r.oi_change) },
-                  { key: "u", label: "Build-up", render: (r) => r.label },
+                  { key: "p", label: "Price %", right: true, render: (r) => <Signed value={r.price_pct} text={pctSigned(r.price_pct)} /> },
+                  { key: "o", label: "OI chg", right: true, render: (r) => <Signed value={r.oi_change} text={signed0(r.oi_change)} /> },
+                  { key: "u", label: "Build-up", render: (r) => <Bu k={r.build_up} text={r.label} /> },
                 ]}
               />
-            </div>
-            <div>
-              <div className="chart-title">Bank futures</div>
+            </Panel>
+            <Panel title="Bank futures" flush>
               <DataTable
                 rows={v.banks ?? []}
                 columns={[
                   { key: "n", label: "Name", render: (r) => (r.is_index ? <b>{r.name}</b> : r.name) },
-                  { key: "p", label: "Today", right: true, render: (r) => pctSigned(r.price_pct) },
-                  { key: "t", label: "Build-up today", render: (r) => r.label },
-                  { key: "w", label: `Last ${win} min`, render: (r) => r.win_label },
+                  { key: "p", label: "Today", right: true, render: (r) => <Signed value={r.price_pct} text={pctSigned(r.price_pct)} /> },
+                  { key: "t", label: "Build-up today", render: (r) => <Bu k={r.build_up} text={r.label} /> },
+                  { key: "w", label: `Last ${win}m`, render: (r) => <Bu k={r.win_build_up} text={r.win_label} /> },
                 ]}
               />
-            </div>
+            </Panel>
           </div>
           <p className="caption">
             Not tested as a predictor yet: Kite keeps no intraday OI for expired contracts, so there is no past to test on.
@@ -197,63 +208,68 @@ function EndOfDay({ day }: { day: string }) {
   const r = q.data!;
   if (!r.available)
     return (
-      <Callout kind="info">
-        No open-interest data for this day yet. Press <b>2 · Update data</b> (it also reads NSE's daily F&O file, published
-        in the evening).
-      </Callout>
+      <Panel>
+        <div className="empty">
+          No open-interest data for this day yet. Press <b>Update data</b> (it also reads NSE's daily F&O file, published in
+          the evening).
+        </div>
+      </Panel>
     );
+  const z = r.pcr_z;
   return (
-    <div>
-      <p className="caption">
-        From NSE's end-of-day F&O file. Options of the {dayShort(r.expiry)} expiry ({r.days_to_expiry} days), the nearest
-        one still alive tomorrow. OI is in lakh units (contracts × lot size).
+    <div className="stack" style={{ gap: 12 }}>
+      <p className="caption" style={{ margin: 0 }}>
+        NSE end-of-day F&O file · options of the <span className="mono">{dayShort(r.expiry)}</span> expiry (
+        {r.days_to_expiry} days), the nearest one still alive tomorrow · OI in lakh units (contracts × lot size)
       </p>
-      <div className="grid g5" style={{ gridTemplateColumns: "1.5fr 1fr 1fr 1fr 1fr" }}>
-        <Metric label="Futures build-up" value={r.build_up_label} sub={r.price_pct != null ? `price ${pctSigned(r.price_pct)}, futures OI ${pctSigned(r.fut_oi_pct, 1)}` : ""} />
+      <Strip cols="1.5fr 1fr 1fr 1fr 1fr">
+        <Metric
+          text
+          label="Futures build-up"
+          value={<Bu k={r.build_up} text={r.build_up_label} />}
+          sub={r.price_pct != null ? `price ${pctSigned(r.price_pct)} · fut OI ${pctSigned(r.fut_oi_pct, 1)}` : ""}
+        />
         <Metric label="Call wall" value={n0(r.call_wall?.strike)} sub={`most call OI above · ${lakh(r.call_wall?.value)}`} />
         <Metric label="Put wall" value={n0(r.put_wall?.strike)} sub={`most put OI below · ${lakh(r.put_wall?.value)}`} />
         <Metric
           label="PCR"
           value={r.pcr?.toFixed(2) ?? "–"}
-          delta={r.pcr_z != null ? `z ${r.pcr_z > 0 ? "+" : ""}${r.pcr_z.toFixed(1)} vs 60 days` : null}
-          sub="put OI / call OI"
+          delta={z != null ? `z ${z > 0 ? "+" : ""}${z.toFixed(1)}` : null}
+          tone={z != null && z >= 0.9 ? "up" : "flat"}
+          sub="vs 60 days"
         />
         <Metric label="Max pain" value={n0(r.max_pain)} sub="least value to option buyers" />
-      </div>
-      <p style={{ marginTop: 12 }}>
-        <b>{r.build_up_label}:</b> {r.meaning}
-      </p>
+      </Strip>
+      <Callout kind="info" title={`${r.build_up_label}:`}>
+        {r.meaning}
+      </Callout>
       {r.high_pcr_up_day ? (
-        <Callout kind="good">
-          📐 <b>High PCR on an up day</b> (z {r.pcr_z! > 0 ? "+" : ""}
-          {r.pcr_z!.toFixed(1)}). In 2016–2026 the next day was up about 60% of the time (other up days 52%), average
-          +0.25%. A small lean for tomorrow, not a signal.
+        <Callout kind="good" title={`High PCR on an up day (z ${z! > 0 ? "+" : ""}${z!.toFixed(1)}).`}>
+          In 2016–2026 the next day was up about 60% of the time (other up days 52%), average +0.25%. A small lean for
+          tomorrow, not a signal.
         </Callout>
       ) : null}
-      <div className="grid g2 section">
-        <div>
-          <div className="chart-title">Open interest by strike</div>
+      <div className="grid g2">
+        <Panel title="Open interest by strike">
           <OiBars rows={r.chain ?? []} spot={r.spot!} keys={["call_oi", "put_oi"]} />
-        </div>
-        <div>
-          <div className="chart-title">Change in OI today</div>
+        </Panel>
+        <Panel title="Change in OI today">
           <OiBars rows={r.chain ?? []} spot={r.spot!} keys={["call_chg", "put_chg"]} />
-        </div>
+        </Panel>
       </div>
-      <p className="caption">
-        Big call OI above the price = call writers who want it to stay below. Big put OI below = put writers who want it
-        to stay above. Big OI on the wrong side (calls below, puts above) = writers who are losing and may have to cover.
+      <p className="caption" style={{ margin: 0 }}>
+        Big call OI above the price = call writers who want it to stay below. Big put OI below = put writers who want it to
+        stay above. Big OI on the wrong side = writers who are losing and may have to cover.
       </p>
-      <div className="section">
-        <h3>Last days</h3>
+      <Panel title="Last days" flush>
         <DataTable
           rows={r.history ?? []}
           columns={[
-            { key: "d", label: "Day", render: (x) => dayShort(x.day) },
+            { key: "d", label: "Day", render: (x) => <span className="mono">{dayShort(x.day)}</span> },
             { key: "c", label: "Close", right: true, render: (x) => n0(x.spot) },
-            { key: "p", label: "Change %", right: true, render: (x) => pctSigned(x.price_pct) },
-            { key: "o", label: "Futures OI %", right: true, render: (x) => pctSigned(x.fut_oi_pct, 1) },
-            { key: "b", label: "Build-up", render: (x) => (x.build_up ? LABEL[x.build_up] : "–") },
+            { key: "p", label: "Chg %", right: true, render: (x) => <Signed value={x.price_pct} text={pctSigned(x.price_pct)} /> },
+            { key: "o", label: "Fut OI %", right: true, render: (x) => <Signed value={x.fut_oi_pct} text={pctSigned(x.fut_oi_pct, 1)} /> },
+            { key: "b", label: "Build-up", render: (x) => <Bu k={x.build_up} /> },
             { key: "pw", label: "Put wall", right: true, render: (x) => n0(x.put_wall) },
             { key: "cw", label: "Call wall", right: true, render: (x) => n0(x.call_wall) },
             { key: "pcr", label: "PCR", right: true, render: (x) => x.pcr?.toFixed(2) ?? "–" },
@@ -261,12 +277,16 @@ function EndOfDay({ day }: { day: string }) {
             { key: "mp", label: "Max pain", right: true, render: (x) => n0(x.max_pain) },
           ]}
         />
-      </div>
-      <Callout kind="warn">🔬 {r.verdict}</Callout>
+      </Panel>
+      <Callout kind="warn" title="What the study found:">
+        {r.verdict}
+      </Callout>
       {f.data?.markdown ? (
-        <Expander title="The full study (11 years of NSE data)">
-          <div className="md" dangerouslySetInnerHTML={{ __html: marked.parse(f.data.markdown, { async: false }) as string }} />
-        </Expander>
+        <div className="expanders">
+          <Expander title="The full study (11 years of NSE data)">
+            <div className="md" dangerouslySetInnerHTML={{ __html: marked.parse(f.data.markdown, { async: false }) as string }} />
+          </Expander>
+        </div>
       ) : null}
     </div>
   );
@@ -278,10 +298,9 @@ export function OiTab({ day }: { day: string }) {
   return (
     <div>
       <Tabs
-        sub
         tabs={[
-          ["live", "⚡ Live today (Kite)"],
-          ["eod", "🌙 End of day (NSE)"],
+          ["live", "Live today · Kite"],
+          ["eod", "End of day · NSE"],
         ]}
         value={sub}
         onChange={setSub}

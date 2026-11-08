@@ -33,10 +33,16 @@ export const hhmm = (s: string | null | undefined) => {
 
 export const OPEN_LABEL: Record<string, string> = { gap_up: "Gap up", flat: "Flat open", gap_down: "Gap down" };
 export const OUTCOME_TEXT: Record<string, string> = {
-  target: "🎯 Target hit",
-  stop: "🛑 Stopped out",
-  time: "⏱ Closed at 15:15",
-  no_fill: "⏸ Entry never reached",
-  no_trade: "⏸ No trade",
+  target: "Target hit",
+  stop: "Stopped out",
+  time: "Closed at 15:15",
+  no_fill: "Entry never reached",
+  no_trade: "No trade",
 };
-export const BIAS_TEXT: Record<string, string> = { bullish: "🟢 Bullish", bearish: "🔴 Bearish", neutral: "⚪ Neutral" };
+export const OUTCOME_KIND: Record<string, "up" | "down" | "amber" | undefined> = {
+  target: "up",
+  stop: "down",
+  time: "amber",
+};
+export const BIAS_TEXT: Record<string, string> = { bullish: "Bullish", bearish: "Bearish", neutral: "Neutral" };
+export const BIAS_KIND: Record<string, "up" | "down" | undefined> = { bullish: "up", bearish: "down" };

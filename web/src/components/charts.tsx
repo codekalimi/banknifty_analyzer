@@ -108,10 +108,12 @@ function EChart({ option, height }: { option: EChartsCoreOption; height: number 
     };
   }, []);
   useEffect(() => {
-    inst.current?.setOption(option, true);
+    inst.current?.setOption({ textStyle: { fontFamily: MONO }, backgroundColor: "transparent", ...option }, true);
   }, [option]);
   return <div ref={el} style={{ width: "100%", height }} />;
 }
+
+const MONO = 'ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace';
 
 const axisCommon = (c: Colors) => ({
   axisLine: { lineStyle: { color: c.border } },
@@ -124,7 +126,8 @@ const tooltipCommon = (c: Colors) => ({
   backgroundColor: c.surface,
   borderColor: c.border,
   textStyle: { color: c.ink, fontSize: 12 },
-  extraCssText: "box-shadow: 0 4px 14px rgba(0,0,0,.12); border-radius: 8px;",
+  padding: [6, 10],
+  extraCssText: "box-shadow: 0 6px 18px rgba(0,0,0,.25); border-radius: 4px;",
 });
 
 const two = (x: number) => String(x).padStart(2, "0");
@@ -169,10 +172,10 @@ export function CandleChart(props: { bars: Bar[]; lines?: HLine[]; markers?: Mar
       .filter(Boolean);
     return {
       animation: false,
-      grid: { left: 8, right: 16, top: 16, bottom: 28, containLabel: true },
+      grid: { left: 8, right: 8, top: 16, bottom: 28, containLabel: true },
       tooltip: {
         trigger: "axis",
-        axisPointer: { type: "cross", label: { backgroundColor: c.ink2 } },
+        axisPointer: { type: "cross", lineStyle: { color: c.muted, type: "dashed" }, label: { backgroundColor: c.blue, fontFamily: MONO } },
         ...tooltipCommon(c),
         formatter: (ps: Array<{ seriesType: string; dataIndex: number }>) => {
           const p = ps.find((x) => x.seriesType === "candlestick");
@@ -184,7 +187,7 @@ export function CandleChart(props: { bars: Bar[]; lines?: HLine[]; markers?: Mar
       xAxis: { type: "category", data: cats, boundaryGap: true, ...axisCommon(c), splitLine: { show: false } },
       yAxis: {
         scale: true,
-        position: "left",
+        position: "right",
         ...axisCommon(c),
         min: Math.floor(Math.min(lo, ...lines.map((l) => l.price)) - (hi - lo) * 0.03),
         max: Math.ceil(Math.max(hi, ...lines.map((l) => l.price)) + (hi - lo) * 0.03),
@@ -210,7 +213,7 @@ export function CandleChart(props: { bars: Bar[]; lines?: HLine[]; markers?: Mar
           data: markerData,
           symbolSize: 13,
           itemStyle: { color: c.blue, borderColor: c.surface, borderWidth: 2 },
-          label: { show: true, position: "left", formatter: "{b}", color: c.ink, fontSize: 11 },
+          label: { show: true, position: "right", distance: 8, formatter: "{b}", color: c.ink, fontSize: 11, backgroundColor: c.surface, padding: [1, 4] },
           tooltip: { show: false },
         },
       ],
@@ -358,7 +361,8 @@ export function CumChart({ series, height = 340 }: { series: Array<{ name: strin
         data: s.points.map(([d, v]) => [parseLocal(d).getTime(), v]),
         lineStyle: { width: 2, color: s.color === "blue" ? c.blue : c.grey },
         itemStyle: { color: s.color === "blue" ? c.blue : c.grey, borderColor: c.surface, borderWidth: 2 },
-        symbolSize: 8,
+        showSymbol: s.points.length <= 20,
+        symbolSize: 6,
         endLabel: {
           show: true,
           color: c.ink2,

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { type DayView, useDayBars } from "../api";
 import { CandleChart, ROLE_COLOR, useColors } from "../components/charts";
 import { PlanCards } from "../components/plan";
-import { Loading } from "../components/ui";
+import { Loading, Panel } from "../components/ui";
 import { n0 } from "../format";
 
 export function ChartTab({ day }: { day: DayView }) {
@@ -17,61 +17,84 @@ export function ChartTab({ day }: { day: DayView }) {
       })),
     [day.ai, c],
   );
-  if (!q.data) return <Loading />;
   return (
-    <div>
-      <CandleChart bars={q.data.bars} lines={lines} multiDay height={560} />
-      <p className="caption">
-        {day.ai
-          ? "Last 3 sessions, 5-minute candles. Dotted lines are the Claude plan's key levels (green support/target, orange resistance, blue operator, grey gaps and invalidation)."
-          : "Last 3 sessions, 5-minute candles. Make the Claude plan to see its levels here."}
-      </p>
-    </div>
+    <Panel
+      title="BANKNIFTY · 5 min · last 3 sessions"
+      right={<span className="small muted">{day.ai ? "Dotted lines: Claude plan key levels" : "Make the Claude plan to see its levels here"}</span>}
+    >
+      {q.data ? <CandleChart bars={q.data.bars} lines={lines} multiDay height={580} /> : <Loading />}
+      {day.ai ? (
+        <p className="caption">Green = support / target · red = resistance · blue = operator · grey = gaps and invalidation.</p>
+      ) : null}
+    </Panel>
   );
 }
 
 export function RulesTab({ day }: { day: DayView }) {
   return (
-    <div>
-      <p className="caption">The mechanical plan from the rules engine. Free, made instantly, same format as Claude's.</p>
-      <PlanCards plan={day.rules} />
-      <p>
-        <b>Why:</b> {day.rules.reasoning}
+    <div className="stack" style={{ gap: 12 }}>
+      <p className="muted" style={{ margin: 0 }}>
+        The mechanical plan from the rules engine. Free, made instantly, same format as Claude's.
       </p>
+      <PlanCards plan={day.rules} />
+      <Panel title="Why">
+        <p style={{ margin: 0 }}>{day.rules.reasoning}</p>
+      </Panel>
     </div>
   );
 }
 
 export function HelpTab() {
   return (
-    <div style={{ maxWidth: 820 }}>
-      <p>
-        <a className="btn inline" href="/api/book" download>
-          📘 Download my data-study book (PDF)
+    <div className="grid g-side" style={{ alignItems: "start" }}>
+      <Panel title="Daily routine">
+        <div className="prose">
+          <ol style={{ marginTop: 0 }}>
+            <li>
+              After 06:00 press <b>1 Log in to Kite</b> (top right) and log in on the page that opens.
+            </li>
+            <li>
+              After 15:30 press <b>2 Update data</b> (candles from Kite, then NSE's open-interest file).
+            </li>
+            <li>
+              Open <b>Claude plan</b>, tick the box and press <b>Make the Claude plan</b>.
+            </li>
+            <li>Before the open: check which opening happened (gap up, flat or gap down) and read that card.</li>
+            <li>
+              During the day: <b>Open interest → Live today</b> with <b>Auto</b> on refreshes the build-up every 5 minutes.
+            </li>
+            <li>
+              Next evening, after <b>Update data</b>, open <b>Plan vs market</b> and <b>Track record</b>.
+            </li>
+          </ol>
+          <h3>Reading the plan</h3>
+          <ul>
+            <li>
+              <b>Flat open</b> means the first price is within the band on the card. Above it is a gap up, below it a gap
+              down.
+            </li>
+            <li>
+              <b>Opening range</b> plans wait for the first 30 minutes, then trade the break of that range.
+            </li>
+            <li>
+              <b>Book a little before the target.</b> Stops are placed beyond the usual stop-hunt depth (about 50–100 pts).
+            </li>
+          </ul>
+          <h3>If something fails</h3>
+          <p>
+            The terminal still works: <code>uv run bna doctor</code> checks everything. After code changes, restart this
+            page (Ctrl+C in its terminal, then <code>uv run bna web</code>).
+          </p>
+        </div>
+      </Panel>
+      <Panel title="Study book">
+        <p className="muted" style={{ marginTop: 0 }}>
+          The 11-year data study behind the rules, as a PDF.
+        </p>
+        <a className="btn block" href="/api/book" download>
+          Download the PDF
         </a>
-      </p>
-      <h3 style={{ marginTop: 18 }}>Daily routine (after 15:30)</h3>
-      <ol>
-        <li>Press <b>1 · Log in to Kite</b> and log in on the page that opens (once a day, after 06:00).</li>
-        <li>Press <b>2 · Update data</b> (candles from Kite, then NSE's open-interest file).</li>
-        <li>Open <b>Claude plan</b>, tick the box and press <b>Make the Claude plan</b>.</li>
-        <li>Before the open: check which opening happened (gap up, flat or gap down) and read that card.</li>
-        <li>
-          During the day: <b>Open interest → Live today</b> with <b>Auto</b> on refreshes the build-up every 5 minutes.
-        </li>
-        <li>Next evening, after <b>Update data</b>, open <b>Plan vs market</b> and <b>Track record</b>.</li>
-      </ol>
-      <h3>Reading the plan</h3>
-      <ul>
-        <li><b>Flat open</b> means the first price is within the band on the card. Above it is a gap up, below it a gap down.</li>
-        <li><b>Opening range</b> plans wait for the first 30 minutes, then trade the break of that range.</li>
-        <li><b>Book a little before the target.</b> Stops are placed beyond the usual stop-hunt depth (about 50–100 pts).</li>
-      </ul>
-      <h3>If something fails</h3>
-      <p>
-        The terminal still works: <code>uv run bna doctor</code> checks everything. After code changes, restart this page
-        (Ctrl+C in its terminal, then <code>uv run bna web</code>).
-      </p>
+      </Panel>
     </div>
   );
 }

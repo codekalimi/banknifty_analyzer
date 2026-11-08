@@ -1,24 +1,23 @@
 import { useMemo, useState } from "react";
 import { type ReviewRow, type Summary, useRecord } from "../api";
 import { CumChart } from "../components/charts";
-import { Card, DataTable, ErrorNote, Loading, Metric, Seg } from "../components/ui";
-import { OPEN_LABEL, OUTCOME_TEXT, dayShort, n0, pct0, signed0, signed2 } from "../format";
+import { DataTable, ErrorNote, Loading, Metric, Panel, Seg, Signed, Strip, Tag, tone } from "../components/ui";
+import { BIAS_KIND, BIAS_TEXT, OPEN_LABEL, OUTCOME_KIND, OUTCOME_TEXT, dayShort, n0, pct0, signed0, signed2 } from "../format";
 
 function Kpis({ k, title }: { k: Summary; title: string }) {
   return (
-    <Card>
-      <b>{title}</b>
-      <div className="grid g2" style={{ marginTop: 8, gap: 10 }}>
+    <Panel title={title} flush>
+      <Strip cols="repeat(4, minmax(0, 1fr))">
         <Metric compact label="Trades" value={k.trades} sub={`of ${k.days} days`} />
-        <Metric compact label="Total points" value={signed0(k.total_points)} />
+        <Metric compact label="Points" value={signed0(k.total_points)} valueTone={tone(k.total_points)} />
         <Metric compact label="Win rate" value={pct0(k.win_rate)} />
         <Metric compact label="Bias right" value={pct0(k.bias_hit)} />
-      </div>
-      <p className="caption">
-        Targets {k.targets} · stops {k.stops} · avg R {k.avg_r == null ? "–" : signed2(k.avg_r)} · profit factor{" "}
+      </Strip>
+      <div className="small muted mono" style={{ padding: "8px 12px", borderTop: "1px solid var(--border)" }}>
+        TGT {k.targets} · SL {k.stops} · avg R {k.avg_r == null ? "–" : signed2(k.avg_r)} · PF{" "}
         {k.profit_factor == null ? "–" : k.profit_factor.toFixed(2)}
-      </p>
-    </Card>
+      </div>
+    </Panel>
   );
 }
 
@@ -38,58 +37,56 @@ export function RecordTab({ onPickDay }: { onPickDay: (d: string) => void }) {
   }, [q.data]);
 
   return (
-    <div>
+    <div className="stack" style={{ gap: 12 }}>
       <div className="row">
-        <span className="muted small">Rules plan history</span>
-        <Seg options={[[30, "30 days"], [60, "60 days"], [120, "120 days"], [250, "250 days"]]} value={days} onChange={setDays} />
+        <span className="label-caps">Rules plan history</span>
+        <Seg options={[[30, "30D"], [60, "60D"], [120, "120D"], [250, "250D"]]} value={days} onChange={setDays} />
+        <span className="caption" style={{ margin: "0 0 0 auto" }}>
+          Played on the next day's 5-minute candles with conservative fills and costs. Judge after 50+ days.
+        </span>
       </div>
       {q.isLoading ? <Loading what="Replaying past plans" /> : null}
       {q.error ? <ErrorNote error={q.error} /> : null}
       {q.data ? (
         <>
-          <div className="grid g3" style={{ marginTop: 14 }}>
-            <Kpis k={q.data.summary.ai} title="🧠 Claude plans" />
-            <Kpis k={q.data.summary.rules_same} title="⚙️ Rules, same days as Claude" />
-            <Kpis k={q.data.summary.rules} title={`⚙️ Rules, last ${days} days`} />
+          <div className="grid g3">
+            <Kpis k={q.data.summary.ai} title="Claude plans" />
+            <Kpis k={q.data.summary.rules_same} title="Rules · same days as Claude" />
+            <Kpis k={q.data.summary.rules} title={`Rules · last ${days} days`} />
           </div>
-          <p className="caption">
-            Plans are played on the next day's 5-minute candles with conservative fills and costs, the same way as the
-            backtests. Only finished sessions count. Few days = mostly luck: judge after 50+ days.
-          </p>
           {series.length ? (
-            <div className="section">
-              <h3>Cumulative points</h3>
+            <Panel title="Cumulative points">
               <CumChart series={series} />
-            </div>
+            </Panel>
           ) : null}
-          <div className="section">
-            <h3>Every reviewed day</h3>
-            <p className="caption">Click a row to open that day's plan and review.</p>
-            <div>
-              <DataTable
-                rows={q.data.rows}
-                onRowClick={(r) => onPickDay(r.made_on)}
-                maxHeight={520}
-                columns={[
-                  { key: "d", label: "For day", render: (r) => dayShort(r.for_day) },
-                  { key: "p", label: "Plan", render: (r) => (r.source === "ai" ? "🧠 Claude" : "⚙️ Rules") },
-                  { key: "b", label: "Bias", render: (r) => r.bias },
-                  { key: "br", label: "Bias right", render: (r) => (r.bias_right == null ? "–" : r.bias_right ? "✅" : "❌") },
-                  { key: "o", label: "Opening", render: (r) => OPEN_LABEL[r.open_type] },
-                  { key: "a", label: "Action", render: (r) => r.planned_action.toUpperCase() },
-                  { key: "res", label: "Result", render: (r) => OUTCOME_TEXT[r.outcome] },
-                  { key: "pts", label: "Points", right: true, render: (r) => (traded(r) ? signed0(r.points) : "") },
-                  { key: "r", label: "R", right: true, render: (r) => (traded(r) ? signed2(r.r) : "") },
-                  { key: "ch", label: "Day change", right: true, render: (r) => signed0(r.change) },
-                  { key: "rg", label: "Range", right: true, render: (r) => n0(r.range) },
-                  { key: "f", label: "", render: (r) => (r.complete ? "" : "in progress") },
-                ]}
-              />
-            </div>
-          </div>
+          <Panel title="Every reviewed day" right={<span className="small muted">Click a row to open that day</span>} flush>
+            <DataTable
+              rows={q.data.rows}
+              onRowClick={(r) => onPickDay(r.made_on)}
+              maxHeight={520}
+              columns={[
+                { key: "d", label: "For day", render: (r) => <span className="mono">{dayShort(r.for_day)}</span> },
+                { key: "p", label: "Plan", render: (r) => (r.source === "ai" ? <Tag kind="blue">CLAUDE</Tag> : <Tag>RULES</Tag>) },
+                { key: "b", label: "Bias", render: (r) => <span className={BIAS_KIND[r.bias] ? `${BIAS_KIND[r.bias]}-t` : ""}>{BIAS_TEXT[r.bias]}</span> },
+                {
+                  key: "br",
+                  label: "Bias right",
+                  render: (r) => (r.bias_right == null ? <span className="muted">–</span> : r.bias_right ? <span className="up-t">Yes</span> : <span className="down-t">No</span>),
+                },
+                { key: "o", label: "Opening", render: (r) => OPEN_LABEL[r.open_type] },
+                { key: "a", label: "Action", render: (r) => r.planned_action.toUpperCase() },
+                { key: "res", label: "Result", render: (r) => (OUTCOME_KIND[r.outcome] ? <Tag kind={OUTCOME_KIND[r.outcome]}>{OUTCOME_TEXT[r.outcome]}</Tag> : <span className="muted">{OUTCOME_TEXT[r.outcome]}</span>) },
+                { key: "pts", label: "Points", right: true, render: (r) => (traded(r) ? <Signed value={r.points} text={signed0(r.points)} /> : "") },
+                { key: "r", label: "R", right: true, render: (r) => (traded(r) ? <Signed value={r.r} text={signed2(r.r)} /> : "") },
+                { key: "ch", label: "Day chg", right: true, render: (r) => <Signed value={r.change} text={signed0(r.change)} /> },
+                { key: "rg", label: "Range", right: true, render: (r) => n0(r.range) },
+                { key: "f", label: "", render: (r) => (r.complete ? "" : <Tag kind="amber">LIVE</Tag>) },
+              ]}
+            />
+          </Panel>
           {q.data.pending.length ? (
-            <p>
-              <b>Claude plans waiting for their session:</b> {q.data.pending.map(dayShort).join(", ")}
+            <p className="muted small">
+              Claude plans waiting for their session: <span className="mono">{q.data.pending.map(dayShort).join(", ")}</span>
             </p>
           ) : null}
         </>

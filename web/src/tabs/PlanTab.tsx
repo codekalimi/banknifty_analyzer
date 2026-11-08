@@ -1,83 +1,93 @@
 import { useState } from "react";
 import { type DayView, useJob } from "../api";
 import { PlanCards } from "../components/plan";
-import { Callout, Card, DataTable, Expander, JobNote } from "../components/ui";
+import { Callout, DataTable, Expander, JobNote, Panel, Tag } from "../components/ui";
 import { n0 } from "../format";
+
+const ROLE_KIND: Record<string, "up" | "down" | "blue" | undefined> = {
+  support: "up",
+  target: "up",
+  resistance: "down",
+  operator: "blue",
+};
 
 export function PlanTab({ day }: { day: DayView }) {
   const [sure, setSure] = useState(false);
   const job = useJob("plan");
   const ai = day.ai;
   return (
-    <div>
+    <div className="stack" style={{ gap: 12 }}>
       <div className="grid g-plan">
-        <div>
-          <b>From my 11-year data study</b>
-          <ul>
+        <Panel title="From the 11-year data study">
+          <ul style={{ margin: 0 }}>
             {day.notes.map((n) => (
               <li key={n}>{n}</li>
             ))}
           </ul>
-        </div>
-        <Card>
-          <b>Ask Claude for this plan</b>
-          <p className="caption">
-            Costs about $0.40–0.90 per plan (it reads all the lessons each time). If the monthly budget is used up, you
-            get the free rules plan instead.
+        </Panel>
+        <Panel title="Ask Claude for this plan" right={<span className="mono small muted">~$0.40–0.90</span>}>
+          <p className="muted small" style={{ marginTop: 0 }}>
+            It reads all the lessons each time. If the monthly budget is used up, you get the free rules plan instead.
           </p>
-          <label className="check" style={{ margin: "10px 0" }}>
-            <input type="checkbox" checked={sure} onChange={(e) => setSure(e.target.checked)} />
-            Yes, spend for one plan
-          </label>
-          <button
-            className="btn primary"
-            disabled={!sure || job.running}
-            onClick={() => {
-              setSure(false);
-              job.run({ day: day.made_on });
-            }}
-          >
-            {ai ? "Make a new Claude plan" : "Make the Claude plan"}
-          </button>
+          <div className="row" style={{ justifyContent: "space-between" }}>
+            <label className="check">
+              <input type="checkbox" checked={sure} onChange={(e) => setSure(e.target.checked)} />
+              Yes, spend for one plan
+            </label>
+            <button
+              className="btn primary"
+              disabled={!sure || job.running}
+              onClick={() => {
+                setSure(false);
+                job.run({ day: day.made_on });
+              }}
+            >
+              {ai ? "Make a new Claude plan" : "Make the Claude plan"}
+            </button>
+          </div>
           <JobNote job={job.job} error={job.error} running="The analyst is reading the chart (about 1–3 minutes)…" />
-        </Card>
+        </Panel>
       </div>
 
       {!ai ? (
-        <Callout kind="info">No Claude plan yet for this day. Tick the box and press the button.</Callout>
+        <Panel>
+          <div className="empty">No Claude plan yet for this day. Tick the box and press the button.</div>
+        </Panel>
       ) : (
-        <div className="section">
+        <>
           {ai.note ? <Callout kind="warn">{ai.note}</Callout> : null}
           <PlanCards plan={ai} />
-          {ai.answers ? (
-            <div className="section">
-              <h3>The 7 operator questions</h3>
-              {Object.entries(ai.answers).map(([k, v]) => (
-                <Expander key={k} title={k.replace(/_/g, " ").replace(/^./, (x) => x.toUpperCase())}>
-                  <p>{v}</p>
-                </Expander>
-              ))}
+          <div className="grid g-plan">
+            <div className="stack" style={{ gap: 12 }}>
+              <Panel title="Teacher's explanation">
+                <p style={{ margin: 0 }}>{ai.reasoning}</p>
+              </Panel>
+              {ai.answers ? (
+                <Panel title="The 7 operator questions" flush>
+                  {Object.entries(ai.answers).map(([k, v]) => (
+                    <Expander key={k} title={k.replace(/_/g, " ").replace(/^./, (x) => x.toUpperCase())}>
+                      <p style={{ margin: 0 }}>{v}</p>
+                    </Expander>
+                  ))}
+                </Panel>
+              ) : null}
             </div>
-          ) : null}
-          <div className="section">
-            <h3>Teacher's explanation</h3>
-            <p>{ai.reasoning}</p>
-            <Expander title="Key levels">
+            <Panel title="Key levels" flush>
               <DataTable
                 rows={[...ai.key_levels].sort((a, b) => b.price - a.price)}
                 columns={[
                   { key: "p", label: "Price", right: true, render: (r) => n0(r.price) },
-                  { key: "r", label: "Role", render: (r) => r.role },
+                  { key: "r", label: "Role", render: (r) => <Tag kind={ROLE_KIND[r.role]}>{r.role.toUpperCase()}</Tag> },
                   { key: "n", label: "Note", render: (r) => <span style={{ whiteSpace: "normal" }}>{r.note}</span> },
                 ]}
               />
-            </Expander>
-            <p className="caption">
-              Saved in {ai.file} · model {ai.policy}
-              {ai.cost_usd ? ` · cost $${ai.cost_usd.toFixed(2)}` : ""}
-            </p>
+            </Panel>
           </div>
-        </div>
+          <p className="caption mono">
+            {ai.file} · {ai.policy}
+            {ai.cost_usd ? ` · $${ai.cost_usd.toFixed(2)}` : ""}
+          </p>
+        </>
       )}
     </div>
   );

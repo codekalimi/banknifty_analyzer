@@ -5,8 +5,8 @@ import { App } from "./App";
 import { recall } from "./storage";
 import "./styles.css";
 
-const saved = recall("bna.theme");
-if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+// Dark is the default; light only when chosen with the switch in the top bar.
+if (recall("bna.theme") === "light") document.documentElement.setAttribute("data-theme", "light");
 
 const qc = new QueryClient({
   defaultOptions: { queries: { staleTime: 15_000, retry: 1, refetchOnWindowFocus: true } },
