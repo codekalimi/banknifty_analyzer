@@ -880,3 +880,12 @@ pre.out {
 .prose b {
   color: var(--ink);
 }
+.callout.closable {
+  position: relative;
+  padding-right: 36px;
+}
+.close-x {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+}

@@ -1,6 +1,6 @@
 import { marked } from "marked";
 import { useEffect, useRef, useState } from "react";
-import { type BuildUp, useFindings, useJob, useLive, useLiveDays, useOi } from "../api";
+import { type BuildUp, type LiveView, useFindings, useJob, useLive, useLiveDays, useOi } from "../api";
 import { BU_COLOR, LiveChart, OiBars, useColors } from "../components/charts";
 import { Callout, DataTable, ErrorNote, Expander, JobNote, Loading, Metric, Panel, Seg, Signed, Strip, Tabs } from "../components/ui";
 import { recall, remember } from "../storage";
@@ -37,6 +37,104 @@ function BuildUpLegend() {
 }
 
 const AUTO_EVERY_MS = 5 * 60_000; // Kite candles are 5 minutes: fetching more often adds nothing
+
+// What each build-up says about who is acting, in plain words.
+const MEANS: Record<BuildUp, string> = {
+  long_build: "price up with new positions: buyers are adding fresh longs, so the move has fuel",
+  short_cover: "price up while positions close: sellers are exiting (short covering). Covering rallies often fade once the covering is done",
+  short_build: "price down with new positions: sellers are adding fresh shorts, so the fall has fuel",
+  long_unwind: "price down while positions close: buyers are exiting (long unwinding). Weak, but no new sellers yet; these falls often slow once the exits are done",
+  neutral: "price and OI barely moved: no clear side is acting",
+};
+const SIDE: Record<BuildUp, "up" | "down" | null> = {
+  long_build: "up",
+  short_cover: "up",
+  short_build: "down",
+  long_unwind: "down",
+  neutral: null,
+};
+const FRESH = (b: BuildUp) => b === "long_build" || b === "short_build";
+
+/** A short reading of the live numbers: who is acting, whether it is broad, and what to watch. */
+function liveReading(v: LiveView): { points: string[]; lean: string; kind: "good" | "bad" | "info" } {
+  const pts: string[] = [];
+  const s = v.so_far;
+  if (!s) return { points: [], lean: "", kind: "info" };
+  pts.push(`So far today: ${s.label.toLowerCase()}, ${MEANS[s.build_up]}.`);
+
+  const blocks = v.blocks ?? [];
+  const last = blocks.at(-1);
+  if (last) {
+    const recent = blocks.slice(-3).map((b) => b.build_up);
+    const sameSide = SIDE[last.build_up] === SIDE[s.build_up];
+    if (last.build_up === "neutral") pts.push(`The last block (${hhmm(last.start)}) is quiet: the flow has paused.`);
+    else if (sameSide)
+      pts.push(
+        `The last block (${hhmm(last.start)}) agrees: ${last.label.toLowerCase()}${
+          recent.every((b) => SIDE[b] === SIDE[s.build_up]) ? ", and so do the last 3 blocks" : ""
+        }.`,
+      );
+    else pts.push(`The last block (${hhmm(last.start)}) turned to ${last.label.toLowerCase()}: the day's side is losing grip. Watch the next block.`);
+  }
+
+  if (v.agreement) {
+    const [n, of] = v.agreement;
+    if (n >= of - 1) pts.push(`${n} of ${of} big banks move with the index: a broad move, more reliable.`);
+    else if (n <= of / 2) pts.push(`Only ${n} of ${of} big banks move with the index: a narrow move, less reliable.`);
+    else pts.push(`${n} of ${of} big banks move with the index: mixed support.`);
+  }
+
+  const flow = v.flow ?? [];
+  if (flow.length) {
+    const calls = flow.reduce((a, r) => a + (r.call_day ?? 0), 0);
+    const puts = flow.reduce((a, r) => a + (r.put_day ?? 0), 0);
+    if (puts > 0 && puts > calls * 1.3)
+      pts.push("Option writers added more puts than calls: they are betting the price stays above (support below).");
+    else if (calls > 0 && calls > puts * 1.3)
+      pts.push("Option writers added more calls than puts: they are betting the price stays below (resistance above).");
+  }
+
+  if (v.official && v.official.build_up !== s.build_up)
+    pts.push(
+      `NSE's official evening figure (all months) says ${v.official.label.toLowerCase()}, OI ${pctSigned(v.official.fut_oi_pct, 1)}. ` +
+        (SIDE[v.official.build_up] === SIDE[s.build_up]
+          ? `Same direction, but ${FRESH(v.official.build_up) ? "with new positions" : "mostly from positions closing"}: ${
+              FRESH(v.official.build_up) ? "the move is better backed than the live feed showed" : "the move had less fresh money behind it than the live feed showed"
+            }.`
+          : "It disagrees with the live feed: trust the official figure for tomorrow."),
+    );
+
+  const side = SIDE[s.build_up];
+  const offFresh = v.official ? FRESH(v.official.build_up) : FRESH(s.build_up);
+  const broad = v.agreement ? v.agreement[0] >= v.agreement[1] - 1 : false;
+  let lean: string;
+  if (!side) lean = "No side in control. Wait for a block with clear build-up.";
+  else {
+    const who = side === "up" ? "Buyers" : "Sellers";
+    const strength = offFresh && broad ? "strongly" : offFresh || broad ? "mostly" : "weakly";
+    lean = `${who} are ${strength} in control.${
+      !offFresh ? ` The move came more from the other side exiting than from new ${side === "up" ? "buying" : "selling"}, so follow-through is less sure.` : ""
+    }`;
+  }
+  return { points: pts, lean, kind: side === "up" ? "good" : side === "down" ? "bad" : "info" };
+}
+
+function LiveReading({ v }: { v: LiveView }) {
+  const r = liveReading(v);
+  if (!r.points.length) return null;
+  return (
+    <Panel title="What the market is saying" right={<span className="small muted">a reading, not a tested signal</span>}>
+      <ul style={{ margin: 0 }}>
+        {r.points.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+      <Callout kind={r.kind} title="In short:">
+        {r.lean}
+      </Callout>
+    </Panel>
+  );
+}
 
 function Live() {
   const days = useLiveDays();
@@ -147,6 +245,7 @@ function Live() {
               sub={v.official ? `futures OI ${pctSigned(v.official.fut_oi_pct, 1)}, all months` : "published after the close"}
             />
           </Strip>
+          <LiveReading v={v} />
           <Panel title="Near-month futures · price and OI change per block" right={<BuildUpLegend />}>
             <LiveChart price={v.price ?? []} blocks={v.blocks ?? []} />
             <p className="caption">

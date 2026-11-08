@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
 import type { Job } from "../api";
 
 export type Tone = "up" | "down" | "flat";
@@ -227,6 +227,17 @@ const JOB_TEXT: Record<Job["status"], string> = {
   login_needed: "Kite login needed: press Log in first.",
 };
 
+function CloseX({ onClick }: { onClick: () => void }) {
+  return (
+    <button className="icon-btn close-x" aria-label="Close" title="Close" onClick={onClick}>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  );
+}
+
+/** Status of a background job, with an x to hide it. A new job (or a new error) shows it again. */
 export function JobNote({
   job,
   error,
@@ -238,26 +249,32 @@ export function JobNote({
   running?: string;
   name?: string;
 }) {
+  const [hidden, setHidden] = useState<string | null>(null);
+  const key = error ? `e:${error}` : job ? `${job.id}:${job.status}` : null;
+  if (!key || hidden === key) return null;
+  const close = () => setHidden(key);
   if (error)
     return (
-      <Callout kind="bad" title={name}>
-        {error}
-      </Callout>
-    );
-  if (!job) return null;
-  const kind = job.status === "running" ? "info" : job.status === "done" ? "good" : "bad";
-  return (
-    <div className={`callout ${kind}`} style={{ padding: 0 }}>
-      <div style={{ padding: "8px 12px" }}>
-        {job.status === "running" ? <Spinner /> : null}
+      <div className="callout bad closable">
         {name ? <span className="ttl">{name}</span> : null}
-        {job.status === "running" && running ? running : JOB_TEXT[job.status]}
+        {error}
+        <CloseX onClick={close} />
       </div>
-      {job.status !== "running" && job.output ? (
+    );
+  const kind = job!.status === "running" ? "info" : job!.status === "done" ? "good" : "bad";
+  return (
+    <div className={`callout ${kind} closable`} style={{ padding: 0 }}>
+      <div style={{ padding: "8px 12px" }}>
+        {job!.status === "running" ? <Spinner /> : null}
+        {name ? <span className="ttl">{name}</span> : null}
+        {job!.status === "running" && running ? running : JOB_TEXT[job!.status]}
+      </div>
+      {job!.status !== "running" && job!.output ? (
         <Expander title={<span className="small">Details</span>}>
-          <pre className="out">{job.output}</pre>
+          <pre className="out">{job!.output}</pre>
         </Expander>
       ) : null}
+      <CloseX onClick={close} />
     </div>
   );
 }
