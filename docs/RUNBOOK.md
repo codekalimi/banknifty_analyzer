@@ -2,7 +2,20 @@
 
 All commands are run from the project folder: `cd ~/Downloads/BankNifty/banknifty_analyzer`
 
-## Web UI (easiest way)
+## Web UI, React (new)
+
+```bash
+uv run bna web            # builds the page if its source changed, opens http://127.0.0.1:8502
+uv run bna web --rebuild  # force a rebuild of the page
+```
+
+Same tabs as the Streamlit page, plus: the live OI view refreshes itself every 5 minutes in market
+hours (tick "Auto"), a light/dark theme switch, and the address keeps the day and tab
+(`?day=2026-11-06&tab=oi`). Keep the terminal window open while you use it; Ctrl+C stops it.
+Needs Node.js once (for the build). Code: `src/bna/api/` (Python API) and `web/` (React).
+For page development: `uv run bna web --dev` in one terminal, `cd web && npm run dev` in another.
+
+## Web UI, Streamlit (older)
 ```bash
 uv run bna ui            # opens http://127.0.0.1:8501 in your browser; keep the terminal open
 ```

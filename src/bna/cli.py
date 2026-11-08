@@ -106,6 +106,49 @@ def ui(
 
 
 @app.command()
+def web(
+    port: Annotated[int, typer.Option(help="Port on this Mac")] = 8502,
+    no_browser: Annotated[bool, typer.Option(help="Don't open the browser")] = False,
+    dev: Annotated[bool, typer.Option(help="API only, for `npm run dev` in web/ (page on :5173)")] = False,
+    rebuild: Annotated[bool, typer.Option(help="Rebuild the page even if it looks up to date")] = False,
+) -> None:
+    """Open the React web UI (local only). Builds the page first when its source changed."""
+    import shutil
+    import subprocess
+    import threading
+    import webbrowser
+
+    import uvicorn
+
+    from bna.config import PROJECT_ROOT
+
+    web_dir = PROJECT_ROOT / "web"
+    dist = web_dir / "dist" / "index.html"
+    if not dev:
+        newest_src = max(
+            (
+                p.stat().st_mtime
+                for p in [*web_dir.glob("src/**/*"), web_dir / "package.json", web_dir / "index.html"]
+            ),
+            default=0.0,
+        )
+        if rebuild or not dist.exists() or dist.stat().st_mtime < newest_src:
+            npm = shutil.which("npm")
+            if npm is None:
+                console.print("[red]Node.js (npm) is needed to build the page: https://nodejs.org[/]")
+                raise typer.Exit(1)
+            console.print("Building the page (only after changes, about 10 seconds)…")
+            if not (web_dir / "node_modules").exists():
+                subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=web_dir, check=True)  # noqa: S603
+            subprocess.run([npm, "run", "build"], cwd=web_dir, check=True)  # noqa: S603
+    url = f"http://127.0.0.1:{5173 if dev else port}"
+    console.print(f"Opening {url}  (keep this window open; press Ctrl+C here to stop)")
+    if not no_browser:
+        threading.Timer(2.0, webbrowser.open, [url]).start()
+    uvicorn.run("bna.api.server:app", host="127.0.0.1", port=port, log_level="warning")
+
+
+@app.command()
 def review(
     day: Annotated[str, typer.Argument(help="Plan made at this day's close (default: all recent)")] = "",
     days: Annotated[int, typer.Option(help="Rules-plan history length")] = 60,
