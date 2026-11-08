@@ -211,8 +211,7 @@ code {
   flex-direction: column;
   background: var(--rail-bg);
   color: var(--rail-ink);
-  /* thin gold strip on the right edge; the navy brand block covers it at the top */
-  box-shadow: inset -2px 0 0 var(--gold);
+  border-right: 1px solid var(--rail-border);
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -684,7 +683,7 @@ code {
     align-items: center;
     overflow-x: auto;
     border-right: 0;
-    box-shadow: inset 0 -2px 0 var(--gold);
+    border-bottom: 1px solid var(--rail-border);
   }
   .rail-brand,
   .collapsed .rail-brand {
