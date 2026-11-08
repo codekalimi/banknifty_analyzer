@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import { type Job, useDay, useDays, useJob, useStatus } from "./api";
-import { ErrorNote, JobNote, Loading, Metric, Strip, Tabs, tone } from "./components/ui";
+import { type ReactNode, useEffect, useState } from "react";
+import { type DayView, type Job, useDay, useDays, useJob, useStatus } from "./api";
+import { ErrorNote, JobNote, Loading, tone } from "./components/ui";
 import { dayLabel, dayLong, dayShort, n0, n2, pct0, signed0, signed2 } from "./format";
 import { recall, remember } from "./storage";
 import { OiTab } from "./tabs/OiTab";
@@ -10,14 +10,19 @@ import { ReviewTab } from "./tabs/ReviewTab";
 import { ChartTab, HelpTab, RulesTab } from "./tabs/SimpleTabs";
 
 type Tab = "plan" | "review" | "record" | "chart" | "oi" | "rules" | "help";
-const TABS: Array<[Tab, string]> = [
-  ["plan", "Claude plan"],
-  ["review", "Plan vs market"],
-  ["record", "Track record"],
-  ["chart", "Chart"],
-  ["oi", "Open interest"],
-  ["rules", "Rules plan"],
-  ["help", "Help"],
+const I = (d: ReactNode) => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    {d}
+  </svg>
+);
+const TABS: Array<[Tab, string, ReactNode]> = [
+  ["plan", "Claude plan", I(<><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" /></>)],
+  ["review", "Plan vs market", I(<><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" /></>)],
+  ["record", "Track record", I(<><path d="M3.5 19.5h17" /><path d="M5 15.5l4.5-5 3.5 3 6-7" /><path d="M15.5 6.5H19v3.5" /></>)],
+  ["chart", "Chart", I(<><path d="M7 3.5v17M17 3.5v17M12 6.5v11" /><rect x="5" y="7.5" width="4" height="7" rx=".5" /><rect x="15" y="9.5" width="4" height="6" rx=".5" /><rect x="10" y="9" width="4" height="5" rx=".5" /></>)],
+  ["oi", "Open interest", I(<><path d="M4 20.5h16" /><rect x="5" y="11" width="3" height="7" /><rect x="10.5" y="6" width="3" height="12" /><rect x="16" y="13" width="3" height="5" /></>)],
+  ["rules", "Rules plan", I(<><path d="M9 6.5h11M9 12h11M9 17.5h11" /><path d="M4 6.5h1M4 12h1M4 17.5h1" /></>)],
+  ["help", "Help", I(<><circle cx="12" cy="12" r="8.5" /><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7" /><path d="M12 17h.01" /></>)],
 ];
 
 // ?day=YYYY-MM-DD&tab=oi keeps the view in the address bar, so a link or a reload opens the same place.
@@ -59,47 +64,137 @@ function ThemeToggle() {
   );
 }
 
-function StatusBar() {
+function RailStatus() {
   const st = useStatus();
   const s = st.data;
-  if (!s) return <div className="status" />;
+  if (!s) return <div className="rail-status" />;
   const loginOk = s.login.status === "valid";
   const spendPct = Math.min(100, (100 * s.spend) / s.budget);
   return (
-    <div className="status">
-      <div className="item" title={loginOk ? `Kite login valid until ${s.login.expires}` : `Kite login: ${s.login.status}`}>
+    <div className="rail-status">
+      <div className="rs-row" title={loginOk ? `Kite login valid until ${s.login.expires}` : `Kite login: ${s.login.status}`}>
         <span className={`led ${loginOk ? "up" : "amber"}`} />
-        <span className="k">Kite</span>
-        <span className="hide-sm">{loginOk ? "connected" : s.login.status}</span>
+        <span className="rs-k">Kite</span>
+        <span className="rs-v">{loginOk ? "Connected" : s.login.status}</span>
       </div>
-      <div className="item" title={s.market_open ? "NSE market is open" : "NSE market is closed"}>
-        <span className={`led ${s.market_open ? "up" : ""}`} />
-        <span className="k">Market</span>
-        <span className="hide-sm">{s.market_open ? "open" : "closed"}</span>
+      <div className="rs-row" title="Last day of 5-minute candles from Kite">
+        <span className="led dim" />
+        <span className="rs-k">Candles</span>
+        <span className="rs-v mono">{dayShort(s.data_up_to)}</span>
       </div>
-      <div className="item hide-md" title="Last day of 5-minute candles / NSE open-interest file">
-        <span className="k">Data</span>
-        <span className="mono">{dayShort(s.data_up_to)}</span>
-        <span className="k">OI</span>
-        <span className="mono">{dayShort(s.oi_up_to)}</span>
+      <div className="rs-row" title="Last NSE open-interest file">
+        <span className="led dim" />
+        <span className="rs-k">NSE OI</span>
+        <span className="rs-v mono">{dayShort(s.oi_up_to)}</span>
       </div>
-      <div className="item hide-sm" title="Claude spend this month">
-        <span className="k">AI</span>
-        <span className="mono">
-          ${n2(s.spend)}/{s.budget.toFixed(0)}
-        </span>
+      <div className="rs-row col" title="Claude spend this month">
+        <div className="rs-line">
+          <span className="rs-k">AI budget</span>
+          <span className="rs-v mono">
+            ${n2(s.spend)} / {s.budget.toFixed(0)}
+          </span>
+        </div>
         <div className="meter" aria-hidden>
           <div style={{ width: `${spendPct}%`, background: spendPct > 85 ? "var(--down)" : undefined }} />
         </div>
-      </div>
-      <div className="item">
-        <ThemeToggle />
       </div>
     </div>
   );
 }
 
-function Toolbar(props: { days: string[]; day: string; onDay: (d: string) => void; forDay: string | null | undefined }) {
+function Rail(props: { tab: Tab; onTab: (t: Tab) => void }) {
+  return (
+    <aside className="rail">
+      <div className="rail-brand" title="Kalimi Quant Labs · BankNifty analyzer">
+        <img className="seal" src="/kg-96.png" alt="" aria-hidden />
+        <span className="words">
+          <span className="w1">KALIMI</span>
+          <span className="w2">QUANT LABS</span>
+        </span>
+      </div>
+      <div className="rail-sec">Bank Nifty desk</div>
+      <nav className="rail-nav" role="tablist" aria-label="Sections">
+        {TABS.map(([id, label, icon]) => (
+          <button key={id} role="tab" aria-selected={props.tab === id} className={props.tab === id ? "on" : ""} onClick={() => props.onTab(id)} title={label}>
+            {icon}
+            <span className="lbl">{label}</span>
+          </button>
+        ))}
+      </nav>
+      <div className="rail-foot">
+        <RailStatus />
+        <div className="rail-end">
+          <span className="rail-note">Analysis only · never places orders</span>
+          <ThemeToggle />
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function useIstClock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now);
+}
+
+function Q(props: { k: string; v: ReactNode; s?: ReactNode; cls?: string }) {
+  return (
+    <div className={`q ${props.cls ?? ""}`}>
+      <span className="qk">{props.k}</span>
+      <span className="qv">{props.v}</span>
+      {props.s != null ? <span className="qs">{props.s}</span> : null}
+    </div>
+  );
+}
+
+function QuoteBar({ d, day }: { d: DayView | undefined; day: string | undefined }) {
+  const st = useStatus();
+  const clock = useIstClock();
+  const open = !!st.data?.market_open;
+  const t = d?.today;
+  const ch = t ? tone(t.change) : "flat";
+  const pct = t ? (100 * t.change) / (t.close - t.change) : 0;
+  return (
+    <header className="quote">
+      <div className="q-sym">
+        <span className="sym">BANK NIFTY</span>
+        <span className="exch">NSE · INDEX · {day ? dayShort(day) : "–"} close</span>
+      </div>
+      <div className="q-last">
+        <span className="last mono">{t ? n2(t.close) : "–"}</span>
+        {t ? (
+          <span className={`chg mono ${ch}-t`}>
+            {signed0(t.change)} ({pct >= 0 ? "+" : ""}
+            {pct.toFixed(2)}%)
+          </span>
+        ) : null}
+      </div>
+      <div className="q-cells">
+        <Q k="Range" v={t ? n0(t.range) : "–"} s={t ? `${n0(t.low)} – ${n0(t.high)}` : undefined} />
+        <Q k="Close pos" v={t ? pct0(t.close_pos) : "–"} s="of day range" />
+        <Q
+          k="India VIX"
+          v={d?.vix?.toFixed(2) ?? "–"}
+          s={d?.vix_change != null ? <span className={`${tone(d.vix_change, true)}-t`}>{signed2(d.vix_change)}</span> : undefined}
+        />
+        <Q k="Exp. range" v={d?.expected ? `~${n0(d.expected.pts)}` : "–"} s={d?.expected ? `${d.expected.pct.toFixed(2)}%` : undefined} cls="hide-md" />
+      </div>
+      <div className="q-clock">
+        <span className={`mkt ${open ? "open" : ""}`}>
+          <span className={`led ${open ? "up" : ""}`} />
+          {open ? "Market open" : "Market closed"}
+        </span>
+        <span className="clock mono">{clock} IST</span>
+      </div>
+    </header>
+  );
+}
+
+function Toolbar(props: { days: string[]; day: string; onDay: (d: string) => void; forDay: string | null | undefined; section: string }) {
   const st = useStatus();
   const login = useJob("login");
   const update = useJob("update");
@@ -108,8 +203,9 @@ function Toolbar(props: { days: string[]; day: string; onDay: (d: string) => voi
     <>
       <div className="toolbar">
         <div className="title">
+          <span className="over">{props.section}</span>
           <h1>{props.forDay ? `Plan for ${dayLong(props.forDay)}` : "Plan"}</h1>
-          <span className="sub">From the close of {dayLong(props.day)} · analysis only, it never places orders</span>
+          <span className="sub">From the close of {dayLong(props.day)}</span>
         </div>
         <div className="tools">
           <label className="row small" style={{ gap: 6 }}>
@@ -159,50 +255,22 @@ export function App() {
   const d = q.data;
 
   return (
-    <div>
-      <header className="topbar">
-        <div className="brand" title="Kalimi Quant Labs · BankNifty analyzer">
-          <img className="mark" src="/kg-96.png" alt="" aria-hidden />
-          <span className="words">
-            <span className="w1">KALIMI</span>
-            <span className="w2">QUANT LABS</span>
-          </span>
-        </div>
-        <Tabs nav tabs={TABS} value={url.tab} onChange={url.setTab} />
-        <StatusBar />
-      </header>
-      {days.error ? (
-        <div className="page">
-          <ErrorNote error={days.error} />
-        </div>
-      ) : !day ? (
-        <Loading what="Loading days" />
-      ) : (
-        <>
-          <Toolbar days={list} day={day} onDay={url.setDay} forDay={d?.for_day} />
-          <main className="page">
-            {q.error ? <ErrorNote error={q.error} /> : null}
-            {d ? (
-              <Strip>
-                <Metric label="Close" value={n2(d.today.close)} delta={`${signed0(d.today.change)} pts`} tone={tone(d.today.change)} />
-                <Metric label="Day range" value={`${n0(d.today.range)}`} sub={`${n0(d.today.low)} – ${n0(d.today.high)}`} />
-                <Metric label="Close position" value={pct0(d.today.close_pos)} sub="0% low · 100% high" />
-                <Metric
-                  label="India VIX"
-                  value={d.vix?.toFixed(2) ?? "–"}
-                  delta={d.vix_change != null ? signed2(d.vix_change) : null}
-                  tone={tone(d.vix_change, true)}
-                />
-                <Metric
-                  label="Expected range"
-                  value={d.expected ? `~${n0(d.expected.pts)}` : "–"}
-                  sub={d.expected ? `${d.expected.pct.toFixed(2)}% · VIX × 0.076` : undefined}
-                />
-              </Strip>
-            ) : (
-              <Loading />
-            )}
-            <div className="section">
+    <div className="app">
+      <Rail tab={url.tab} onTab={url.setTab} />
+      <div className="main">
+        <QuoteBar d={d} day={day} />
+        {days.error ? (
+          <div className="page">
+            <ErrorNote error={days.error} />
+          </div>
+        ) : !day ? (
+          <Loading what="Loading days" />
+        ) : (
+          <>
+            <Toolbar days={list} day={day} onDay={url.setDay} forDay={d?.for_day} section={TABS.find((x) => x[0] === url.tab)?.[1] ?? ""} />
+            <main className="page">
+              {q.error ? <ErrorNote error={q.error} /> : null}
+              {!d && !q.error ? <Loading /> : null}
               {url.tab === "oi" ? <OiTab day={day} /> : null}
               {url.tab === "record" ? (
                 <RecordTab
@@ -217,10 +285,10 @@ export function App() {
               {d && url.tab === "review" ? <ReviewTab day={d} /> : null}
               {d && url.tab === "chart" ? <ChartTab day={d} /> : null}
               {d && url.tab === "rules" ? <RulesTab day={d} /> : null}
-            </div>
-          </main>
-        </>
-      )}
+            </main>
+          </>
+        )}
+      </div>
     </div>
   );
 }

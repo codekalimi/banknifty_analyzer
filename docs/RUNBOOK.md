@@ -9,7 +9,7 @@ uv run bna web            # builds the page if its source changed, opens http://
 uv run bna web --rebuild  # force a rebuild of the page
 ```
 
-Same tabs as the Streamlit page, in a trading-terminal layout: tabs and status (Kite login, market,
+Same tabs as the Streamlit page, in a Kalimi Quant Labs terminal layout: a navy side rail (sections, Kite login,
 data dates, AI spend) in the top bar; the plan day and the daily buttons (1 Log in to Kite,
 2 Update data) under it. Also: the live OI view refreshes itself every 5 minutes in market
 hours (tick "Auto"), Kalimi Group colours (navy and gold; navy dark theme by default, light switch top right), and the address keeps the day and tab
