@@ -9,10 +9,11 @@ uv run bna web            # builds the page if its source changed, opens http://
 uv run bna web --rebuild  # force a rebuild of the page
 ```
 
-Same tabs as the Streamlit page, in a Kalimi Quant Labs terminal layout: a navy side rail (sections, Kite login,
-data dates, AI spend) in the top bar; the plan day and the daily buttons (1 Log in to Kite,
-2 Update data) under it. Also: the live OI view refreshes itself every 5 minutes in market
-hours (tick "Auto"), Kalimi Group colours (navy and gold; navy dark theme by default, light switch top right), and the address keeps the day and tab
+Same tabs as the Streamlit page, in a Kalimi Quant Labs terminal layout (navy and gold, like kalimigroup.com):
+a navy side rail on the left (sections, Kite login, data dates, AI spend, light/dark switch at the bottom), a quote
+bar on top (Bank Nifty close, VIX, expected range, IST clock), then the plan day and the daily buttons
+(1 Log in to Kite, 2 Update data). The live OI view refreshes itself every 5 minutes in market hours (tick "Auto"),
+and the address keeps the day and tab
 (`?day=2026-11-06&tab=oi`). Keep the terminal window open while you use it; Ctrl+C stops it.
 Needs Node.js once (for the build). Code: `src/bna/api/` (Python API) and `web/` (React).
 For page development: `uv run bna web --dev` in one terminal, `cd web && npm run dev` in another.
