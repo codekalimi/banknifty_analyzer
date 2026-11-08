@@ -35,6 +35,19 @@ uv run python research/oi_study/study.py # does any of it predict the next day? 
 
 The file is published in the evening (usually by 18:00-19:00). Days stored under `data/oi/BANKNIFTY/`.
 
+### Live intraday OI (Kite, needs today's login)
+
+```bash
+uv run bna oi live                       # today so far: futures build-up per 15-min block, banks, saves the day
+uv run bna oi live --window 30           # 30-minute blocks
+uv run bna oi live 2026-11-06            # an earlier session (only while its contracts still trade)
+```
+
+In the UI: Open interest tab, "Live today (Kite)", button "Refresh from Kite" (about 20 s, 56 requests).
+Each fetch saves `data/oi_live/<day>.parquet`: Kite keeps no intraday OI for expired contracts, so these
+files are our only intraday OI history. Live-feed OI can differ from the official end-of-day figure
+(6 Nov 2026: live +1.7%, official -4.6%); read the blocks as the flow within the day.
+
 ## Health check
 ```bash
 uv run bna doctor        # OK / WARN / FAIL for every part; exit code 1 if anything failed

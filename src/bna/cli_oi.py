@@ -102,3 +102,71 @@ def show(
     console.print(
         "[dim]Whether these help predict the next day is measured in research/oi_study/FINDINGS.md.[/]"
     )
+
+
+@oi_app.command("live")
+def live(
+    day: Annotated[
+        str | None, typer.Argument(help="YYYY-MM-DD (default: today, or the last session)")
+    ] = None,
+    strikes: Annotated[int, typer.Option(help="Option strikes each side of the price")] = 12,
+    window: Annotated[int, typer.Option(help="Block size in minutes: 15, 30 or 60")] = 15,
+) -> None:
+    """Intraday OI from Kite (needs today's login): build-up per block, options, banks. Saves the day."""
+    from datetime import datetime
+
+    from bna.cli_data import _client_or_exit
+    from bna.data.calendar import past_trading_days
+    from bna.data.live_oi import fetch_session
+    from bna.data.store import CandleStore
+    from bna.engine.oi_live_read import agreement, banks, blocks, so_far
+    from bna.engine.oi_read import BUILD_UP_LABEL
+
+    s = _settings()
+    now = datetime.now(s.app.tz)
+    past = past_trading_days(CandleStore(s.data_dir))
+    if day:
+        d = date.fromisoformat(day)
+    elif now.weekday() < 5 and now.time() >= datetime.strptime("09:15", "%H:%M").time():
+        d = now.date()
+    else:
+        d = past[-1] if past else now.date()
+    prev = [x for x in past if x < d]
+    if not prev:
+        console.print("[red]No earlier trading day in the candle data. Run: bna data update[/]")
+        raise typer.Exit(1)
+    client = _client_or_exit(s)
+    with console.status(f"Fetching {d} from Kite…") as st:
+        try:
+            df = fetch_session(
+                client, s.data_dir, d, prev[-1], strikes, lambda x: st.update(f"Fetching {d}: {x}")
+            )
+        except LookupError as e:
+            console.print(f"[red]{e}[/]")
+            raise typer.Exit(1) from e
+    console.print(f"Saved {df['ts'].dt.date.eq(d).sum()} candles of {d} ({client.requests} Kite requests).")
+
+    sf = so_far(df, d)
+    if sf:
+        console.print(
+            f"[bold]Futures so far ({sf['as_of']:%H:%M}):[/] {BUILD_UP_LABEL[sf['build_up']]}, "
+            f"price {sf['price_pct']:+.2f}%, OI {sf['oi_pct']:+.2f}%"
+        )
+    b = blocks(df, d, window)
+    t = Table(title=f"BANKNIFTY futures, {window}-minute blocks, {d}")
+    for col in ("Block", "Close", "Price %", "OI change", "OI %", "Build-up"):
+        t.add_column(col, justify="right" if col not in ("Block", "Build-up") else "left")
+    for r in b.itertuples():
+        t.add_row(
+            f"{r.start:%H:%M}" + ("" if r.complete else " (open)"),
+            f"{r.close:,.0f}",
+            f"{r.price_pct:+.2f}",
+            f"{r.oi_change:+,.0f}",
+            f"{r.oi_pct:+.2f}",
+            BUILD_UP_LABEL[str(r.build_up)],
+        )
+    console.print(t)
+    bk = banks(df, d)
+    a = agreement(bk)
+    if a:
+        console.print(f"Banks moving with the index today: {a[0]} of {a[1]}")

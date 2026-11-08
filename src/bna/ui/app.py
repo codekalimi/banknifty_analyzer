@@ -10,9 +10,11 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from plotly.subplots import make_subplots
 
 from bna.agent.rules_only import make_plan
 from bna.agent.schemas import Plan
@@ -20,10 +22,12 @@ from bna.backtest.review import summary
 from bna.config import load_settings
 from bna.data import auth
 from bna.data.calendar import TradingCalendar
+from bna.data.live_oi import live_path, load_live, recorded_days
 from bna.data.marketview import CandleCache, MarketView
 from bna.data.oi import OiStore
 from bna.data.store import CandleStore
 from bna.engine.facts import Facts, build_facts
+from bna.engine.oi_live_read import agreement, banks, blocks, option_flow, so_far
 from bna.engine.oi_read import BUILD_UP_LABEL, OiRead, daily_closes, read_day
 from bna.engine.oi_read import history as oi_history
 from bna.engine.params import load_params
@@ -385,7 +389,7 @@ def _oi_bars(
         margin={"l": 10, "r": 10, "t": 40, "b": 10},
         legend={"orientation": "h", "y": 1.12, "x": 1, "xanchor": "right"},
         xaxis={"tickformat": ",.0f", "title": None},
-        yaxis={"title": "lakh units", "tickformat": ",.0f"},
+        yaxis={"title": "lakh units", "tickformat": ",.2~f"},
     )
     return fig
 
@@ -393,6 +397,8 @@ def _oi_bars(
 FINDINGS = Path(__file__).resolve().parents[3] / "research" / "oi_study" / "FINDINGS.md"
 
 with tab_oi:
+    sub_live, sub_eod = st.tabs(["⚡ Live today (Kite)", "🌙 End of day (NSE)"])
+with sub_eod:
     r, oi_hist = _oi(made_on, stamp, _oi_stamp())
     if r is None:
         st.info(
@@ -491,6 +497,176 @@ with tab_oi:
         if FINDINGS.exists():
             with st.expander("The full study (11 years of NSE data)"):
                 st.markdown(FINDINGS.read_text(encoding="utf-8"))
+
+
+# ---- live intraday OI (Kite)
+
+BU_COLOR = {
+    "long_build": UP,  # price up, new positions
+    "short_cover": "#8fd9bd",  # price up, positions closing
+    "short_build": DOWN,  # price down, new positions
+    "long_unwind": "#f5b39a",  # price down, positions closing
+    "neutral": GREY,
+}
+
+
+@st.cache_data(show_spinner=False)
+def _live(day: date, mtime: float) -> pd.DataFrame | None:
+    return load_live(s.data_dir, day)
+
+
+def _live_fig(bl: pd.DataFrame, day_df: pd.DataFrame) -> go.Figure:
+    fut = day_df.sort_values("ts")
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.6, 0.4], vertical_spacing=0.06)
+    fig.add_scatter(
+        x=fut["ts"], y=fut["close"], mode="lines", line={"color": BLUE, "width": 2}, name="Futures price",
+        hovertemplate="%{x|%H:%M}  %{y:,.0f}<extra></extra>", row=1, col=1,
+    )  # fmt: skip
+    for k, label in BUILD_UP_LABEL.items():
+        g = bl[bl["build_up"] == k]
+        if g.empty:
+            continue
+        fig.add_bar(
+            x=g["start"] + (g["end"] - g["start"]) / 2, y=g["oi_change"] / 1e3, width=(g["end"] - g["start"]).dt.total_seconds() * 900,
+            marker_color=BU_COLOR[k], name=label, customdata=g["price_pct"],
+            hovertemplate="%{x|%H:%M}: OI %{y:+,.1f}k, price %{customdata:+.2f}%<extra>" + label + "</extra>",
+            row=2, col=1,
+        )  # fmt: skip
+    fig.update_layout(
+        height=480, margin={"l": 10, "r": 10, "t": 30, "b": 10}, bargap=0.1,
+        legend={"orientation": "h", "y": 1.08, "x": 1, "xanchor": "right"},
+    )  # fmt: skip
+    fig.update_yaxes(tickformat=",.0f", row=1, col=1)
+    fig.update_yaxes(title_text="OI change (k units)", row=2, col=1)
+    fig.update_xaxes(tickformat="%H:%M")
+    return fig
+
+
+with sub_live:
+    now = datetime.now(s.app.tz)
+    live_days = set(recorded_days(s.data_dir))
+    if now.weekday() < 5:
+        live_days.add(now.date())
+    live_days |= {d for d in days[:5] if d.weekday() < 5}
+    opts = sorted(live_days, reverse=True)
+    c1, c2, c3 = st.columns([2, 2, 1.4])
+    lday = c1.selectbox("Session", opts, format_func=lambda d: f"{d:%a %d %b %Y}", key="live_day")
+    win = c2.radio("Block", [15, 30, 60], horizontal=True, format_func=lambda m: f"{m} min", key="live_win")
+    c3.write("")
+    if c3.button("🔄 Refresh from Kite", width="stretch", help="Needs today's Kite login. About 20 seconds."):
+        with st.spinner("Fetching 5-minute candles with OI from Kite…"):
+            code, out = sv.run_bna(["oi", "live", str(lday), "--window", str(win)], timeout=300)
+        if code == 3:
+            st.error("Kite login needed: press **1 · Log in to Kite** first.")
+        elif code != 0:
+            st.error("Kite fetch failed.")
+            st.code(out or "(no output)")
+        _live.clear()
+    lp = live_path(s.data_dir, lday)
+    ldf = _live(lday, lp.stat().st_mtime if lp.exists() else 0.0)
+    if ldf is None or not (ldf["ts"].dt.date == lday).any():
+        st.info(
+            "Nothing fetched for this session yet. In market hours press **Refresh from Kite** whenever you want "
+            "a fresh read (every 15-30 minutes is plenty). Each refresh also saves the day for later study."
+        )
+    else:
+        sf = so_far(ldf, lday)
+        bl = blocks(ldf, lday, win)
+        bk = banks(ldf, lday, win)
+        ag = agreement(bk)
+        c = st.columns([1.4, 1.4, 0.8, 1.4])
+        if sf:
+            c[0].metric(f"Futures so far ({sf['as_of']:%H:%M})", BUILD_UP_LABEL[sf["build_up"]])
+            c[0].caption(f"price {sf['price_pct']:+.2f}%, OI {sf['oi_pct']:+.2f}% (live feed)")
+        if len(bl):
+            last = bl.iloc[-1]
+            c[1].metric(
+                f"Last block ({last['start']:%H:%M})", BUILD_UP_LABEL[last["build_up"]].replace(" ", "\u00a0")
+            )
+            c[1].caption(
+                f"price {last['price_pct']:+.2f}%, OI {last['oi_pct']:+.2f}%"
+                + ("" if last["complete"] else ", still open")
+            )
+        if ag:
+            c[2].metric("Banks with the index", f"{ag[0]} of {ag[1]}")
+            c[2].caption("today's direction")
+        official = OiStore(s.data_dir).load(lday)
+        closes = daily_closes(CandleCache(store))
+        prev = closes[closes.index < lday]
+        off = read_day(official, lday, closes.get(lday), float(prev.iloc[-1]) if len(prev) else None)
+        if off is not None and off.build_up:
+            c[3].metric("Official (NSE, evening)", BUILD_UP_LABEL[off.build_up])
+            c[3].caption(f"futures OI {off.fut_oi_pct:+.1f}%, all months")
+        else:
+            c[3].metric("Official (NSE, evening)", "not yet")
+            c[3].caption("published after the close")
+
+        day_fut = ldf[(ldf["name"] == "BANKNIFTY") & (ldf["kind"] == "FUT") & (ldf["ts"].dt.date == lday)]
+        st.plotly_chart(_live_fig(bl, day_fut), width="stretch")
+        st.caption(
+            "Bars: change in near-month futures OI in each block. Green = price up, orange = price down; "
+            "dark = new positions (build-up), light = positions closing (covering / unwinding). "
+            "Live-feed OI can differ from the official end-of-day figure: read the blocks as the flow within the day."
+        )
+
+        flow = option_flow(ldf, lday, win)
+        if len(flow) and sf:
+            left, right = st.columns(2)
+            left.plotly_chart(
+                _oi_bars(
+                    flow, sf["close"], ("call_win", "put_win"), f"Option OI added in the last {win} min"
+                ),
+                width="stretch",
+            )
+            right.plotly_chart(
+                _oi_bars(
+                    flow, sf["close"], ("call_day", "put_day"), "Option OI added since the previous close"
+                ),
+                width="stretch",
+            )
+
+        lt, rt = st.columns([3, 2])
+        with lt:
+            st.markdown(f"**{win}-minute blocks**")
+            st.dataframe(
+                pd.DataFrame(
+                    {
+                        "Block": bl["start"].dt.strftime("%H:%M") + np.where(bl["complete"], "", " …"),
+                        "Close": bl["close"],
+                        "Price %": bl["price_pct"],
+                        "OI change": bl["oi_change"],
+                        "Build-up": bl["build_up"].map(BUILD_UP_LABEL),
+                    }
+                ).iloc[::-1],
+                hide_index=True,
+                width="stretch",
+                height=360,
+                column_config={
+                    "Close": st.column_config.NumberColumn(format="%,.0f"),
+                    "Price %": st.column_config.NumberColumn(format="%+.2f"),
+                    "OI change": st.column_config.NumberColumn(format="%+,.0f"),
+                },
+            )
+        with rt:
+            st.markdown("**Bank futures**")
+            if len(bk):
+                st.dataframe(
+                    pd.DataFrame(
+                        {
+                            "Name": bk["name"],
+                            "Today %": bk["price_pct"],
+                            "Today": bk["build_up"].map(BUILD_UP_LABEL),
+                            f"Last {win} min": bk["win_build_up"].map(BUILD_UP_LABEL),
+                        }
+                    ),
+                    hide_index=True,
+                    width="stretch",
+                    column_config={"Today %": st.column_config.NumberColumn(format="%+.2f")},
+                )
+        st.caption(
+            "Not tested as a predictor yet: Kite keeps no intraday OI for expired contracts, so there is no past to "
+            "test on. Every refresh saves the day; after a few months we can measure it like the end-of-day study."
+        )
 
 
 with tab_rules:

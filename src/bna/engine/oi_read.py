@@ -34,8 +34,12 @@ BUILD_UP_LABEL = {
 }
 
 
-def build_up(price_pct: float, oi_pct: float) -> str:
-    if abs(price_pct) < BUILD_UP_FLOOR["price_pct"] or abs(oi_pct) < BUILD_UP_FLOOR["oi_pct"]:
+def build_up(
+    price_pct: float, oi_pct: float, price_floor: float | None = None, oi_floor: float | None = None
+) -> str:
+    pf = BUILD_UP_FLOOR["price_pct"] if price_floor is None else price_floor
+    of = BUILD_UP_FLOOR["oi_pct"] if oi_floor is None else oi_floor
+    if abs(price_pct) < pf or abs(oi_pct) < of:
         return "neutral"
     if price_pct > 0:
         return "long_build" if oi_pct > 0 else "short_cover"
