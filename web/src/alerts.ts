@@ -44,25 +44,59 @@ export const istToday = () =>
 
 let ctx: AudioContext | null = null;
 
-/** A short chime: rising for a buy, falling for a sell, a low double note for a stop. */
+/**
+ * A loud alarm of about 2 seconds, so it is heard across the room:
+ * buy = rising notes, sell = falling notes, target = a bright run up, stop = a low siren.
+ * Each pattern repeats 3 times. A compressor keeps it loud without crackling.
+ */
 export function chime(a: Pick<Alert, "kind" | "side">) {
   try {
     ctx = ctx ?? new AudioContext();
+    if (ctx.state === "suspended") void ctx.resume();
+    const c = ctx;
+    const comp = c.createDynamicsCompressor();
+    comp.threshold.value = -10;
+    comp.ratio.value = 4;
+    const master = c.createGain();
+    master.gain.value = 0.9;
+    comp.connect(master).connect(c.destination);
+
     const notes =
-      a.kind === "stop" ? [330, 247] : a.kind === "target" ? [523, 659, 784] : a.side === "sell" ? [659, 494] : [494, 659];
-    notes.forEach((f, i) => {
-      const o = ctx!.createOscillator();
-      const g = ctx!.createGain();
-      const t = ctx!.currentTime + i * 0.16;
-      o.frequency.value = f;
-      o.type = "sine";
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
-      o.connect(g).connect(ctx!.destination);
-      o.start(t);
-      o.stop(t + 0.16);
-    });
+      a.kind === "stop"
+        ? [440, 330, 440, 330]
+        : a.kind === "target"
+          ? [523, 659, 784, 1047]
+          : a.side === "sell"
+            ? [880, 740, 587]
+            : [587, 740, 880];
+    const step = 0.18; // seconds per note
+    const gapBetween = 0.15; // pause between repeats
+    const repeats = 3;
+    let t = c.currentTime + 0.02;
+    for (let r = 0; r < repeats; r++) {
+      for (const f of notes) {
+        // two oscillators a little apart: a fuller, harsher sound than a plain sine
+        for (const [type, detune, level] of [
+          ["square", 0, 0.35],
+          ["sawtooth", 7, 0.25],
+        ] as const) {
+          const o = c.createOscillator();
+          const g = c.createGain();
+          o.type = type;
+          o.frequency.value = f;
+          o.detune.value = detune;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(level, t + 0.01);
+          g.gain.setValueAtTime(level, t + step - 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + step - 0.005);
+          o.connect(g).connect(comp);
+          o.start(t);
+          o.stop(t + step);
+        }
+        t += step;
+      }
+      t += gapBetween;
+    }
   } catch {
     /* no audio: the notification still shows */
   }
