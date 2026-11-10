@@ -136,6 +136,7 @@ def scan(
 @facts_app.command("plan")
 def plan_cmd(
     day: Annotated[str, typer.Argument(help="Plan made at this day's close (default: latest)")] = "",
+    policy: Annotated[str, typer.Option(help="rules_v1 or trap_v1 (fade gaps, R1/R4)")] = "rules_v1",
 ) -> None:
     """The rules-only plan for the next session."""
     from bna.agent.rules_only import make_plan
@@ -143,7 +144,7 @@ def plan_cmd(
     s = _settings()
     d = date.fromisoformat(day) if day else CandleStore(s.data_dir).last_ts("BANKNIFTY", "day").date()  # type: ignore[union-attr]
     f = _build(d)
-    pl = make_plan(f, load_params())
+    pl = make_plan(f, load_params(), policy)
     console.print(
         f"[bold]Plan for {pl.for_day} (made at {pl.made_on} close {pl.prev_close:,.2f})[/]  "
         f"bias [bold]{pl.bias}[/] confidence {pl.confidence:.0%}  rules {', '.join(pl.rules_used) or '-'}"
@@ -156,7 +157,7 @@ def plan_cmd(
             console.print(f"  {ot:<8} stand aside")
         elif sc.entry_type == "opening_range":
             console.print(
-                f"  {ot:<8} {sc.action.upper()} the reclaim of the first {(sc.or_bars or 0) * 5} min range, "
+                f"  {ot:<8} {sc.action.upper()} the break of the first {(sc.or_bars or 0) * 5} min range, "
                 f"target {sc.target:,.0f}  [{', '.join(sc.rules)}] {sc.note}"
             )
         else:

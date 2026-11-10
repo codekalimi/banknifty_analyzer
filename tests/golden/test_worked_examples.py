@@ -160,3 +160,17 @@ def test_rules_plan_for_9_nov(facts: dict[date, Facts]) -> None:
     pl = make_plan(facts[date(2026, 11, 6)], load_params())
     assert pl.for_day == date(2026, 11, 9) and pl.bias == "bullish"
     assert pl.scenarios["flat"].entry == pytest.approx(59000, abs=1)  # the round-number dip
+
+
+def test_trap_plan_fades_both_gaps(facts: dict[date, Facts]) -> None:
+    """trap_v1: same flat plan as rules_v1, but every gap is traded against (R1/R4)."""
+    from bna.agent.rules_only import make_plan
+
+    f, p = facts[date(2026, 11, 6)], load_params()
+    base, trap = make_plan(f, p), make_plan(f, p, "trap_v1")
+    assert trap.bias == base.bias and trap.scenarios["flat"] == base.scenarios["flat"]
+    up, down = trap.scenarios["gap_up"], trap.scenarios["gap_down"]
+    assert up.action == "sell" and down.action == "buy"
+    for sc in (up, down):
+        assert sc.entry_type == "opening_range" and sc.or_bars == p.plan.trap_or_bars
+        assert sc.target == pytest.approx(f.today.close, abs=0.1)  # the gap fill

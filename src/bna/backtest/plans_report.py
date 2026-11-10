@@ -25,7 +25,7 @@ from bna.data.marketview import CandleCache, MarketView
 from bna.engine.facts import build_facts
 from bna.engine.params import Params
 
-POLICY_NAMES = ["rules_v1", "always_long", "follow_yesterday"]
+POLICY_NAMES = ["rules_v1", "trap_v1", "always_long", "follow_yesterday"]
 
 
 def run_trades(

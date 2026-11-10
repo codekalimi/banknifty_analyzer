@@ -104,6 +104,7 @@ class Plan(_S):
     target_before_pts: float = Field(ge=0)
     opening_range_bars: int = Field(ge=1)
     or_stop_buffer_pts: float = Field(ge=0)
+    trap_or_bars: int = Field(default=3, ge=1)  # trap_v1: bars before trading against the gap
     entry_until: time
     exit_at: time
     slippage_pts: float = Field(ge=0)

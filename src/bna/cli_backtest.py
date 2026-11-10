@@ -201,12 +201,12 @@ def plans(
         )
     console.print(t)
     for r in rows:
-        if r.policy == "rules_v1":
+        if r.policy in ("rules_v1", "trap_v1"):
             parts = ", ".join(
                 f"{k} {v['trades']} tr win {v['win_rate']:.0%} avgR {v['avg_r']:+.2f}"
                 for k, v in r.by_open.items()
             )
-            console.print(f"rules_v1 {r.period} by open: {parts}; outcomes {r.outcomes}")
+            console.print(f"{r.policy} {r.period} by open: {parts}; outcomes {r.outcomes}")
     console.print(f"Report: {path}")
 
 

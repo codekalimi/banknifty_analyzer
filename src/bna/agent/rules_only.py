@@ -11,6 +11,11 @@ Scenarios (bullish; bearish is the mirror):
              opening range high, target the gap fill to today's close (R33)
 Targets: the nearest level beyond the entry, a little before it (R10), if it gives >= 1R;
 otherwise 1.5R. Risk outside [min, max] → no trade.
+
+Policy trap_v1 (the "trap" idea, R1/R4): same bias and flat-open plan as rules_v1, but on any
+gap the side that just piled in is treated as trapped. Gap up → sell the break of the first
+15 minutes' low, gap down → buy the break of its high, target the gap fill to today's close
+(R33). It trades the gap whatever the bias. See docs/results/2026-11-10_trap_v1.md.
 """
 
 from __future__ import annotations
@@ -49,6 +54,7 @@ def follow_yesterday(f: Facts) -> tuple[Bias, float, list[str], str]:
 
 POLICIES: dict[str, BiasFn] = {
     "rules_v1": lesson_bias,
+    "trap_v1": lesson_bias,  # same bias; the gap scenarios differ (make_plan)
     "always_long": always_long,
     "follow_yesterday": follow_yesterday,
 }
@@ -131,6 +137,19 @@ def make_plan(f: Facts, p: Params, policy: str = "rules_v1") -> Plan:
             exit_at=pp.exit_at,
         )
 
+    def fade_gap(up: bool) -> Scenario:
+        return Scenario(
+            action="buy" if up else "sell",
+            entry_type="opening_range",
+            or_bars=pp.trap_or_bars,
+            target=round(close, 1),
+            rules=["R1", "R4", "R33"],
+            note="The gap side is trapped: trade the break of the first 15 minutes against the gap, "
+            "target the gap fill.",
+            entry_until=pp.entry_until,
+            exit_at=pp.exit_at,
+        )
+
     def reclaim(up: bool) -> Scenario:
         return Scenario(
             action="buy" if up else "sell",
@@ -161,9 +180,12 @@ def make_plan(f: Facts, p: Params, policy: str = "rules_v1") -> Plan:
         r14 = f.rule("R14")
         if r14.level:
             levels.append(KeyLevel(price=round(r14.level, 1), role="operator", note=r14.note))
+    if policy == "trap_v1":
+        scen = {**scen, "gap_up": fade_gap(False), "gap_down": fade_gap(True)}
+        used = [*used, "R1", "R4"]
     nxt = f.calendar.next_trading_day
     return Plan(
-        source="rules_only" if policy == "rules_v1" else "baseline",
+        source="rules_only" if policy in ("rules_v1", "trap_v1") else "baseline",
         policy=policy,
         made_on=f.as_of,
         for_day=nxt,
