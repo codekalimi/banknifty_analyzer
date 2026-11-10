@@ -219,7 +219,7 @@ export interface LiveView {
 
 export interface Job {
   id: string;
-  kind: "login" | "update" | "plan" | "live";
+  kind: "login" | "update" | "plan" | "live" | "alerts" | "replay";
   args: string[];
   status: "running" | "done" | "failed" | "login_needed";
   output: string;

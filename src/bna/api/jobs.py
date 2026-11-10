@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass, field
 
 from bna.ui import service as sv
 
-KINDS = ("login", "update", "plan", "live")
+KINDS = ("login", "update", "plan", "live", "alerts", "replay")
 
 
 @dataclass
