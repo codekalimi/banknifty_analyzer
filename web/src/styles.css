@@ -1496,3 +1496,24 @@ pre.out {
     left: 0;
   }
 }
+
+/* Live alert toast: bottom right, above everything */
+.toast.callout {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  max-width: min(420px, calc(100vw - 32px));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  background: var(--panel-2);
+  cursor: pointer;
+}
+.toast.callout.warn {
+  background: linear-gradient(var(--amber-bg), var(--amber-bg)), var(--panel-2);
+}
+.toast.callout.good {
+  background: linear-gradient(var(--up-bg), var(--up-bg)), var(--panel-2);
+}
+.toast.callout.bad {
+  background: linear-gradient(var(--down-bg), var(--down-bg)), var(--panel-2);
+}

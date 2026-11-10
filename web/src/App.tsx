@@ -1,16 +1,18 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { type Alert, LOUD, chime, istToday, notify, useAlertPrefs, useAlertStream } from "./alerts";
 import { type DayView, type Job, useDay, useDays, useJob, useStatus } from "./api";
 import { DayPicker } from "./components/DayPicker";
 import { ErrorNote, JobNote, Loading, tone } from "./components/ui";
 import { dayLong, dayShort, n0, n2, pct0, signed0, signed2 } from "./format";
 import { recall, remember } from "./storage";
+import { AlertsTab } from "./tabs/AlertsTab";
 import { OiTab } from "./tabs/OiTab";
 import { PlanTab } from "./tabs/PlanTab";
 import { RecordTab } from "./tabs/RecordTab";
 import { ReviewTab } from "./tabs/ReviewTab";
 import { ChartTab, HelpTab, RulesTab } from "./tabs/SimpleTabs";
 
-type Tab = "plan" | "review" | "record" | "chart" | "oi" | "rules" | "help";
+type Tab = "plan" | "alerts" | "review" | "record" | "chart" | "oi" | "rules" | "help";
 const I = (d: ReactNode) => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     {d}
@@ -18,6 +20,7 @@ const I = (d: ReactNode) => (
 );
 const TABS: Array<[Tab, string, ReactNode, string]> = [
   ["plan", "Claude plan", I(<><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" /></>), "Plan"],
+  ["alerts", "Live alerts", I(<><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></>), "Alerts"],
   ["review", "Plan vs market", I(<><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" /></>), "vs Market"],
   ["record", "Track record", I(<><path d="M3.5 19.5h17" /><path d="M5 15.5l4.5-5 3.5 3 6-7" /><path d="M15.5 6.5H19v3.5" /></>), "Record"],
   ["chart", "Chart", I(<><path d="M7 3.5v17M17 3.5v17M12 6.5v11" /><rect x="5" y="7.5" width="4" height="7" rx=".5" /><rect x="15" y="9.5" width="4" height="6" rx=".5" /><rect x="10" y="9" width="4" height="5" rx=".5" /></>), "Chart"],
@@ -265,8 +268,39 @@ function Toolbar(props: { days: string[]; day: string; onDay: (d: string) => voi
   );
 }
 
+/** The newest alert, shown on the page for a few seconds (also when OS notifications are off). */
+function Toast({ alert, onClose }: { alert: Alert | null; onClose: () => void }) {
+  useEffect(() => {
+    if (!alert) return;
+    const t = window.setTimeout(onClose, 9000);
+    return () => window.clearTimeout(t);
+  }, [alert, onClose]);
+  if (!alert) return null;
+  const kind = alert.kind === "stop" ? "bad" : alert.kind === "target" ? "good" : alert.kind === "entry" || alert.kind === "armed" ? "warn" : "info";
+  return (
+    <div className={`toast callout ${kind}`} role="status" aria-live="polite" onClick={onClose}>
+      <span className="ttl">{alert.title}</span>
+      {alert.body}
+    </div>
+  );
+}
+
 export function App() {
   const days = useDays();
+  const prefs = useAlertPrefs();
+  const [alertSid, setAlertSid] = useState(istToday);
+  const [toast, setToast] = useState<Alert | null>(null);
+  const onAlert = useCallback(
+    (a: Alert) => {
+      setToast(a);
+      if (!prefs.all && !LOUD.includes(a.kind)) return;
+      if (prefs.sound) chime(a);
+      notify(a);
+    },
+    [prefs.all, prefs.sound],
+  );
+  const stream = useAlertStream(alertSid, onAlert);
+  const closeToast = useCallback(() => setToast(null), []);
   const url = useUrlState();
   const list = days.data?.days ?? [];
   const day = url.day && list.includes(url.day) ? url.day : list[0];
@@ -305,6 +339,9 @@ export function App() {
                 />
               ) : null}
               {url.tab === "help" ? <HelpTab /> : null}
+              {url.tab === "alerts" ? (
+                <AlertsTab days={list} sid={alertSid} onSid={setAlertSid} alerts={stream.alerts} status={stream.status} connected={stream.connected} />
+              ) : null}
               {d && url.tab === "plan" ? <PlanTab day={d} /> : null}
               {d && url.tab === "review" ? <ReviewTab day={d} /> : null}
               {d && url.tab === "chart" ? <ChartTab day={d} /> : null}
@@ -313,6 +350,7 @@ export function App() {
           </>
         )}
       </div>
+      <Toast alert={toast} onClose={closeToast} />
     </div>
   );
 }

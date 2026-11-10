@@ -11,6 +11,8 @@ a paid plan behind your back.
 
 from __future__ import annotations
 
+import asyncio
+import json
 import math
 from datetime import date, datetime, time, timedelta
 from typing import Any
@@ -18,7 +20,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -38,6 +40,7 @@ from bna.engine.oi_live_read import agreement, banks, blocks, option_flow, so_fa
 from bna.engine.oi_read import BUILD_UP_LABEL, daily_closes, read_day
 from bna.engine.oi_read import history as oi_history
 from bna.engine.params import load_params
+from bna.live import runner as alerts_rn
 from bna.ops.budget import ledger_for
 from bna.secrets import get_store
 from bna.ui import service as sv
@@ -470,6 +473,57 @@ def live(d: str, window: int = 15) -> JSONResponse:
     return ok(out | {"fetched_at": datetime.fromtimestamp(mtime), "job": job_info})
 
 
+# ------------------------------------------------------------------ live plan alerts
+
+
+def _sid(sid: str) -> str:
+    day_ = sid.removeprefix("replay-")
+    parse_day(day_)
+    return sid
+
+
+def _alert_status(sid: str) -> dict | None:
+    st = alerts_rn.read_status(s.data_dir, sid)
+    if st and st.get("running") and not alerts_rn.pid_alive(st.get("pid")):
+        st["running"] = False  # the process died without saying so
+    return st
+
+
+@app.get("/api/alerts/{sid}")
+def alerts(sid: str) -> JSONResponse:
+    """All alerts so far for a session ('YYYY-MM-DD' live, 'replay-YYYY-MM-DD' replay) and its status."""
+    sid = _sid(sid)
+    return ok({"sid": sid, "alerts": alerts_rn.read_alerts(s.data_dir, sid), "status": _alert_status(sid)})
+
+
+@app.get("/api/alerts/{sid}/stream")
+async def alerts_stream(sid: str, request: Request, after: int = 0) -> StreamingResponse:
+    """Server-sent events: each new alert as `alert`, the status every 2 seconds as `status`."""
+    sid = _sid(sid)
+
+    async def gen():
+        last_id = request.headers.get("last-event-id", "")  # sent by the browser on a reconnect
+        sent, beat = max(after, int(last_id) if last_id.isdigit() else 0), 0
+        while not await request.is_disconnected():
+            for a in alerts_rn.read_alerts(s.data_dir, sid, sent):
+                sent += 1
+                yield f"event: alert\nid: {sent}\ndata: {json.dumps(a)}\n\n"
+            if beat % 2 == 0:
+                yield f"event: status\ndata: {json.dumps(clean(_alert_status(sid)))}\n\n"
+            beat += 1
+            await asyncio.sleep(1)
+
+    return StreamingResponse(gen(), media_type="text/event-stream", headers={"X-Accel-Buffering": "no"})
+
+
+@app.post("/api/alerts/{sid}/stop")
+def alerts_stop(sid: str, request: Request, x_bna: str | None = Header(default=None)) -> JSONResponse:
+    _guard(request, x_bna)
+    sid = _sid(sid)
+    alerts_rn.request_stop(s.data_dir, sid)
+    return ok({"stopping": sid})
+
+
 # ------------------------------------------------------------------ jobs (buttons)
 
 
@@ -489,6 +543,14 @@ def _steps(req: JobRequest) -> list[tuple[list[str], int]]:
             raise HTTPException(400, "plan needs a day")
         parse_day(req.day)
         return [(["ai", "plan", req.day], 900)]
+    if req.kind == "alerts":
+        return [(["alerts", "live"], 8 * 3600)]
+    if req.kind == "replay":
+        if not req.day:
+            raise HTTPException(400, "replay needs a day")
+        parse_day(req.day)
+        speed = req.window if req.window in (0, 30, 60, 120, 300) else 60
+        return [(["alerts", "replay", req.day, "--speed", str(speed)], 3600)]
     if req.kind == "live":
         args = ["oi", "live"] + ([req.day] if req.day else [])
         parse_day(req.day) if req.day else None
@@ -496,13 +558,17 @@ def _steps(req: JobRequest) -> list[tuple[list[str], int]]:
     raise HTTPException(400, f"unknown job {req.kind!r}; one of {KINDS}")
 
 
-@app.post("/api/jobs")
-def start_job(req: JobRequest, request: Request, x_bna: str | None = Header(default=None)) -> JSONResponse:
+def _guard(request: Request, x_bna: str | None) -> None:
     if x_bna != "1":
         raise HTTPException(403, "missing X-BNA header")
     origin = request.headers.get("origin")
     if origin and not origin.startswith(("http://127.0.0.1", "http://localhost")):
         raise HTTPException(403, "requests from other sites are refused")
+
+
+@app.post("/api/jobs")
+def start_job(req: JobRequest, request: Request, x_bna: str | None = Header(default=None)) -> JSONResponse:
+    _guard(request, x_bna)
     steps = _steps(req)
     job = jobs.start(req.kind, [c for st in steps for c in st[0]], steps)
     return ok(job.public())

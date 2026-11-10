@@ -24,6 +24,7 @@ app.add_typer(config_app, name="config")
 
 def _register_subcommands() -> None:
     from bna.cli_ai import ai_app
+    from bna.cli_alerts import alerts_app
     from bna.cli_backtest import backtest_app
     from bna.cli_calendar import calendar_app
     from bna.cli_data import auth_app, data_app
@@ -37,6 +38,7 @@ def _register_subcommands() -> None:
     app.add_typer(backtest_app, name="backtest")
     app.add_typer(ai_app, name="ai")
     app.add_typer(oi_app, name="oi")
+    app.add_typer(alerts_app, name="alerts")
 
 
 console = Console()
