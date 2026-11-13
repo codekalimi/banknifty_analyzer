@@ -1,5 +1,5 @@
 import { type ReactNode, useCallback, useEffect, useState } from "react";
-import { type Alert, LOUD, chime, istToday, notify, useAlertPrefs, useAlertStream } from "./alerts";
+import { type Alert, LOUD, chime, istToday, notify, unlockAudio, useAlertPrefs, useAlertStream } from "./alerts";
 import { type DayView, type Job, useDay, useDays, useJob, useStatus } from "./api";
 import { DayPicker } from "./components/DayPicker";
 import { ErrorNote, JobNote, Loading, tone } from "./components/ui";
@@ -299,6 +299,15 @@ export function App() {
     },
     [prefs.all, prefs.sound],
   );
+  // browsers block audio until the first click/key on the page: unlock the alarm then
+  useEffect(() => {
+    window.addEventListener("pointerdown", unlockAudio);
+    window.addEventListener("keydown", unlockAudio);
+    return () => {
+      window.removeEventListener("pointerdown", unlockAudio);
+      window.removeEventListener("keydown", unlockAudio);
+    };
+  }, []);
   const stream = useAlertStream(alertSid, onAlert);
   const closeToast = useCallback(() => setToast(null), []);
   const url = useUrlState();

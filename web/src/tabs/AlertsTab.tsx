@@ -138,7 +138,7 @@ export function AlertsTab(props: {
             </label>
             <label className="check">
               <input type="checkbox" checked={prefs.all} onChange={(e) => prefs.setAll(e.target.checked)} />
-              Also ring for the open and "no entry"
+              Also ring for the open, "no trade" and "no entry"
             </label>
             {perm === "denied" ? (
               <p className="muted small" style={{ margin: 0 }}>
@@ -146,7 +146,8 @@ export function AlertsTab(props: {
               </p>
             ) : null}
             <p className="muted small" style={{ margin: 0 }}>
-              Notifications show while this page is open in a tab (it can be in the background).
+              Notifications show while this page is open in a tab (it can be in the background). After opening or reloading the page, click
+              anywhere on it once: browsers keep the sound muted until then.
             </p>
           </div>
         </Panel>

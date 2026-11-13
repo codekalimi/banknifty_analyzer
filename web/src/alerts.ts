@@ -45,6 +45,19 @@ export const istToday = () =>
 let ctx: AudioContext | null = null;
 
 /**
+ * Browsers keep audio muted until the person clicks or types on the page. Call this from
+ * the first click/key so later alerts (which arrive with no click) can ring.
+ */
+export function unlockAudio() {
+  try {
+    ctx = ctx ?? new AudioContext();
+    if (ctx.state === "suspended") void ctx.resume();
+  } catch {
+    /* no audio */
+  }
+}
+
+/**
  * A loud alarm of about 2 seconds, so it is heard across the room:
  * buy = rising notes, sell = falling notes, target = a bright run up, stop = a low siren.
  * Each pattern repeats 3 times. A compressor keeps it loud without crackling.
