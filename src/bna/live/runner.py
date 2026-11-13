@@ -14,12 +14,10 @@ from __future__ import annotations
 import json
 import logging
 import os
-import queue
 import time as _time
 from collections.abc import Callable, Iterator
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
-from typing import Any
 
 import pandas as pd
 
@@ -110,6 +108,7 @@ class Session:
         self.ticks = 0
         self.started = datetime.now()
         self.note = ""
+        self.extra: dict = {}  # more status fields (the feed's health, the OI recorder)
         self._status_at = 0.0
         for suffix in (".jsonl", ".stop"):
             (self.dir / f"{sid}{suffix}").unlink(missing_ok=True)
@@ -121,6 +120,22 @@ class Session:
     def seed(self, bars: pd.DataFrame, now: datetime) -> list[Alert]:
         """Start from candles fetched at start-up, and send the alerts they already imply."""
         self.bars.seed(bars)
+        return self._emit([a for w in self.watchers for a in w.update(self.bars.frame(), now)])
+
+    def backfill(self, bars: pd.DataFrame, now: datetime) -> list[Alert]:
+        """Fill a gap in the stream with Kite's candles (after a reconnect); the forming candle keeps
+        what the ticks saw. Alerts already sent are not sent again."""
+        if bars.empty:
+            return []
+        rows = {r[0]: r for r in self.bars.rows}
+        for r in bars.to_dict("records"):
+            ts = pd.Timestamp(r["ts"]).to_pydatetime()
+            old = rows.get(ts)
+            new = [ts, float(r["open"]), float(r["high"]), float(r["low"]), float(r["close"])]
+            if old is not None and self.bars.rows and ts == self.bars.rows[-1][0]:
+                new = [ts, new[1], max(new[2], old[2]), min(new[3], old[3]), old[4]]
+            rows[ts] = new
+        self.bars.rows = [rows[k] for k in sorted(rows)]
         return self._emit([a for w in self.watchers for a in w.update(self.bars.frame(), now)])
 
     def _emit(self, out: list[Alert]) -> list[Alert]:
@@ -155,6 +170,7 @@ class Session:
             "last_tick": self.last[0].isoformat() if self.last else None,
             "bars": len(self.bars.rows),
             "note": self.note,
+            **self.extra,
             "plans": [
                 {
                     "source": w.source,
@@ -213,51 +229,6 @@ def replay_ticks(
             yield ts + timedelta(seconds=off), px
         if speed > 0:
             sleep(1 / speed)
-
-
-def kite_ticks(
-    api_key: str, access_token: str, token: int, tz, stop: Callable[[], bool]
-) -> Iterator[Tick | None]:
-    """Prices from Kite's websocket (KiteTicker), one per tick; None once a second when quiet."""
-    from kiteconnect import KiteTicker
-
-    q: queue.Queue = queue.Queue()
-    kws: Any = KiteTicker(
-        api_key, access_token, reconnect=True, reconnect_max_tries=300
-    )  # SDK types its hooks as None
-
-    def on_ticks(ws, ticks):
-        for t in ticks:
-            if t.get("instrument_token") == token and t.get("last_price"):
-                now = datetime.now(tz).replace(tzinfo=None)
-                ts = t.get("exchange_timestamp") or t.get("last_trade_time")
-                # after hours Kite can send 1970 for an index: trust only a stamp from today
-                ok = isinstance(ts, datetime) and ts.date() == now.date()
-                ts = ts.replace(tzinfo=None) if ok else now
-                q.put((ts, float(t["last_price"])))
-
-    def on_connect(ws, response):
-        log.info("kite websocket connected")
-        ws.subscribe([token])
-        ws.set_mode(ws.MODE_FULL, [token])
-
-    kws.on_ticks = on_ticks
-    kws.on_connect = on_connect
-    kws.on_close = lambda ws, code, reason: log.warning("kite websocket closed: %s %s", code, reason)
-    kws.on_error = lambda ws, code, reason: log.warning("kite websocket error: %s %s", code, reason)
-    kws.on_reconnect = lambda ws, n: log.warning("kite websocket reconnecting (%s)", n)
-    kws.connect(threaded=True)
-    try:
-        while not stop():
-            try:
-                yield q.get(timeout=1.0)
-            except queue.Empty:
-                yield None
-    finally:
-        try:
-            kws.close()
-        except Exception:
-            log.debug("websocket close failed", exc_info=True)
 
 
 def market_over(tz) -> Callable[[], bool]:

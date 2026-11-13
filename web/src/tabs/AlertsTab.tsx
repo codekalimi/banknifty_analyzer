@@ -18,6 +18,34 @@ const KIND: Record<Alert["kind"], [string, "up" | "down" | "blue" | "amber" | un
 const SRC: Record<string, string> = { rules: "Rules", ai: "Claude" };
 const time = (iso: string | null | undefined) => (iso ? iso.slice(11, 19) : "–");
 
+const FEED: Record<string, string> = {
+  connecting: "Connecting",
+  live: "Live",
+  stale: "Feed stale",
+  reconnecting: "Reconnecting",
+  closed: "Closed",
+};
+
+/** The page's link to the app first; then, while running, the Kite feed's own state. */
+function feedLabel(connected: boolean, s: AlertStatus | null) {
+  if (!connected) return "Page reconnecting";
+  if (!s?.running) return "Not running";
+  return s.feed ? FEED[s.feed.state] ?? s.feed.state : "Connected";
+}
+function feedTone(connected: boolean, s: AlertStatus | null): "up" | "down" | undefined {
+  if (!connected) return "down";
+  if (!s?.running || !s.feed) return s?.running ? "up" : undefined;
+  return s.feed.state === "live" ? "up" : s.feed.state === "connecting" ? undefined : "down";
+}
+function feedSub(s: AlertStatus | null) {
+  const f = s?.running ? s.feed : undefined;
+  if (!f) return s?.note || undefined;
+  if (f.state === "stale") return `No ticks for ${f.quiet_s} s; reconnecting`;
+  const parts = [`${f.instruments} instruments`];
+  if (f.stale_events) parts.push(`${f.stale_events} stale spell${f.stale_events > 1 ? "s" : ""} fixed`);
+  return parts.join(" · ");
+}
+
 export function AlertsTab(props: {
   days: string[];
   sid: string;
@@ -87,7 +115,9 @@ export function AlertsTab(props: {
           }
         >
           <p className="muted small" style={{ marginTop: 0 }}>
-            Start it any time on a market day (it catches up on the candles since 09:15) and keep this page open. It stops by itself at 15:31.
+            Start it any time on a market day (it catches up on the candles since 09:15) and keep this page open. One Kite stream carries the
+            index for the alerts and the futures, options and banks for the OI tab. If it goes quiet it reconnects and fills the gap. It stops by
+            itself at 15:31.
             {!loginOk ? " Log in to Kite first (step 1 above)." : ""}
           </p>
           <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
@@ -111,7 +141,20 @@ export function AlertsTab(props: {
               Stop
             </button>
           </div>
-          <JobNote name="Live alerts." job={live.job} error={live.error ?? err} running="Connected to Kite's price stream. Alerts appear below." />
+          <JobNote
+            name="Live alerts."
+            job={live.job}
+            error={live.error ?? err}
+            running="Connected to Kite's stream: alerts appear below, and the OI tab updates every 30 s."
+          />
+          {s?.running && s.feed?.log?.length ? (
+            <details className="small muted" style={{ marginTop: 8 }}>
+              <summary>Feed log</summary>
+              <pre className="mono" style={{ margin: "6px 0 0", whiteSpace: "pre-wrap" }}>
+                {s.feed.log.join("\n")}
+              </pre>
+            </details>
+          ) : null}
         </Panel>
 
         <Panel title="This browser">
@@ -187,10 +230,10 @@ export function AlertsTab(props: {
         <Metric label="Last price" value={s?.last_price != null ? n2(s.last_price) : "–"} sub={time(s?.last_tick)} compact />
         <Metric label="Ticks" value={s ? n0(s.ticks) : "–"} sub={s ? `${s.bars} candles` : undefined} compact />
         <Metric
-          label="Stream"
-          value={props.connected ? "Connected" : "Reconnecting"}
-          valueTone={props.connected ? "up" : "down"}
-          sub={s?.note || undefined}
+          label="Kite feed"
+          value={feedLabel(props.connected, s)}
+          valueTone={feedTone(props.connected, s)}
+          sub={feedSub(s)}
           text
           compact
         />

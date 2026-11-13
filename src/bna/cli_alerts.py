@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import time as _time
 from contextlib import suppress
-from datetime import date, datetime
+from datetime import date, datetime, time
 from typing import Annotated
 
 import typer
@@ -55,12 +56,23 @@ def _print(sess) -> None:
 
 
 @alerts_app.command("live")
-def live() -> None:
-    """Watch today's session from Kite's websocket until 15:31 (start any time; it catches up)."""
+def live(
+    oi: Annotated[bool, typer.Option(help="Also record the OI contracts (futures, options, banks)")] = True,
+    strikes: Annotated[int, typer.Option(help="Option strikes each side of the price")] = 12,
+) -> None:
+    """Today's market stream from Kite until 15:31: plan alerts, plus live OI for the OI tab.
+
+    Start any time; it catches up on the candles since 09:15. One websocket carries everything;
+    if it goes quiet during market hours it reconnects and fills the gap from Kite's candles."""
     from bna.data.auth import NeedLoginError, valid_token
+    from bna.data.calendar import past_trading_days
     from bna.data.instruments import resolve
     from bna.data.kite_client import api_credentials, connect
+    from bna.data.live_oi import fetch_contracts, fetch_session_contracts, tidy
+    from bna.data.store import CandleStore
     from bna.live import runner as rn
+    from bna.live.feed import KiteFeed
+    from bna.live.oi_recorder import OiRecorder
     from bna.secrets import get_store
 
     s = _settings()
@@ -86,14 +98,75 @@ def live() -> None:
     if len(seeded):
         sess.seed(seeded, now)
         console.print(f"Caught up on {len(seeded)} candles since 09:15.")
-    sess.note = "Live from Kite"
-    console.print("Listening to Kite's price stream. Ctrl+C or the Stop button ends it.")
+
+    rec: OiRecorder | None = None
+    if oi:
+        prev = [d for d in past_trading_days(CandleStore(s.data_dir)) if d < today]
+        try:
+            if not prev:
+                raise LookupError("no earlier trading day in the candle data")
+            with console.status("Fetching today's OI candles from Kite…"):
+                df, contracts = fetch_session_contracts(client, s.data_dir, today, prev[-1], strikes)
+            rec = OiRecorder(contracts, df)
+            console.print(f"Recording OI for {len(contracts)} contracts.")
+        except LookupError as e:
+            console.print(f"[yellow]OI not recorded today: {e}[/]")
+
     over = rn.market_over(s.app.tz)
-    with suppress(KeyboardInterrupt):
-        sess.run(
-            rn.kite_ticks(key, tok.access_token, token, s.app.tz, lambda: over() or sess.stop_file.exists()),
-            over,
-        )
+    tokens = [token] + (list(rec.by_token) if rec else [])
+    feed = KiteFeed(key, tok.access_token, tokens, s.app.tz, lambda: over() or sess.stop_file.exists())
+    sess.note = "Live from Kite"
+    saved_at = 0.0
+
+    def save_oi(force: bool = False) -> None:
+        nonlocal saved_at
+        if rec is None or (not force and _time.monotonic() - saved_at < 30):
+            return
+        saved_at = _time.monotonic()
+        try:
+            rec.save(s.data_dir, today)
+        except OSError:
+            console.print("[yellow]Could not save the OI file this time.[/]")
+
+    def fill_gap() -> None:
+        """After a stale spell: Kite's candles for what the stream missed."""
+        n = datetime.now(s.app.tz).replace(tzinfo=None)
+        try:
+            sess.backfill(rn.seed_from_kite(client, token, today, n), n)
+            if rec is not None:
+                start = datetime.combine(today, time(9, 15))
+                rec.seed(tidy(fetch_contracts(client, list(rec.by_token.values()), start, n)))
+            feed.health.note(n, "gap filled from Kite candles")
+        except Exception as e:  # keep streaming even if the catch-up fails
+            feed.health.note(n, f"gap fill failed: {e}")
+
+    def ticks():
+        for batch in feed:
+            sess.extra = {
+                "feed": feed.health.public(),
+                "oi": {"contracts": len(rec.by_token), "ticks": rec.ticks} if rec else None,
+            }
+            if feed.recovered:
+                feed.recovered = False
+                fill_gap()
+            if batch is None:
+                save_oi()
+                yield None
+                continue
+            for m in batch:
+                if m.token == token:
+                    yield (m.ts, m.price)
+                elif rec is not None:
+                    rec.add(m.token, m.ts, m.price, m.volume, m.oi)
+            save_oi()
+            yield None
+
+    console.print("Listening to Kite's price stream. Ctrl+C or the Stop button ends it.")
+    try:
+        with suppress(KeyboardInterrupt):
+            sess.run(ticks(), over)
+    finally:
+        save_oi(force=True)
     _print(sess)
 
 

@@ -22,6 +22,17 @@ export interface AlertPlanState {
   state: string;
 }
 
+export interface FeedHealth {
+  state: "connecting" | "live" | "stale" | "reconnecting" | "closed";
+  connected_at: string | null;
+  last_tick: string | null;
+  quiet_s: number;
+  reconnects: number;
+  stale_events: number;
+  instruments: number;
+  log: string[];
+}
+
 export interface AlertStatus {
   sid: string;
   mode: "live" | "replay";
@@ -34,6 +45,8 @@ export interface AlertStatus {
   bars: number;
   note: string;
   plans: AlertPlanState[];
+  feed?: FeedHealth; // live sessions only
+  oi?: { contracts: number; ticks: number } | null;
 }
 
 /** Today's date in India, YYYY-MM-DD: the id of today's live session. */

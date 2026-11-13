@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
@@ -80,6 +81,111 @@ def _candles(client: KiteClient, token: int, start: datetime, end: datetime) -> 
     return df.drop(columns=["date"])
 
 
+@dataclass(frozen=True)
+class Contract:
+    """One contract the OI view follows."""
+
+    token: int
+    symbol: str
+    name: str  # BANKNIFTY or a bank
+    kind: str  # FUT, CE or PE
+    expiry: date
+    strike: float
+
+
+def _contract(row: pd.Series, name: str, kind: str) -> Contract:
+    return Contract(
+        token=int(row["instrument_token"]),
+        symbol=str(row["tradingsymbol"]),
+        name=name,
+        kind=kind,
+        expiry=row["expiry"],
+        strike=float(row["strike"] or 0),
+    )
+
+
+def contracts_for(nfo: pd.DataFrame, day: date, price: float, strikes: int) -> list[Contract]:
+    """BANKNIFTY near future, the banks' near futures, and options +-`strikes` around `price`."""
+    out = []
+    fut = near_future(nfo, "BANKNIFTY", day)
+    if fut is not None:
+        out.append(_contract(fut, "BANKNIFTY", "FUT"))
+    for name in BANKS:
+        b = near_future(nfo, name, day)
+        if b is not None:
+            out.append(_contract(b, name, "FUT"))
+    for _, r in option_strikes(nfo, day, price, strikes).iterrows():
+        out.append(_contract(r, "BANKNIFTY", str(r["instrument_type"])))
+    return out
+
+
+def tidy(parts: list[pd.DataFrame]) -> pd.DataFrame:
+    """The saved layout: COLUMNS, numbers as floats, sorted by contract then time."""
+    if not parts:
+        return pd.DataFrame(columns=COLUMNS)
+    df = pd.concat(parts, ignore_index=True)
+    for c in ("open", "high", "low", "close", "volume", "oi", "strike"):
+        df[c] = pd.to_numeric(df[c], errors="coerce").astype(float)
+    return df[COLUMNS].sort_values(["name", "kind", "strike", "ts"], ignore_index=True)
+
+
+def save_live(df: pd.DataFrame, data_dir: Path, day: date) -> None:
+    """Write atomically, so a reader never sees half a file."""
+    p = live_path(data_dir, day)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    df.to_parquet(tmp, index=False)
+    tmp.replace(p)
+
+
+def fetch_contracts(
+    client: KiteClient,
+    contracts: list[Contract],
+    start: datetime,
+    end: datetime,
+    progress: Callable[[str], None] | None = None,
+) -> list[pd.DataFrame]:
+    """5-minute candles with OI for each contract (one Kite request each)."""
+    parts = []
+    for k in contracts:
+        if progress:
+            progress(k.symbol)
+        c = _candles(client, k.token, start, end)
+        if len(c):
+            parts.append(c.assign(name=k.name, kind=k.kind, expiry=k.expiry, strike=k.strike))
+    return parts
+
+
+def fetch_session_contracts(
+    client: KiteClient,
+    data_dir: Path,
+    day: date,
+    prev_day: date,
+    strikes: int = 12,
+    progress: Callable[[str], None] | None = None,
+) -> tuple[pd.DataFrame, list[Contract]]:
+    """Fetch and save one session's 5-minute candles with OI. Returns the frame and the contracts."""
+    nfo = _nfo(instrument_table(client, data_dir, "NFO"))
+    start = datetime.combine(prev_day, time(15, 0))
+    end = datetime.combine(day, time(15, 30))
+    fut = near_future(nfo, "BANKNIFTY", day)
+    if fut is None:
+        raise LookupError("no BANKNIFTY futures in Kite's instrument list for this day")
+    fk = _contract(fut, "BANKNIFTY", "FUT")
+    first = fetch_contracts(client, [fk], start, end, progress)
+    if not first:
+        raise LookupError(f"Kite returned no BANKNIFTY futures candles for {day}")
+    fc = first[0]
+    today = fc[fc["ts"].dt.date == day]
+    price = float((today if len(today) else fc)["close"].iloc[-1])
+    contracts = contracts_for(nfo, day, price, strikes)
+    parts = first + fetch_contracts(client, [k for k in contracts if k != fk], start, end, progress)
+    df = tidy(parts)
+    save_live(df, data_dir, day)
+    log.info("saved %d candles of %d contracts for %s", len(df), len(parts), day)
+    return df, contracts
+
+
 def fetch_session(
     client: KiteClient,
     data_dir: Path,
@@ -89,44 +195,7 @@ def fetch_session(
     progress: Callable[[str], None] | None = None,
 ) -> pd.DataFrame:
     """Fetch and save one session's 5-minute candles with OI. Returns the saved frame."""
-    nfo = _nfo(instrument_table(client, data_dir, "NFO"))
-    start = datetime.combine(prev_day, time(15, 0))
-    end = datetime.combine(day, time(15, 30))
-    parts: list[pd.DataFrame] = []
-
-    def add(row: pd.Series, name: str, kind: str) -> pd.DataFrame:
-        if progress:
-            progress(f"{row['tradingsymbol']}")
-        c = _candles(client, int(row["instrument_token"]), start, end)
-        if c.empty:
-            return c
-        c = c.assign(name=name, kind=kind, expiry=row["expiry"], strike=float(row["strike"] or 0))
-        parts.append(c)
-        return c
-
-    fut = near_future(nfo, "BANKNIFTY", day)
-    if fut is None:
-        raise LookupError("no BANKNIFTY futures in Kite's instrument list for this day")
-    fc = add(fut, "BANKNIFTY", "FUT")
-    if fc.empty:
-        raise LookupError(f"Kite returned no BANKNIFTY futures candles for {day}")
-    today = fc[fc["ts"].dt.date == day]
-    price = float((today if len(today) else fc)["close"].iloc[-1])
-    for name in BANKS:
-        b = near_future(nfo, name, day)
-        if b is not None:
-            add(b, name, "FUT")
-    for _, r in option_strikes(nfo, day, price, strikes).iterrows():
-        add(r, "BANKNIFTY", str(r["instrument_type"]))
-    df = pd.concat(parts, ignore_index=True)
-    for c in ("open", "high", "low", "close", "volume", "oi", "strike"):
-        df[c] = pd.to_numeric(df[c], errors="coerce").astype(float)
-    df = df[COLUMNS].sort_values(["name", "kind", "strike", "ts"], ignore_index=True)
-    p = live_path(data_dir, day)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(p, index=False)
-    log.info("saved %d candles of %d contracts for %s", len(df), len(parts), day)
-    return df
+    return fetch_session_contracts(client, data_dir, day, prev_day, strikes, progress)[0]
 
 
 def last_trading_day_before(day: date, closes_index: list[date]) -> date:
